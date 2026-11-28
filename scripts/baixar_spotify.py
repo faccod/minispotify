@@ -32,8 +32,22 @@ YTDLP = Path(os.environ.get("LOCALAPPDATA", "")) / "Python" / "pythoncore-3.14-6
 FFMPEG_BIN = Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft" / "WinGet" / "Packages" / \
     "Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe" / "ffmpeg-8.1.2-full_build" / "bin"
 
+
+def caminho_ffmpeg():
+    """No Windows usa o ffmpeg do winget; no CI (Linux) usa o do PATH."""
+    if FFMPEG_BIN.exists():
+        return str(FFMPEG_BIN)
+    achado = shutil.which("ffmpeg")
+    return achado or str(FFMPEG_BIN)
+
 RUINS = re.compile(r"\b(live|cover|karaoke|remix|version|acoustic|instrumental|tutorial|lesson)\b", re.I)
 MESMO_ANO = re.compile(r"\b(live|cover|karaoke|remix|acoustic|instrumental)\b", re.I)
+
+
+SUJUBOS = {
+    "’": "'", "‘": "'", "´": "'", "`": "'",
+    "“": '"', "”": '"', "＂": '"',
+}
 
 
 def sem_acento(s):
@@ -41,9 +55,32 @@ def sem_acento(s):
 
 
 def sanejar(s, maximo=70):
-    s = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "", s or "")
+    """Nome de arquivo/pasta seguro e DETERMINISTICO.
+
+    As apostrofes sao normalizadas (’ vira ') porque o Spotify manda a
+    curly (U+2019) e o Windows cria a pasta com a reta: sem isso, o nome
+    gerado no PC e o gerado no CI ficam diferentes e o upload nao acha o
+    arquivo. O mesmo nome tem que sair nas duas maquinas.
+    """
+    s = s or ""
+    for a, b in SUJUBOS.items():
+        s = s.replace(a, b)
+    s = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "", s)
     s = re.sub(r"\s+", " ", s).strip(" .")
     return s[:maximo]
+
+
+def achar_arquivo(pasta, nome, track_id=None):
+    """Acha o arquivo da faixa: nome exato, ou (legado) qualquer um que
+    comece pelo id do Spotify."""
+    exato = pasta / nome
+    if exato.exists():
+        return exato
+    if track_id:
+        achados = sorted(pasta.glob("%s - *.mp3" % track_id))
+        if achados:
+            return achados[0]
+    return None
 
 
 def achar_ytdlp():
@@ -98,16 +135,20 @@ def escolher(candidatos, faixa):
     return melhor
 
 
-def baixar(ytdlp, video_id, destino_base, duracao_max=1200):
+def baixar(ytdlp, video_id, destino_base, duracao_max=1200, extra=None):
     cmd = [
         ytdlp, "https://www.youtube.com/watch?v=%s" % video_id,
         "-f", "bestaudio/best",
         "-x", "--audio-format", "mp3", "--audio-quality", "192K",
-        "--ffmpeg-location", str(FFMPEG_BIN),
+        "--ffmpeg-location", caminho_ffmpeg(),
         "-o", str(destino_base) + ".%(ext)s",
         "--no-playlist", "--no-warnings", "--quiet",
         "--match-filter", "duration < %d" % duracao_max,
     ]
+    if extra:
+        # YouTube bloqueia IP de datacenter ("sign in to confirm") — o CI cai
+        # nessa; trocar o client do extractor costuma destravar.
+        cmd += ["--extractor-args", extra]
     r = subprocess.run(cmd, capture_output=True, text=True)
     mp3 = destino_base.with_suffix(".mp3")
     if mp3.exists() and mp3.stat().st_size > 10000:

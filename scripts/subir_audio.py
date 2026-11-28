@@ -45,6 +45,11 @@ class CREDENTIAL(ctypes.Structure):
 
 
 def ler_token():
+    # CI (GitHub Actions) nao tem Gerenciador de Credenciais do Windows:
+    # usa o token do ambiente (GITHUB_TOKEN).
+    env = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if env:
+        return env.strip()
     advapi = ctypes.windll.advapi32
     advapi.CredReadW.argtypes = [w.LPCWSTR, w.DWORD, w.DWORD, ctypes.POINTER(ctypes.POINTER(CREDENTIAL))]
     advapi.CredReadW.restype = w.BOOL

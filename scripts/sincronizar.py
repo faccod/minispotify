@@ -1,0 +1,341 @@
+# -*- coding: utf-8 -*-
+"""Mantem a biblioteca do Mini Spotify em dia com as playlists do Spotify.
+
+Como funciona (rodar 1x por dia):
+  1. le as playlists do usuario (GET /me/playlists) — inclui as PRIVADAS
+  2. compara o `snapshot_id` de cada uma com o ultimo estado salvo
+     -> playlist que nao mudou NAO gera nenhuma chamada extra
+  3. a que mudou: busca as faixas (GET /playlists/{id}/items) e faz o DIFF
+  4. baixa SO as faixas novas (yt-dlp) em biblioteca/<playlist>/
+  5. atualiza dados/biblioteca-meta.json + dados/spotify/*.json
+  6. regenera dados/playlist.json (o manifesto que o app le)
+  7. sobe as faixas novas no Release v1 (so o que falta)
+
+Estado (tudo no repo, versionado):
+  dados/spotify-playlists.json   indice + snapshot_id de cada playlist
+  dados/spotify/<id>.json         metadata completa de cada playlist
+  dados/biblioteca-meta.json      metadata de cada faixa (fonte do manifesto)
+  dados/download-spotify.json     log de download (o que ja foi tentado)
+
+    python scripts/sincronizar.py                # detecta + baixa + publica
+    python scripts/sincronizar.py --detectar     # so o relatorio do que mudou
+    python scripts/sincronizar.py --sem-baixar   # so atualiza o manifesto
+    python scripts/sincronizar.py --limite 3     # testa com 3 faixas
+    python scripts/sincronizar.py --forcar       # ignora o snapshot (revarre tudo)
+
+⚠️ Regra de ouro: o `snapshot_id` so e atualizado DEPOIS que as faixas novas
+foram baixadas com sucesso. Se o download falhar (YouTube bloqueou, rede),
+a playlist fica pendente e a proxima rodada tenta de novo — nada se perde.
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import spotify_api as sa  # noqa: E402
+import manifesto_meta as mm  # noqa: E402
+import baixar_spotify as bs  # noqa: E402
+
+RAIZ = Path(__file__).resolve().parent.parent
+SPOTIFY_DIR = RAIZ / "dados" / "spotify"
+INDICE = RAIZ / "dados" / "spotify-playlists.json"
+BIBLIOTECA = RAIZ / "biblioteca"
+LOG = RAIZ / "dados" / "download-spotify.json"
+
+
+def log_carregar():
+    if LOG.exists():
+        try:
+            return json.loads(LOG.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+    return {}
+
+
+def log_salvar(log):
+    LOG.write_text(json.dumps(log, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def indice_carregar():
+    if INDICE.exists():
+        try:
+            return json.loads(INDICE.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {"playlists": []}
+
+
+def playlists_do_usuario(token, incluir_todas=False):
+    pls = sa.paginar("/me/playlists", {"limit": 50}, token=token)
+    if incluir_todas:
+        return pls
+    status, me = sa.api_get("/me", token=token)
+    meu_id = me.get("id") if status == 200 else None
+    minhas = [p for p in pls if (p.get("owner") or {}).get("id") == meu_id]
+    if not minhas and pls:
+        # fallback: se o filtro nao achou nada, leva as 10 primeiras (evita
+        # sincronizar ZERO playlists por causa de um campo que mudou)
+        print("   [aviso] filtro por owner nao achou nada — usando as 10 primeiras")
+        minhas = pls[:10]
+    return minhas
+
+
+def itens_playlist(pid, token):
+    itens = sa.paginar(
+        "/playlists/%s/items" % pid,
+        {"limit": 100,
+         "fields": "items(track(id,name,duration_ms,artists(name),album(name,images))),next"},
+        token=token)
+    faixas = []
+    for it in itens:
+        t = it.get("track") or {}
+        if not t.get("id") or t.get("type") == "episode":
+            continue
+        alb = t.get("album") or {}
+        capas = alb.get("images") or []
+        faixas.append({
+            "id": t["id"],
+            "titulo": t.get("name", ""),
+            "artista": ", ".join((a.get("name") or "") for a in (t.get("artists") or [])),
+            "duracao_ms": t.get("duration_ms") or 0,
+            "capa": (capas[0] or {}).get("url", ""),
+            "album": alb.get("name", ""),
+        })
+    return faixas
+
+
+def documento_playlist(pl, faixas):
+    capas = (pl.get("images") or [])
+    return {
+        "id": pl.get("id"),
+        "nome": pl.get("name") or pl.get("id"),
+        "capa": (capas[0] or {}).get("url", ""),
+        "cores": {},
+        "total": len(faixas),
+        "duracao_total_ms": sum(f.get("duracao_ms") or 0 for f in faixas),
+        "snapshot_id": pl.get("snapshot_id"),
+        "owner": (pl.get("owner") or {}).get("id"),
+        "publica": bool(pl.get("public")),
+        "atualizado_em": time.strftime("%Y-%m-%d %H:%M"),
+        "faixas": faixas,
+    }
+
+
+def baixar_faixas(faixas, pasta, log, limite=None):
+    """Baixa as faixas novas. Devolve (ok, falhas)."""
+    import yt_dlp
+    ytdlp = bs.achar_ytdlp()
+    pasta.mkdir(parents=True, exist_ok=True)
+    ok, falhas = 0, []
+    desistidas = []
+    feitos = 0
+    for f in faixas:
+        if limite is not None and feitos >= limite:
+            break
+        nome = "%s - %s - %s.mp3" % (f["id"], bs.sanejar(f["artista"], 45), bs.sanejar(f["titulo"], 60))
+        destino = pasta / nome
+        existente = bs.achar_arquivo(pasta, nome, f["id"])
+        if existente is not None:
+            ok += 1
+            feitos += 1
+            continue
+        consulta = "%s - %s" % (f["artista"].split(",")[0], f["titulo"])
+        print("   [%s] %s" % (f["id"], f["titulo"][:48]))
+        # YouTube bloqueia IP de datacenter (o CI cai nisso): tenta outro client
+        tentativas = [(None, None),
+                       ("tv", "youtube:player_client=tv"),
+                       ("web_safari", "youtube:player_client=web_safari")]
+        erro = None
+        for rotulo, extra in tentativas:
+            try:
+                with yt_dlp.YoutubeDL({"quiet": True, "extract_flat": True,
+                                       "no_warnings": True}) as ydl:
+                    info = ydl.extract_info("ytsearch6:%s" % consulta, download=False)
+                cands = [e for e in (info.get("entries") or []) if e]
+                escolhido = bs.escolher(cands, f)
+                if not escolhido:
+                    raise RuntimeError("nenhum candidato")
+                saida = bs.baixar(ytdlp, escolhido["id"], destino.with_suffix(""),
+                                  extra=extra)
+                if not saida:
+                    raise RuntimeError("download falhou")
+                log[f["id"]] = {"ok": True, "arquivo": nome, "video": escolhido["id"],
+                                "titulo_video": escolhido.get("title", ""),
+                                "client": rotulo or "padrao"}
+                ok += 1
+                feitos += 1
+                print("       ok: %s%s" % (escolhido.get("title", "")[:46],
+                                          " [%s]" % rotulo if rotulo else ""))
+                break
+            except Exception as e:
+                erro = e
+        else:
+            # uma faixa que falha 1x nao pode travar a playlist pra sempre:
+            # depois de 3 tentativas ela entra em "desistidas" e o snapshot avanca
+            registro = log.get(f["id"], {}) or {}
+            tentativas = int(registro.get("tentativas", 0)) + 1
+            log[f["id"]] = {"erro": str(erro)[:160], "tentativas": tentativas}
+            if tentativas >= 3:
+                desistidas.append(f)
+                print("       [3x] desistindo: %s" % f["titulo"][:40])
+            else:
+                falhas.append(f)
+                print("       [falhou] %s" % str(erro)[:100])
+        log_salvar(log)
+    return ok, falhas, desistidas
+
+
+def main():
+    args = sys.argv[1:]
+    so_detectar = "--detectar" in args
+    sem_baixar = "--sem-baixar" in args
+    sem_upload = "--sem-upload" in args
+    forcar = "--forcar" in args
+    incluir_todas = "--todas" in args
+    limite = None
+    for i, a in enumerate(args):
+        if a == "--limite" and i + 1 < len(args):
+            limite = int(args[i + 1])
+
+    print("== sincronizacao Mini Spotify == %s" % time.strftime("%Y-%m-%d %H:%M"))
+    token = sa.access_token()
+    status, me = sa.api_get("/me", token=token)
+    if status != 200:
+        raise SystemExit("token invalido (/me -> %s): %s" % (status, str(me)[:200]))
+    print("[OK] conta: %s (%s)" % (me.get("display_name") or me.get("id"), me.get("product")))
+
+    pls = playlists_do_usuario(token, incluir_todas)
+    print("[OK] %d playlists na conta" % len(pls))
+
+    indice = indice_carregar()
+    estado = {p["id"]: p for p in indice.get("playlists", [])}
+    meta = mm.carregar()
+    log = log_carregar()
+    SPOTIFY_DIR.mkdir(parents=True, exist_ok=True)
+
+    mudou = []
+    novas_total = 0
+    baixadas_total = 0
+    pendentes = []
+
+    for pl in pls:
+        pid = pl["id"]
+        ant = estado.get(pid) or {}
+        snap = pl.get("snapshot_id")
+        mesmo = (not forcar and ant.get("snapshot_id") and ant.get("snapshot_id") == snap)
+        if mesmo and not so_detectar:
+            print("  = %-38s sem mudanca" % (pl.get("name", "")[:38]))
+            continue
+
+        faixas = itens_playlist(pid, token)
+        doc = documento_playlist(pl, faixas)
+        antigas = ant.get("ids") or []
+        ids_antigos = set(antigas)
+        novas = [f for f in faixas if f["id"] not in ids_antigos]
+        removidas = ids_antigos - set(f["id"] for f in faixas)
+
+        print("  ~ %-38s %3d faixas | +%d novas | -%d removidas" % (
+            pl.get("name", "")[:38], len(faixas), len(novas), len(removidas)))
+        if not novas and not removidas and not forcar:
+            doc["ids"] = [f["id"] for f in faixas]
+            estado[pid] = doc
+            (SPOTIFY_DIR / ("%s.json" % pid)).write_text(
+                json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+            continue
+
+        mudou.append(pl.get("name"))
+        novas_total += len(novas)
+
+        pasta = BIBLIOTECA / bs.sanejar(pl.get("name") or pid, 60)
+        if novas and not (so_detectar or sem_baixar):
+            ok, falhas, desistidas = baixar_faixas(novas, pasta, log, limite=limite)
+            baixadas_total += ok
+            if desistidas:
+                print("     desistidas (3 tentativas): %d" % len(desistidas))
+            if falhas:
+                pendentes.append((pl.get("name"), [f["id"] for f in falhas]))
+                print("     pendentes: %d (a proxima rodada tenta de novo)" % len(falhas))
+        elif novas:
+            print("     (detectado: %d novas — nao baixado)" % len(novas))
+
+        # meta: entra o que tem arquivo, sai o que saiu da playlist
+        for f in faixas:
+            nome = "%s - %s - %s.mp3" % (f["id"], bs.sanejar(f["artista"], 45), bs.sanejar(f["titulo"], 60))
+            arq = bs.achar_arquivo(pasta, nome, f["id"])
+            nome_real = arq.name if arq is not None else nome
+            entrada = {
+                "id": f["id"],
+                "spotify_id": f["id"],
+                "pasta": pasta.name,
+                "origem": "minha",
+                "ext": "mp3",
+                "titulo": f["titulo"],
+                "artista": f["artista"],
+                "duracao": round((f.get("duracao_ms") or 0) / 1000, 1),
+                "codec": "mp3", "canais": 2, "bitrate": 192,  # kbps (o app mostra "192k")
+                "bytes": arq.stat().st_size if arq is not None else 0,
+                "arquivo_origem": "%s/%s" % (pasta.name, nome_real),
+                "playlist": "minha:%s" % pasta.name,
+                "playlist_nome": pl.get("name"),
+                "capa": f.get("capa", ""),
+                "playlist_capa": pl.get("capa", ""),
+                "album": f.get("album", ""),
+            }
+            mm.upsert(meta, entrada)
+        for rid in removidas:
+            mm.remover(meta, [rid])
+
+        # so grava o snapshot se nao sobrou pendencia desta playlist
+        if not any(p[0] == pl.get("name") for p in pendentes):
+            doc["ids"] = [f["id"] for f in faixas]
+            estado[pid] = doc
+            (SPOTIFY_DIR / ("%s.json" % pid)).write_text(
+                json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    # indice
+    indice["playlists"] = [
+        {"id": p["id"], "nome": p.get("nome"), "capa": p.get("capa"),
+         "total": p.get("total"), "cores": p.get("cores", {}),
+         "duracao_total_ms": p.get("duracao_total_ms"), "snapshot_id": p.get("snapshot_id")}
+        for p in sorted(estado.values(), key=lambda x: (x.get("nome") or "").lower())
+    ]
+    INDICE.write_text(json.dumps(indice, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    mm.salvar(meta)
+    # o que da pra tocar = o que ta no Release + o que baixou agora nesta maquina
+    disp = mm.disponiveis_release() | mm.disponiveis_locais()
+    doc = mm.gerar_manifesto(meta, disponiveis=disp)
+    print("")
+    print("manifesto: %d faixas | %d playlists | %.1f h (catalogo: %d)" % (
+        doc["total"], len(doc["playlists"]), doc["duracao_total_seg"] / 3600,
+        len(meta.get("faixas") or {})))
+
+    if so_detectar or sem_baixar:
+        print("modo leitura — nada foi baixado nem publicado")
+        return
+
+    if baixadas_total and not sem_upload:
+        print("")
+        print("== subindo %d faixas novas no Release ==" % baixadas_total)
+        r = subprocess.run([sys.executable, str(RAIZ / "scripts" / "subir_audio.py")],
+                           capture_output=True, text=True)
+        print(r.stdout[-2000:] if r.stdout else "")
+        if r.returncode != 0:
+            print("[ERRO] upload falhou: %s" % (r.stderr or "")[-300:])
+        # depois do upload o Release e a verdade: refaz o manifesto
+        disp = mm.disponiveis_release() | mm.disponiveis_locais()
+        doc = mm.gerar_manifesto(meta, disponiveis=disp)
+        print("manifesto final: %d faixas" % doc["total"])
+
+    print("")
+    print("RESUMO: %d playlists mudaram | %d faixas novas | %d baixadas | %d pendentes" % (
+        len(mudou), novas_total, baixadas_total, sum(len(p[1]) for p in pendentes)))
+    for nome, ids in pendentes:
+        print("   pendente: %s (%d faixas)" % (nome, len(ids)))
+
+
+if __name__ == "__main__":
+    main()

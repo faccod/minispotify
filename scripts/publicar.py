@@ -116,15 +116,30 @@ def main():
     env["GCM_INTERACTIVE"] = "never"
     env["GIT_TERMINAL_PROMPT"] = "0"
 
-    comandos = [
-        [git, "init", "-b", "main"],
-        [git, "config", "user.name", "Mavis"],
-        [git, "config", "user.email", "faccod@gmail.com"],
-        [git, "remote", "remove", "origin"],
-        [git, "remote", "add", "origin", "https://%s@github.com/%s/%s.git" % (token, USUARIO, REPO)],
+    # ⚠️ NAO reinicia o repo: o workflow de sincronizacao commita todo dia e um
+    # `git init` + `push --force` apagaria esses commits. O historico e sacred.
+    tem_git = (RAIZ / ".git").exists()
+    comandos = []
+    if not tem_git:
+        comandos += [
+            [git, "init", "-b", "main"],
+            [git, "config", "user.name", "Mavis"],
+            [git, "config", "user.email", "faccod@gmail.com"],
+            [git, "remote", "remove", "origin"],
+            [git, "remote", "add", "origin", "https://github.com/%s/%s.git" % (USUARIO, REPO)],
+        ]
+    else:
+        comandos += [
+            [git, "config", "user.name", "Mavis"],
+            [git, "config", "user.email", "faccod@gmail.com"],
+            # remote SEM token: o GCM (Git Credential Manager) entrega a credencial
+            # na hora do push. Assim o token NUNCA fica gravado no .git/config.
+            [git, "remote", "set-url", "origin", "https://github.com/%s/%s.git" % (USUARIO, REPO)],
+        ]
+    comandos += [
         [git, "add", "-A"],
         [git, "commit", "-m", "feat: Mini Spotify v1 (player pessoal de musica)"],
-        [git, "push", "-u", "origin", "main", "--force"],
+        [git, "push", "-u", "origin", "main"],
     ]
     for cmd in comandos:
         r = subprocess.run(cmd, cwd=RAIZ, capture_output=True, text=True, env=env)
@@ -133,6 +148,8 @@ def main():
                 continue
             print("[ERRO] %s -> %s" % (" ".join(cmd[:3]), (r.stderr or r.stdout)[:300]))
             if cmd[1] == "push":
+                print("   (se for 'non-fast-forward', o workflow commitou depois: "
+                      "rode `git pull --rebase origin main` e tente de novo)")
                 raise SystemExit(1)
         else:
             print("[OK] %s" % " ".join(cmd[:3]))

@@ -227,7 +227,7 @@ def main():
             "duracao": dur_seg,
             "codec": codec,
             "canais": canais,
-            "bitrate": bitrate,
+            "bitrate": int(bitrate / 1000) if bitrate else 0,  # kbps (o app mostra "192k")
             "bytes": caminho.stat().st_size,
             "arquivo_origem": "%s/%s" % (pasta, caminho.name),
             "previa": previa,

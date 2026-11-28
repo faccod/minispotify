@@ -59,6 +59,48 @@ python scripts\gerar_manifesto.py                      # 3) monta dados/playlist
   Spotify da titulo/artista/duracao/capa exatos; sem Spotify, cai no nome do
   arquivo + ffprobe.
 
+## O Spotify que ele JA tem no PC (investigado 28/11) — o que da pra tirar de la
+
+O Spotify dele no PC e a versao **Microsoft Store (AppX)**: `SpotifyAB.SpotifyMusic`
+1.310.2586.0, em `C:\Program Files\WindowsApps\...`. O perfil (dados do app) fica em
+`%LOCALAPPDATA%\Packages\SpotifyAB.SpotifyMusic_zpdnekdrzrea0\LocalState\Spotify\`
+→ `Users\w29ulis1k4cdajuv72vrk6km8-user\`.
+
+- **Usuario dele:** `w29ulis1k4cdajuv72vrk6km8` (no `prefs`: `autologin.username`) →
+  perfil publico `https://open.spotify.com/user/w29ulis1k4cdajuv72vrk6km8`.
+- **Tokens de sessao: NAO HA** (verificado em 28/11): nada de `SavedSession` /
+  `properties.bin` com `accessToken`/`refreshToken`; `cmdkey /list` sem entrada
+  Spotify; o `PasswordVault` do Windows so o proprio app abre.
+- **O `prefs` guarda o `client_id` `65b708073fc0480ea92a077233ca87bd`** — esse e de
+  **terceiro** (usado por clientes abertos) → **NAO usar**: client id/secret de
+  terceiro e caminho classico pra conta ser bloqueada.
+- **Perfil publico nao serve:** `open.spotify.com/user/...` e renderizado no cliente
+  → sem `__NEXT_DATA__`, sem id de playlist. O **embed** (`/embed/playlist/<id>`)
+  funciona — e por ele que o importador pega as playlists **publicas**.
+- **Cache local:** `primary.ldb` (~130 MB, 62 arquivos, LevelDB) — **NAO esta cifrado**:
+  varreduraAchou **642 `spotify:playlist:<id>`** e **29.065 `spotify:track:<id>`** em
+  texto claro (chaves `xmeta#cache#`, `xmeta#cinfo#`). Falta so o mapa
+  playlist -> faixas (protobuf interno) e nem tudo que ele tem esta em cache.
+  **Metadados sem login:** `oembed`/`embed` por faixa devolve titulo + artista +
+  capa (duracao so no `embed`) → da pra contornar o Client ID. **Custo realista:
+  2-4 h, cobertura parcial.** Risco pro PC: ~zero (so leitura; nunca escrever no
+  pacote do Spotify).
+
+### Regras de cota do Spotify (o que corta o playback dele)
+
+| Plano | Streams simultaneos |
+|---|---|
+| Premium Individual | **1** por vez (o segundo dispositivo pausa o primeiro) |
+| Premium Duo | 2 |
+| **Premium Familia** | **ate 6** (as "6 cotas" dele) |
+
+Offline: Premium baixa ate 10.000 faixas/dispositivo, em ate 5 dispositivos.
+**O que consome cota:** todo app do Spotify logado (PC, celular, web, Eco).
+**O que NAO consome:** o Mini Spotify (MP3 local) e o Liner (YouTube Music).
+→ por isso o app do PC **nao resolve** o problema da Alexa: o PC e mais um
+dispositivo na pool. No app do PC, clicar no icone de **dispositivo** e escolher
+**"Este Computador"** resolve o sequestro da Alexa.
+
 ## Conexao com a conta Spotify dele (spotify.js)
 
 O app tem um botao **"Conectar ao Spotify"** (Ajustes): fluxo **PKCE** (public

@@ -1,0 +1,98 @@
+name: sincronizar-spotify
+
+# Roda 1x por dia as 05:00 de Brasilia (08:00 UTC) com o PC LIGADO OU DESLIGADO.
+# Mantem a biblioteca do Mini Spotify em dia com as playlists do Spotify:
+# detecta o que mudou -> baixa so as faixas novas -> sobe no Release v1.
+#
+# Segredos necessarios (Settings > Secrets and variables > Actions):
+#   SPOTIFY_CLIENT_ID     - o Client ID do app criado em developer.spotify.com
+#   SPOTIFY_REFRESH_TOKEN - o refresh_token (gerado por scripts/auth_spotify.py)
+#
+# O refresh_token e segredo: nunca vai pro repo, nem pro chat, nem pro quadro.
+
+on:
+  schedule:
+    - cron: "0 8 * * *"        # 05:00 BRT (UTC-3)
+  workflow_dispatch:
+    inputs:
+      forcar:
+        description: "Ignorar o snapshot e revarre todas as playlists"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincronizar-spotify
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+      SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Pegar o codigo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dependencias
+        if: env.SPOTIFY_CLIENT_ID != ''
+        run: |
+          python -m pip install --upgrade pip
+          pip install yt-dlp
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Conferir o segredo
+        if: env.SPOTIFY_CLIENT_ID == ''
+        run: |
+          echo "::notice::sem o segredo SPOTIFY_CLIENT_ID — sincronizacao pulada (o app segue no ar)"
+
+      - name: Sincronizar
+        if: env.SPOTIFY_CLIENT_ID != ''
+        run: |
+          if [ "${{ inputs.forcar }}" = "true" ]; then
+            python scripts/sincronizar.py --forcar
+          else
+            python scripts/sincronizar.py
+          fi
+
+      - name: Gravar no repo
+        if: env.SPOTIFY_CLIENT_ID != ''
+        run: |
+          git config user.name "mavis-bot"
+          git config user.email "mavis-bot@users.noreply.github.com"
+          git add -A dados/
+          if git diff --staged --quiet; then
+            echo "nada mudou — o repo esta em dia"
+          else
+            git commit -m "sync: biblioteca atualizada ($(date -u '+%Y-%m-%d %H:%M') UTC)"
+            git push
+          fi
+
+      - name: Resumo
+        if: env.SPOTIFY_CLIENT_ID != ''
+        run: |
+          echo "### Sincronizacao $(date -u '+%Y-%m-%d %H:%M') UTC" >> "$GITHUB_STEP_SUMMARY"
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          p = pathlib.Path("dados/playlist.json")
+          if p.exists():
+              d = json.loads(p.read_text(encoding="utf-8"))
+              print("- faixas: %d" % d.get("total", 0))
+              print("- playlists: %d" % len(d.get("playlists", [])))
+              print("- duracao: %.1f h" % (d.get("duracao_total_seg", 0) / 3600))
+              for pl in d.get("playlists", [])[:12]:
+                  print("  - %s (%d faixas)" % (pl.get("nome"), pl.get("total", 0)))
+          PY

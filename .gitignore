@@ -10,3 +10,6 @@ t_probe.html
 
 # os MP3 NAO vao no repo (2,3 GB > 100 MB/arquivo): vao no Release do GitHub
 biblioteca/
+
+# credenciais do Spotify (client_id + refresh_token) — NUNCA no repo
+.credenciais/
