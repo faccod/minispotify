@@ -80,10 +80,23 @@ const r = await cdp.avaliar(`
   if (botao) botao.click();
   await new Promise(r => setTimeout(r, 5000));
 
+  // 1b) refaz na mao pra ver o erro exato
+  const manual = await (async () => {
+    try {
+      const rel = 'https://github.com/faccod/minispotify/releases/download/v1/' + id + '.mp3';
+      const resp = await fetch(rel, { mode: 'no-cors' });
+      const c = await caches.open('minispotify-audio-v1');
+      await c.put(chave, resp);
+      return { ok: true, tipo: resp.type, status: resp.status };
+    } catch (e) {
+      return { ok: false, erro: String(e && e.message || e) };
+    }
+  })();
+
   // 2) o cache tem a entrada?
   const cache = await caches.open('minispotify-audio-v1');
   const hit = await cache.match(chave);
-  const info = { temEntrada: !!hit, tipo: hit ? hit.type : null, status: hit ? hit.status : null };
+  const info = { manual: manual, temEntrada: !!hit, tipo: hit ? hit.type : null, status: hit ? hit.status : null };
 
   // 3) o <audio> tocando direto pela URL do service worker
   const p = document.getElementById('player');

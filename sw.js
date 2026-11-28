@@ -1,13 +1,25 @@
-/* Mini Spotify — service worker: guarda o app (shell) pra abrir offline.
- * NAO guarda o audio: faixa usa Range e nao pode ficar em cache.
+/* Mini Spotify — service worker.
+ *
+ * Duas estrategias:
+ *  - APP (html/css/js/dados): REDE PRIMEIRO. Cache so como reserva pra abrir
+ *    offline. Se fosse cache-first, nenhuma correção minha chegaria nele.
+ *  - AUDIO (/minispotify-audio/<id>.mp3): SO CACHE. Sao as faixas salvas
+ *    pra tocar sem internet.
+ *
+ * Por que o audio passa por aqui: o GitHub (releases/download) nao manda
+ * header de CORS, entao o fetch() cross-origin do app seria bloqueado.
+ * O service worker busca em no-cors (resposta opaca) e guarda no cache;
+ * o <audio> pede a URL de MESMA ORIGEM e o SW devolve do cache.
  */
-var CACHE = 'minispotify-v1';
+var CACHE = 'minispotify-v2';
 var CACHE_AUDIO = 'minispotify-audio-v1';
+
 var SHELL = [
   './',
   './index.html',
   './style.css',
   './app.js',
+  './spotify.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -41,9 +53,7 @@ self.addEventListener('fetch', function (ev) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;   // release do GitHub / radio: direto
 
-  // ---- audio salvo pra offline ----
-  // o app baixa o MP3 do Release (que nao manda CORS) em no-cors e guarda aqui.
-  // o <audio> pede /minispotify-audio/<id>.mp3 (mesma origem) -> servimos do cache.
+  // ---- audio salvo pra offline: so do cache ----
   if (url.pathname.indexOf('/minispotify-audio/') >= 0) {
     ev.respondWith(
       caches.open(CACHE_AUDIO).then(function (c) { return c.match(req); })
@@ -55,25 +65,19 @@ self.addEventListener('fetch', function (ev) {
     return;
   }
 
-  if (url.pathname.indexOf('/dados/') >= 0) {
-    ev.respondWith(
-      fetch(req).then(function (r) {
-        var copia = r.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copia); });
-        return r;
-      }).catch(function () { return caches.match(req); })
-    );
-    return;
-  }
-
+  // ---- app: rede primeiro, cache como reserva ----
   ev.respondWith(
-    caches.match(req).then(function (guardado) {
-      var rede = fetch(req).then(function (r) {
+    fetch(req).then(function (r) {
+      if (r && r.ok) {
         var copia = r.clone();
         caches.open(CACHE).then(function (c) { c.put(req, copia); });
-        return r;
-      }).catch(function () { return guardado; });
-      return guardado || rede;
+      }
+      return r;
+    }).catch(function () {
+      return caches.match(req).then(function (hit) {
+        if (hit) return hit;
+        return new Response('offline', { status: 503, statusText: 'offline' });
+      });
     })
   );
 });
