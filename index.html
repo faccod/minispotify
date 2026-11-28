@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0f">
+<title>Mini Spotify — minha musica</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mini Spotify">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app" class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm4.6-11.3a1 1 0 1 0-1.4-1.4A5 5 0 1 0 17 12a1 1 0 1 0-2 0 3 3 0 1 1-3-3 1 1 0 0 0-.4-1.7Z"/></svg>
+      </span>
+      <span class="brand-name">Mini Spotify</span>
+      <button class="icon-btn sidebar-close" id="btnFecharMenu" aria-label="Fechar menu">&#10005;</button>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item ativo" data-view="todas"><span class="ni-ico">&#9834;</span>Todas as musicas</button>
+      <button class="nav-item" data-view="favoritas"><span class="ni-ico">&#9733;</span>Favoritas</button>
+      <button class="nav-item" data-view="vistas"><span class="ni-ico">&#8635;</span>Vistas recentemente</button>
+      <button class="nav-item" data-view="spotify"><span class="ni-ico">&#9670;</span>Minhas playlists (Spotify)</button>
+      <button class="nav-item" data-view="radio"><span class="ni-ico">&#9787;</span>Radio</button>
+    </nav>
+
+    <div class="nav-titulo">Playlists</div>
+    <div id="listaPlaylists" class="nav-list"></div>
+
+    <div class="sidebar-rodape">
+      <button class="nav-item" id="btnAjustes"><span class="ni-ico">&#9881;</span>Ajustes</button>
+      <button class="nav-item" id="btnInstalar" hidden><span class="ni-ico">&#128241;</span>Instalar no celular</button>
+    </div>
+  </aside>
+  <div class="fundo-menu" id="fundoMenu"></div>
+
+  <!-- ============ CONTEUDO ============ -->
+  <main class="principal">
+    <header class="topo">
+      <button class="icon-btn so-mobile" id="btnMenu" aria-label="Abrir menu">&#9776;</button>
+      <div class="busca-wrap">
+        <span class="busca-ico" aria-hidden="true">&#9906;</span>
+        <input type="search" id="busca" placeholder="Buscar musica ou artista" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="topo-direita">
+        <span class="fonte-tag" id="tagFonte" title="De onde o audio esta coming">...</span>
+      </div>
+    </header>
+
+    <div class="conteudo" id="conteudo">
+      <section class="hero" id="hero">
+        <div class="hero-capa" id="heroCapa"></div>
+        <div class="hero-info">
+          <div class="hero-tipo" id="heroTipo">PLAYLIST</div>
+          <h1 class="hero-titulo" id="heroTitulo">Todas as musicas</h1>
+          <p class="hero-sub" id="heroSub">carregando...</p>
+          <div class="hero-acoes">
+            <button class="btn-play" id="btnPlayTudo"><span>&#9654;</span> Tocar</button>
+            <button class="btn-ghost" id="btnShuffle"><span>&#128256;</span> Aleatorio</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <div class="toolbar-esq">
+          <button class="th" id="thIndice" data-ord="indice" title="Posicao">#</button>
+          <button class="th" id="thTitulo" data-ord="titulo" title="Titulo">Titulo</button>
+        </div>
+        <div class="toolbar-dir">
+          <button class="th" id="thDuracao" data-ord="duracao" title="Duracao">&#9201;</button>
+          <button class="th th-fav" title="Favorito">&#9733;</button>
+        </div>
+      </div>
+
+      <div id="lista" class="lista"></div>
+      <div id="vazio" class="vazio" hidden>
+        <p>Nada encontrado aqui.</p>
+        <p class="vazio-sub" id="vazioSub"></p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ AGORA TOCANDO ============ -->
+  <aside class="painel" id="painel">
+    <button class="icon-btn painel-fechar" id="btnFecharPainel" aria-label="Fechar">&#10005;</button>
+    <div class="np-capa" id="npCapa"><div class="np-capa-texto" id="npIniciais">--</div></div>
+    <div class="np-info">
+      <div class="np-titulo" id="npTitulo">Nada tocando</div>
+      <div class="np-artista" id="npArtista">Escolha uma musica</div>
+    </div>
+
+    <div class="np-controles">
+      <button class="ctrl" id="btnShuf" title="Aleatorio (S)">&#128256;</button>
+      <button class="ctrl" id="btnPrev" title="Anterior">&#9198;</button>
+      <button class="ctrl grande" id="btnPlay" title="Tocar/Pausar (Espaco)">&#9654;</button>
+      <button class="ctrl" id="btnNext" title="Proxima">&#9197;</button>
+      <button class="ctrl" id="btnRep" title="Repetir (R)">&#128257;</button>
+    </div>
+
+    <div class="np-barra">
+      <span id="tDecorrido">0:00</span>
+      <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Posicao">
+      <span id="tTotal">0:00</span>
+    </div>
+
+    <div class="np-volume">
+      <button class="ctrl" id="btnMudo" title="Mudo">&#128266;</button>
+      <input type="range" id="volume" min="0" max="100" value="100" step="1" aria-label="Volume">
+    </div>
+
+    <div class="np-origem" id="npOrigem"></div>
+
+    <div class="np-fila">
+      <div class="np-fila-titulo">A seguir <button class="mini-btn" id="btnLimparFila">limpar</button></div>
+      <div id="fila" class="fila"></div>
+    </div>
+  </aside>
+</div>
+
+<!-- ============ BARRA MOBILE ============ -->
+<div class="barra-mobile" id="barraMobile">
+  <div class="bm-info" id="bmInfo">
+    <div class="bm-capa" id="bmCapa"></div>
+    <div class="bm-txt"><div class="bm-titulo" id="bmTitulo">Nada tocando</div><div class="bm-artista" id="bmArtista"></div></div>
+  </div>
+  <div class="bm-ctrls">
+    <button class="ctrl" id="btnPlayM" title="Tocar/Pausar">&#9654;</button>
+    <button class="ctrl" id="btnNextM" title="Proxima">&#9197;</button>
+  </div>
+</div>
+
+<!-- ============ AJUSTES ============ -->
+<div class="modal-fundo" id="modalAjustes" hidden>
+  <div class="modal">
+    <div class="modal-topo">
+      <h2>Ajustes</h2>
+      <button class="icon-btn" id="btnFecharAjustes" aria-label="Fechar">&#10005;</button>
+    </div>
+
+    <div class="campo">
+      <label>De onde vem o audio</label>
+      <select id="selOrigem">
+        <option value="auto">Automatico (GitHub -&gt; rede local)</option>
+        <option value="release">GitHub Release (funciona em qualquer lugar)</option>
+        <option value="lan">Rede local do PC (privado, so em casa)</option>
+      </select>
+      <p class="dica" id="dicaOrigem"></p>
+    </div>
+
+    <div class="campo">
+      <label>IP do PC que serve o audio (modo rede local)</label>
+      <input type="text" id="ipLan" placeholder="192.168.0.10" inputmode="numeric">
+      <p class="dica">Descubra o IP rodando <code>ipconfig</code> no PC. A porta e 8787.</p>
+    </div>
+
+    <div class="campo">
+      <label>Testar conexao</label>
+      <button class="btn-ghost" id="btnTestar">Testar agora</button>
+      <p class="dica" id="dicaTeste"></p>
+    </div>
+
+    <div class="campo">
+      <label>Conta Spotify (opcional — le suas playlists)</label>
+      <input type="text" id="spClientId" placeholder="Client ID do app Spotify" spellcheck="false">
+      <p class="dica">Precisa de um app <b>gratuito</b> em developer.spotify.com (marque so <i>Web API</i>).
+      O Client ID nao e segredo — a cola aqui e o app conecta sozinho.</p>
+      <div class="linha-botoes" style="margin-top:8px">
+        <button class="btn-ghost" id="btnConectar">Conectar ao Spotify</button>
+        <button class="btn-ghost" id="btnDesconectar">Desconectar</button>
+      </div>
+      <p class="dica" id="dicaSpotify"></p>
+    </div>
+
+    <div class="campo">
+      <label>Biblioteca</label>
+      <p class="dica" id="dicaLib"></p>
+    </div>
+
+    <div class="campo">
+      <label>Favoritos e ajustes salvos</label>
+      <div class="linha-botoes">
+        <button class="btn-ghost" id="btnExportar">Exportar favoritos</button>
+        <button class="btn-ghost" id="btnImportar">Importar favoritos</button>
+        <button class="btn-ghost perigo" id="btnLimparTudo">Limpar tudo local</button>
+      </div>
+      <input type="file" id="arqImportar" accept="application/json" hidden>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast" hidden></div>
+
+<audio id="player" preload="metadata"></audio>
+<script src="spotify.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+# AGENTS.md — Mini Spotify
+
+> Memoria tecnica do projeto. Criado 28/11/2026.
+> Workspace: `Documents\Matheus Docs\MinimaX\Minispotify`
+> Tipo: **APP** (web app estatico, GitHub Pages)
+
+## O que e
+
+Player de musica pessoal do Matheus. Nasceu do problema: *"sempre sou interrompido
+pela Alexa que esta no meu Spotify"* — ele queria ouvir musica DELE sem a Alexa
+tomar conta. App tipo Spotify, com a biblioteca **dele** (as playlists do
+Spotify dele), sem depender do Spotify nao.
+
+⚠️ **Correção 28/11 (o Matheus):** a 1ª versão do app usou a biblioteca do
+projeto `Radio Loja` (reggae/jazz/nacionais — musica ambiente da loja). **Foi
+errado**: ele quer a musica DELE, nao a da loja. A biblioteca agora vem do
+**Spotify dele** (importada sem login). A pasta da loja continua disponivel
+(`--incluir-loja`), mas **nao e o padrao**.
+
+## Estado atual
+
+- App completo e testado (teste ponta a ponta via DevTools Protocol).
+- **Pipeline pronto:** importar playlists do Spotify (sem login) → baixar com
+  yt-dlp → manifesto com capa/duração exatos do Spotify → app toca.
+- **Falta:** as playlists DELE (o Matheus precisa mandar os links) e o
+  "ok" pra publicar (repo + Pages + upload do audio).
+
+## Stack e acesso
+
+| Item | Valor |
+|---|---|
+| Stack | HTML + CSS + JS puro (sem framework, sem build) · Python 3.14 nos scripts |
+| Deploy | GitHub Pages (repo `faccod/minispotify`, branch `main`, path `/`) |
+| Audio | GitHub Release `v1` (nao cabe no repo: >100 MB/arquivo) |
+| Repo | `faccod/minispotify` (publico — Pages no plano gratis exige repo publico) |
+| URL | `https://faccod.github.io/minispotify/` |
+| Token | Gerenciador de Credenciais do Windows (GCM) — nunca em arquivo |
+
+## O pipeline (3 comandos)
+
+```powershell
+python scripts\importar_spotify.py <link1> <link2>   # 1) le as playlists SEM login
+python scripts\baixar_spotify.py --limite 5            # 2) yt-dlp baixa as faixas (MP3 192k)
+python scripts\gerar_manifesto.py                      # 3) monta dados/playlist.json
+```
+
+- **1) Importar:** `open.spotify.com/embed/playlist/<id>` tem um JSON
+  (`__NEXT_DATA__`) com nome, capa, cores e a trackList (titulo, artista,
+  duracao em **ms**, ate a previa em MP3). **So funciona com playlist PUBLICA.**
+- **2) Baixar:** yt-dlp procura `artista - titulo` no YouTube e escolhe o video
+  certo comparando **titulo + duracao** (a duracao do Spotify desempata live/
+  cover/remix). Arquivo salvo como `<spotify_id> - <artista> - <titulo>.mp3` —
+  o prefixo com o id do Spotify e o que amarra o arquivo a metadata.
+- **3) Manifesto:** le `biblioteca/<playlist>/` + `dados/spotify/*.json`.
+  Spotify da titulo/artista/duracao/capa exatos; sem Spotify, cai no nome do
+  arquivo + ffprobe.
+
+## Conexao com a conta Spotify dele (spotify.js)
+
+O app tem um botao **"Conectar ao Spotify"** (Ajustes): fluxo **PKCE** (public
+client, sem client_secret — funciona em app 100% estatico). O Client ID nao e
+segredo: ele cola no campo e o app monta a URL de autorizacao.
+
+Depois de conectar, o menu **"Minhas playlists (Spotify)"** lista as playlists
+dele pela Web API (`GET /me/playlists`) — **inclusive as privadas** — e cada
+faixa (`GET /playlists/{id}/items`) com capa e duracao exatas. Se a faixa tem
+MP3 baixado (match pelo `spotify_id`), o app toca local; se nao tem, abre no
+Spotify.
+
+⚠️ **Requisitos do Spotify (verificados em nov/2026):**
+- **Development Mode** (app novo): exige **Premium do dono** (ele tem ✅),
+  **5 usuarios** allowed (so ele), **1 Client ID** (agora ate 25 por conta).
+- O **email dele precisa estar na allowlist** do app (dashboard → User Management).
+- **`GET /me/playlists` e `GET /playlists/{id}/items` funcionam em dev mode** ✅.
+- **Extended Quota e inviavel** para uso pessoal (exige empresa registrada +
+  250 mil MAU) — sem caminho.
+- 🚨 **O Web Playback SDK esta QUEBRADO em Development Mode** desde fev/2026:
+  `player.connect()` fica pendurado para sempre e o SDK nem chama o
+  `getOAuthToken`. **Ou seja: nao da pra tocar a conta dele DENTRO do app.**
+  Por isso o audio vem do yt-dlp (offline + online) e nao do SDK.
+- Endpoints removidos pra app novo (nov/2024): browse/featured, recommendations,
+  audio-features e **preview_url** (as previas do embed continuam funcionando).
+
+## Offline
+
+O botao **⬇** na faixa salva o MP3 no **Cache Storage** do aparelho
+(`minispotify-audio-v1`, chave `/minispotify-audio/<id>.mp3`). O player procura
+o cache **antes** da rede e toca de um `blob:` — ou seja, **funciona sem
+internet**. Testado: 4,1 MB salvos e tocando via blob.
+
+## As 3 origens do audio
+
+| Origem | Quando | URL |
+|---|---|---|
+| **GitHub Release** | app em https (GitHub Pages) | `https://github.com/faccod/minispotify/releases/download/v1/<id>.mp3` |
+| **Rede local (LAN)** | app aberto em http:// pelo servidor do PC | `http://<ip>:8787/biblioteca/<playlist>/<arquivo>` |
+| **Radio** | radio-browser, CORS liberado | `https://de1.api.radio-browser.info/json/` |
+
+⚠️ **Mistura de conteudo:** em https o navegador BLOQUEIA `http://<ip>`.
+O modo rede so funciona com o app servido pelo `scripts/servidor_audio.py`
+(http://IP:8787). O app detecta e avisa em vez de falhar calado.
+
+## Como rodar localmente
+
+```powershell
+python scripts\servidor_audio.py      # app + audio em http://<ip>:8787
+node scripts\teste_e2e.mjs            # teste ponta a ponta (Chrome headless)
+```
+
+## Publicar
+
+```powershell
+python scripts\publicar.py            # cria repo, push, ativa Pages
+python scripts\subir_audio.py         # sobe o audio pro Release (resume)
+python scripts\subir_audio.py --limite 5   # testa com 5 faixas
+```
+
+## Pendencias e cuidados
+
+- **Audio no Release = publico.** Qualquer um com o link baixa. Se ele quiser
+  privado, o caminho e so o modo LAN (zero upload, so funciona em casa).
+- **Upload longo** = demorado. `subir_audio.py` e resumivel (pula o que ja
+  foi) — pode derrubar e rodar de novo sem perder nada.
+- **Playlist do Spotify precisa ser PUBLICA** pra importar sem login.
+- Feriados/ferias: sem ligacao com o Calendario (datas do audio sao as do arquivo).
+
+## Regras de integracao
+
+1. **Toda pendencia nova deste projeto vai pro quadro** →
+   `Documents\Matheus Docs\_Mavis\quadro\PENDENCIAS.md`
+2. **Regra que vale pra todos os projetos** → memoria global (`memory` tool, target=main)
+3. **Detalhe tecnico deste projeto** → **este** AGENTS.md (nao duplica no quadro)
+4. **1 chat por projeto**: este chat executa, o chat "Rotina & Projetos" coordena.
+5. **Credenciais nunca** no quadro, na memoria ou no git.
+
+## Detalhes que custaram tempo (nao repetir)
+
+- **`[hidden]` nao funciona se o CSS define `display`** — o modal de Ajustes
+  abria sozinho. Precisa de `[hidden]{display:none !important}`.
+- **oEmbed do YouTube** resolve artista/titulo: `author_name` vem como
+  "Natiruts - Topic" (tirar o sufixo "- Topic"). Canal que e label/fachada
+  ("Trojan Records Official") **nao** e artista — o artista vem do nome do arquivo.
+- Nome de arquivo as vezes esta **invertido**: "Three Little Birds (1977) - Bob
+  Marley & The Wailers" → o artista vem depois. Detecta por ano entre parenteses.
+- `SimpleHTTPRequestHandler` **nao suporta Range** → seek nao funciona. Tem que
+  implementar `send_head` + `copyfile` (206 + Content-Range).
+- `translate_path` do `SimpleHTTPRequestHandler` faz `unquote` — ao sobrescrever,
+  **precisa repetir o unquote**, senao arquivo com acento/espaco da 404.
+- ID do YouTube no nome do arquivo (`[ID]`) = nome do asset no Release (URL-safe,
+  estavel, deduplica: 27 duplicatas entre REGGAE e NACIONAIS).
+- **ID no HTML e no JS tem que bater**: `btnMudo` vs `btnMuto` derrubou o app
+  inteiro (o `iniciar()` morria antes de render). Hoje tem um aviso no console
+  pra qualquer id faltando.
+- **BOM:** `Set-Content -Encoding UTF8` no PowerShell 5.1 grava BOM — quebra o
+  `node --check` e suja o JS. Reescrever sem BOM via Python.
+- **`function.Callback()` com ponto** (`function.Callback`) = SyntaxError
+  silencioso no navegador (o `node --check` pega). Sempre `node --check` antes.

@@ -1,0 +1,460 @@
+{
+ "id": "37i9dQZF1DXcBWIGoYBM5M",
+ "nome": "Today’s Top Hits",
+ "capa": "https://i.scdn.co/image/ab67706f00000002e348e0feea8739b7d101c3d2",
+ "cores": {},
+ "total": 50,
+ "duracao_total_ms": 9994600,
+ "faixas": [
+  {
+   "id": "1o9mAOmNm3wT2NdyGV1Ard",
+   "titulo": "Babydoll",
+   "artista": "Jamie Miller",
+   "duracao_ms": 178822,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/aaf6fc2f4516963243325a71453dd8582cb4dacf",
+   "tocavel": true
+  },
+  {
+   "id": "3h5T5JypYU7huFiVYhv1dr",
+   "titulo": "BbY WOW",
+   "artista": "KAROL G, Judeline, rusowsky",
+   "duracao_ms": 225834,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/f6ab45a8375c5bcf6f03161edd9f44c1fad501c8",
+   "tocavel": true
+  },
+  {
+   "id": "4HCOHRCSQelz2GPX8iTamO",
+   "titulo": "Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Original Score]",
+   "artista": "Justice, Tame Impala, SZA, Grand Theft Auto VI, King Gizzard & The Lizard Wizard",
+   "duracao_ms": 224877,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/cb0328e37a27c1825db0ae890ec249f1ec42adbd",
+   "tocavel": true
+  },
+  {
+   "id": "70cHKK8bHAfJrOGVnfRG9J",
+   "titulo": "Nicole Kidman",
+   "artista": "ADÉLA",
+   "duracao_ms": 181270,
+   "explicito": true,
+   "previa": "https://p.scdn.co/mp3-preview/68bc3cb0611cfe6569ce56eeb025359233168a69",
+   "tocavel": true
+  },
+  {
+   "id": "2sFepQNyl1WjpROruP8bJ0",
+   "titulo": "Housewife",
+   "artista": "Tate McRae",
+   "duracao_ms": 208810,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/724b097d9dc53e0541de27d199adfe3f610944ba",
+   "tocavel": true
+  },
+  {
+   "id": "0eAuGrXyGFYwur9ARUe7LJ",
+   "titulo": "Earrings",
+   "artista": "Malcolm Todd",
+   "duracao_ms": 151500,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/20a1469df9f65a51878811bbe49979c418abc1b7",
+   "tocavel": true
+  },
+  {
+   "id": "3zOYmiNOuyDL0ClxJcEJ0T",
+   "titulo": "Stop The Wedding!",
+   "artista": "Ashe",
+   "duracao_ms": 198840,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/8a374e33d78679e1143d7a07797ddfa0225f8586",
+   "tocavel": true
+  },
+  {
+   "id": "4EoJ151oQ5jY48z4RhSE96",
+   "titulo": "the cure",
+   "artista": "Olivia Rodrigo",
+   "duracao_ms": 297090,
+   "explicito": true,
+   "previa": "https://p.scdn.co/mp3-preview/7559346825a2233855b5fc77e84a954606de3444",
+   "tocavel": true
+  },
+  {
+   "id": "7ujApz6iFP3PmKIDGcaGbe",
+   "titulo": "Great Expectation",
+   "artista": "SIENNA SPIRO",
+   "duracao_ms": 173975,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/f82f2f3e714a66934fc309e357cbf249ad045f62",
+   "tocavel": true
+  },
+  {
+   "id": "7bxaFZ1O3cHkgLKMsdC3xR",
+   "titulo": "Loser",
+   "artista": "Tame Impala",
+   "duracao_ms": 223069,
+   "explicito": true,
+   "previa": "https://p.scdn.co/mp3-preview/0015e9347a45b62215447eba657b2fc3ce279d2d",
+   "tocavel": true
+  },
+  {
+   "id": "20jbSiX29FDX4oQxBXyUEi",
+   "titulo": "hate that i made you love me",
+   "artista": "Ariana Grande",
+   "duracao_ms": 197949,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/9fb8e09c9facc2d9443b6e57ae36d47bf83c01b8",
+   "tocavel": true
+  },
+  {
+   "id": "7koaKeYj2Xkw1vItkRUlX4",
+   "titulo": "Go Easy (from GTAVI: The Album)",
+   "artista": "Dua Lipa, Grand Theft Auto VI",
+   "duracao_ms": 191500,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/5d0d70b6e20a0684330a71d3161b59b1fd184a0e",
+   "tocavel": true
+  },
+  {
+   "id": "0QPdjsMOUhwouq1NS3HwfQ",
+   "titulo": "Coming Up Roses",
+   "artista": "Harry Styles",
+   "duracao_ms": 248866,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/03a64c71a3d7477335cd39a069e0e175e65798b6",
+   "tocavel": true
+  },
+  {
+   "id": "65DbTqJKhbwqYbZ1Okr0rc",
+   "titulo": "Choosin' Texas",
+   "artista": "Ella Langley",
+   "duracao_ms": 232226,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/ad3f225321f11467402cc47e09f9ea1195f3de91",
+   "tocavel": true
+  },
+  {
+   "id": "1qbmS6ep2hbBRaEZFpn7BX",
+   "titulo": "Man I Need",
+   "artista": "Olivia Dean",
+   "duracao_ms": 184000,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/0a36635f94b4e44e6e4f5b7edb3f501d458812d9",
+   "tocavel": true
+  },
+  {
+   "id": "4qW3BbQAwZsrnu8a3ZRdyT",
+   "titulo": "Self Aware",
+   "artista": "Temper City",
+   "duracao_ms": 180740,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/98af5b6b77831ad55b6d1129148745705a311973",
+   "tocavel": true
+  },
+  {
+   "id": "11hcBLPtbMp4aQI6zGQLub",
+   "titulo": "Patient Zero",
+   "artista": "Taylor Swift",
+   "duracao_ms": 225868,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/3b622221c4b4a6c28ef70ed256b47ef825108142",
+   "tocavel": true
+  },
+  {
+   "id": "0kosUz0jePvjiz4ctmR6wL",
+   "titulo": "Dai Dai",
+   "artista": "Shakira, Burna Boy",
+   "duracao_ms": 223448,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/a6955a6725dcf614e9915396987847ea0b509580",
+   "tocavel": true
+  },
+  {
+   "id": "7yNf9YjeO5JXUE3JEBgnYc",
+   "titulo": "Babydoll",
+   "artista": "Dominic Fike",
+   "duracao_ms": 97960,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/bf5ab98492256120bd9c48658e9c899c8692f77f",
+   "tocavel": true
+  },
+  {
+   "id": "3XmwAZpIMNpTJy8faw3ajD",
+   "titulo": "expectations (feat. Chappell Roan)",
+   "artista": "Olivia Rodrigo, Chappell Roan",
+   "duracao_ms": 223935,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/cc5b59142bd150799f61068e522f8aaa120d28c9",
+   "tocavel": true
+  },
+  {
+   "id": "02HyFYmpzt02VJ8k0CqxKj",
+   "titulo": "Ain't In LA",
+   "artista": "ADÉLA",
+   "duracao_ms": 184927,
+   "explicito": true,
+   "previa": "https://p.scdn.co/mp3-preview/a3d0119e3182fbb19636c2a44737fa3e0b71f939",
+   "tocavel": true
+  },
+  {
+   "id": "3FZoov0ORtnr8TznSNI1y2",
+   "titulo": "brand new chanel$",
+   "artista": "Slayyyter",
+   "duracao_ms": 238505,
+   "explicito": true,
+   "previa": "https://p.scdn.co/mp3-preview/e7adcb7738b065e09c2681133c76aed911e7bc77",
+   "tocavel": true
+  },
+  {
+   "id": "4h3tY2zV4easaHEAbHVmgj",
+   "titulo": "Blood In Your Eyes (from GTAVI: The Album)",
+   "artista": "Tove Lo, Grand Theft Auto VI",
+   "duracao_ms": 161219,
+   "explicito": true,
+   "previa": "https://p.scdn.co/mp3-preview/b3b65b77d11e4158a72436276ba9afe45f53ced3",
+   "tocavel": true
+  },
+  {
+   "id": "3ouNEk0tv5TTi8VWMe1xbX",
+   "titulo": "Animal",
+   "artista": "KATSEYE",
+   "duracao_ms": 158494,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/65040556453e4f1c76bcefebf54a718521588331",
+   "tocavel": true
+  },
+  {
+   "id": "7MZHqgTVTnN6xZGYAcEEAf",
+   "titulo": "Rein Me In (with Olivia Dean)",
+   "artista": "Sam Fender, Olivia Dean",
+   "duracao_ms": 339410,
+   "explicito": true,
+   "previa": "https://p.scdn.co/mp3-preview/6c85f9e4507e93478ee4adb7782f1a35a9d0e1ce",
+   "tocavel": true
+  },
+  {
+   "id": "55lijDD6OAjLFFUHU9tcDm",
+   "titulo": "WHERE IS MY HUSBAND!",
+   "artista": "RAYE",
+   "duracao_ms": 197142,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/0194ff4186a1f53bff2cdf6d7660289ca8eb0e7e",
+   "tocavel": true
+  },
+  {
+   "id": "5y2ijHECwFYWqcAHKTZgzD",
+   "titulo": "Risk It All",
+   "artista": "Bruno Mars",
+   "duracao_ms": 204068,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/2467ff71a7508c57a62112ee5beb996bd6b9e957",
+   "tocavel": true
+  },
+  {
+   "id": "6QKpHmO41jkd9pTp0FfmHs",
+   "titulo": "UNETHICAL",
+   "artista": "Faouzia",
+   "duracao_ms": 219864,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/7600d81f153683eb1265f92aa5567cc313658481",
+   "tocavel": true
+  },
+  {
+   "id": "4W6yulge3h7FSy0zGFrNKs",
+   "titulo": "Orbiter",
+   "artista": "Noah Kahan",
+   "duracao_ms": 286967,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/3f175c1a53a23119bfe50c9ca04e68d27d3131a5",
+   "tocavel": true
+  },
+  {
+   "id": "3lIHa4fUwNKOCSS5k3Za0i",
+   "titulo": "nothing",
+   "artista": "Steve Lacy",
+   "duracao_ms": 149663,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/bedfee5464885562895f31f7c7ee90b658452ae4",
+   "tocavel": true
+  },
+  {
+   "id": "4LfCY65LvojKjWEnU7fNN4",
+   "titulo": "stupid song",
+   "artista": "Olivia Rodrigo",
+   "duracao_ms": 209680,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/894b272aa0422aeebe856825b55e5c736a9bc5ee",
+   "tocavel": true
+  },
+  {
+   "id": "3oTuTpF1F3A7rEC6RKsMRz",
+   "titulo": "Raindance (feat. Tems)",
+   "artista": "Dave, Tems",
+   "duracao_ms": 219743,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/7d860804d259f81b4a7bc04900a5410d99995fd4",
+   "tocavel": true
+  },
+  {
+   "id": "30YpKShBDGUAGfUx2BfVIb",
+   "titulo": "Burn This Shit Down (from GTAVI: The Album)",
+   "artista": "Travis Scott, Grand Theft Auto VI",
+   "duracao_ms": 260000,
+   "explicito": true,
+   "previa": "https://p.scdn.co/mp3-preview/ff715684e6e2627a846e542c0a0d1026ea09b1b3",
+   "tocavel": true
+  },
+  {
+   "id": "514joG57v4yKTsfQmz7stz",
+   "titulo": "Janice STFU",
+   "artista": "Drake",
+   "duracao_ms": 237344,
+   "explicito": true,
+   "previa": "https://p.scdn.co/mp3-preview/1de9b315e1aa811aedaf905b1058b668b2d3146e",
+   "tocavel": true
+  },
+  {
+   "id": "3sK8wGT43QFpWrvNQsrQya",
+   "titulo": "DtMF",
+   "artista": "Bad Bunny",
+   "duracao_ms": 237117,
+   "explicito": true,
+   "previa": "https://p.scdn.co/mp3-preview/e41ce6b82410d81c08baacca2a7169e5ace4287d",
+   "tocavel": true
+  },
+  {
+   "id": "36idurZmYRjJ56KQ8JD9bN",
+   "titulo": "Boston",
+   "artista": "STELLA LEFTY",
+   "duracao_ms": 170859,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/7ffa15bbf70382813f8661408e976cc41655b367",
+   "tocavel": true
+  },
+  {
+   "id": "7e4zDInS6tA2jwzphvs2Ay",
+   "titulo": "Jamaican (Bam Bam)",
+   "artista": "HUGEL, SOLTO (FR)",
+   "duracao_ms": 156393,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/90e14dd98b61140a5259ce400de788704d406742",
+   "tocavel": true
+  },
+  {
+   "id": "0GfWxo8gFJKgQ96tBrq3qo",
+   "titulo": "Stuck",
+   "artista": "LANY",
+   "duracao_ms": 183803,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/1f1f5bbd5d7c5447bdac43bff8685a5cb08bee0d",
+   "tocavel": true
+  },
+  {
+   "id": "1DwscornXpj8fmOmYVlqZt",
+   "titulo": "Stateside + Zara Larsson",
+   "artista": "PinkPantheress, Zara Larsson",
+   "duracao_ms": 184761,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/cc3201e7ed85d09f1683e591fd2eb964ea7247a6",
+   "tocavel": true
+  },
+  {
+   "id": "6sGIMrtIzQjdzNndVxe397",
+   "titulo": "So Easy (To Fall In Love)",
+   "artista": "Olivia Dean",
+   "duracao_ms": 169000,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/e0ea7353932017364bdb12dc776e89b360abac42",
+   "tocavel": true
+  },
+  {
+   "id": "0pMoUGdpD8nupNP1mSdZUn",
+   "titulo": "You’re Under Arrest",
+   "artista": "ILLIT",
+   "duracao_ms": 181911,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/289c7ac42f3858a230fd02012aba74feb32db777",
+   "tocavel": true
+  },
+  {
+   "id": "7tICCrK3CcyRFKza7yrR0z",
+   "titulo": "Homewrecker",
+   "artista": "sombr",
+   "duracao_ms": 209066,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/d46acdc8f94c6fa471388c7a10c619bb08c88197",
+   "tocavel": true
+  },
+  {
+   "id": "4EVSMqqVEehvyyOBmjNTlA",
+   "titulo": "Lies (feat. Lana Del Rey)",
+   "artista": "Zach Bryan, Lana Del Rey",
+   "duracao_ms": 220588,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/46a21f2dd3bdd6c6aa0a6be40f91498ac0572ed7",
+   "tocavel": true
+  },
+  {
+   "id": "3DS1UrDXwnpnYZsLjNnugt",
+   "titulo": "Lost in It",
+   "artista": "Gracie Abrams",
+   "duracao_ms": 175970,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/a8711df40ece596c20a973c553fd9264f1d88ba6",
+   "tocavel": true
+  },
+  {
+   "id": "2oWFJJW9d1bIra3zHjR6GO",
+   "titulo": "bloodstream",
+   "artista": "Alyssa Grace",
+   "duracao_ms": 177428,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/f1e7acbb1c04e8ba21d08d2402cf069a8eed8f96",
+   "tocavel": true
+  },
+  {
+   "id": "0FZd4IaxB12sUTKSUUGwWq",
+   "titulo": "STORM II",
+   "artista": "GENER8ION, Yung Lean",
+   "duracao_ms": 173433,
+   "explicito": true,
+   "previa": "https://p.scdn.co/mp3-preview/369b246146e99c2f6ebabf5dfb9e20df98b8fe65",
+   "tocavel": true
+  },
+  {
+   "id": "4TnnvhiNjsYdcHxODzNiKA",
+   "titulo": "IMPULSIVE",
+   "artista": "Thekidszn",
+   "duracao_ms": 156106,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/8cdc36cf5964488aa7c4740cab8dcf4512f802d4",
+   "tocavel": true
+  },
+  {
+   "id": "6VDw2mGBIa4csypjOhS6JT",
+   "titulo": "Suzuki (from GTAVI: The Album)",
+   "artista": "Fuerza Regida, Grand Theft Auto VI",
+   "duracao_ms": 111655,
+   "explicito": true,
+   "previa": "https://p.scdn.co/mp3-preview/d6b6491f153c1da3fee3c88f84207f703d42c247",
+   "tocavel": true
+  },
+  {
+   "id": "37UCSVSqiPGdR1DijOFyYY",
+   "titulo": "Midnight Sun",
+   "artista": "Zara Larsson",
+   "duracao_ms": 189898,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/c5bbc379559c92c9d07e2cebf4a1e14029d01331",
+   "tocavel": true
+  },
+  {
+   "id": "68lbSrXDORS51pmyjZv712",
+   "titulo": "SWIM",
+   "artista": "BTS",
+   "duracao_ms": 159007,
+   "explicito": false,
+   "previa": "https://p.scdn.co/mp3-preview/acafb81cc609de53b9687a40f214f79d828b6947",
+   "tocavel": true
+  }
+ ]
+}

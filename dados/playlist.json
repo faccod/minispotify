@@ -1,0 +1,39 @@
+{
+ "gerado_em": "2026-11-28 11:40",
+ "total": 1,
+ "duracao_total_seg": 179,
+ "duracao_total_hms": "0h02m",
+ "tamanho_bytes": 4283757,
+ "playlists": [
+  {
+   "id": "minha:Today's Top Hits",
+   "nome": "Today's Top Hits",
+   "capa": "",
+   "cor": "#1ed760",
+   "origem": "minha",
+   "total": 1,
+   "duracao_total": 179,
+   "faixas": [
+    "1o9mAOmNm3wT2NdyGV1Ard"
+   ]
+  }
+ ],
+ "faixas": [
+  {
+   "id": "1o9mAOmNm3wT2NdyGV1Ard",
+   "spotify_id": "1o9mAOmNm3wT2NdyGV1Ard",
+   "pasta": "Today's Top Hits",
+   "origem": "minha",
+   "ext": "mp3",
+   "titulo": "Babydoll",
+   "artista": "Jamie Miller",
+   "duracao": 178.8,
+   "codec": "?",
+   "canais": 0,
+   "bitrate": 0,
+   "bytes": 4283757,
+   "arquivo_origem": "Today's Top Hits/1o9mAOmNm3wT2NdyGV1Ard - Jamie Miller - Babydoll.mp3",
+   "playlist": "minha:Today's Top Hits"
+  }
+ ]
+}

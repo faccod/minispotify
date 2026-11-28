@@ -1,0 +1,12 @@
+# artefatos de build e progresso local
+dados/_tmp/
+dados/upload-progress.json
+dados/_exemplo/
+dados/download-spotify.json
+__pycache__/
+*.pyc
+t_probe.html
+.DS_Store
+
+# os MP3 NAO vao no repo (2,3 GB > 100 MB/arquivo): vao no Release do GitHub
+biblioteca/
