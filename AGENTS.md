@@ -20,10 +20,14 @@ errado**: ele quer a musica DELE, nao a da loja. A biblioteca agora vem do
 ## Estado atual
 
 - App completo e testado (teste ponta a ponta via DevTools Protocol).
+- **PUBLICADO**: repo `faccod/minispotify` (publico) + Pages em
+  `https://faccod.github.io/minispotify/` (status `built`, build `success`).
+- **Release `v1` criado** (id 461632294) com 1 faixa de teste — o upload roda
+  a **3,7 MB/s** (2,3 GB ≈ 10 min).
 - **Pipeline pronto:** importar playlists do Spotify (sem login) → baixar com
   yt-dlp → manifesto com capa/duração exatos do Spotify → app toca.
-- **Falta:** as playlists DELE (o Matheus precisa mandar os links) e o
-  "ok" pra publicar (repo + Pages + upload do audio).
+- **Offline funcionando no app publicado** (botao ⬇ + service worker).
+- **Falta:** as playlists DELE (precisa do Client ID) e baixar as faixas.
 
 ## Stack e acesso
 
@@ -84,9 +88,45 @@ Spotify.
 ## Offline
 
 O botao **⬇** na faixa salva o MP3 no **Cache Storage** do aparelho
-(`minispotify-audio-v1`, chave `/minispotify-audio/<id>.mp3`). O player procura
-o cache **antes** da rede e toca de um `blob:` — ou seja, **funciona sem
-internet**. Testado: 4,1 MB salvos e tocando via blob.
+(`minispotify-audio-v1`, chave `minispotify-audio/<id>.mp3`) — e o `<audio>`
+toca dali, **sem internet**. Testado no app publicado: `viaBotao: true`,
+`readyState 4`, duracao 178,4s, sem erro.
+
+### ⚠️ O truque do CORS (o GitHub nao manda ACAO)
+
+`https://github.com/<repo>/releases/download/v1/x.mp3` responde **302** pra
+`release-assets.githubusercontent.com` — e **nenhum dos dois manda
+`Access-Control-Allow-Origin`**. (A API `api.github.com` manda `ACAO: *`, mas
+redireciona pro mesmo host.) Entao `fetch()` cross-origin do app e bloqueado.
+
+**A saida: passar o audio pelo service worker.**
+1. O app baixa com `fetch(url, { mode: 'no-cors' })` → resposta **opaca** (o
+   corpo nao e legivel, mas os bytes ficam no navegador).
+2. `cache.put(chave, respOpaque)` — **opaque pode ser guardado** (status 0;
+   so 206 e rejeitado).
+3. O `<audio>` pede a URL **de mesma origem** `minispotify-audio/<id>.mp3` → o
+   SW devolve do cache → toca.
+
+💡 O corpo opaco tem tamanho 0 quando lido (`hit.blob()` → vazio) — isso e
+normal, nao e bug. O que prova que gravou e `readyState`/`duration` do audio.
+
+### ⚠️ Caminho do cache tem que ser RELATIVO
+
+O app no Pages vive em `/minispotify/` (subpasta). Um caminho **absoluto**
+(`/minispotify-audio/x.mp3`) resolve pra `https://faccod.github.io/minispotify-audio/...`
+— fora do repo, 404. Use relativo: `minispotify-audio/<id>.mp3`.
+
+### ⚠️ Service worker: REDE PRIMEIRO no app
+
+Cache-first no shell do app = **correcao minha nunca chega nele** (o browser
+serve o app.js velho do cache). O SW agora usa rede-primeiro pra `html/css/js/dados`
+e cache-only pro audio. Foi esse bug que mascarou o problema do caminho
+absoluto por dois testes seguidos.
+
+### ⚠️ O teste E2E precisa tolerar o reload
+
+`location.reload()` no teste derruba o contexto do CDP ("Execution context was
+destroyed") — o `avaliar()` agora tenta de novo ate 4x.
 
 ## As 3 origens do audio
 

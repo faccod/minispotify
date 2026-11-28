@@ -78,7 +78,11 @@ const r = await cdp.avaliar(`
   // 1) baixa pro cache (o botao ⬇ da linha)
   const botao = linha.querySelector('[data-acao="offline"]');
   if (botao) botao.click();
-  await new Promise(r => setTimeout(r, 5000));
+  await new Promise(r => setTimeout(r, 6000));
+
+  // 1a) o BOTAO sozinho ja gravou?
+  const c0 = await caches.open('minispotify-audio-v1');
+  const viaBotao = !!(await c0.match(chave));
 
   // 1b) refaz na mao pra ver o erro exato
   const manual = await (async () => {
@@ -96,7 +100,7 @@ const r = await cdp.avaliar(`
   // 2) o cache tem a entrada?
   const cache = await caches.open('minispotify-audio-v1');
   const hit = await cache.match(chave);
-  const info = { manual: manual, temEntrada: !!hit, tipo: hit ? hit.type : null, status: hit ? hit.status : null };
+  const info = { viaBotao: viaBotao, manual: manual, temEntrada: !!hit, tipo: hit ? hit.type : null, status: hit ? hit.status : null };
 
   // 3) o <audio> tocando direto pela URL do service worker
   const p = document.getElementById('player');

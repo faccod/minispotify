@@ -209,7 +209,7 @@ async function main() {
       btn.click();
       await new Promise(r => setTimeout(r, 3500));
       const cache = await caches.open('minispotify-audio-v1');
-      const hit = await cache.match('/minispotify-audio/' + id + '.mp3');
+      const hit = await cache.match('minispotify-audio/' + id + '.mp3');   // chave RELATIVA (subpasta do Pages)
       return { id, salvou: !!hit, bytes: hit ? (await hit.blob()).size : 0 };`);
     if (off.semBotao) {
       const temOffline = await cdp.avaliar(`
