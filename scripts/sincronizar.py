@@ -188,6 +188,46 @@ def baixar_faixas(faixas, pasta, log, limite=None):
     return ok, falhas, desistidas
 
 
+def mesclar_trilhas(meta):
+    """Junta as trilhas de ESTUDO no catalogo.
+
+    Sem isso, o manifesto gerado no CI (que sai do catalogo, nao da pasta)
+    apagaria as trilhas da view "Trilhas de estudo".
+    """
+    dir_trilhas = RAIZ / "dados" / "trilhas"
+    n = 0
+    if not dir_trilhas.exists():
+        return 0
+    for arq in sorted(dir_trilhas.glob("*.json")):
+        try:
+            pl = json.loads(arq.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        pasta = pl.get("nome") or arq.stem
+        for f in pl.get("faixas", []):
+            nome_arq = f.get("arquivo") or ("%s - %s - %s.mp3" % (
+                f["id"], bs.sanejar(f.get("artista", ""), 45), bs.sanejar(f.get("titulo", ""), 60)))
+            local = RAIZ / "trilhas" / pasta / nome_arq
+            mm.upsert(meta, {
+                "id": f["id"],
+                "spotify_id": None,
+                "assunto": f.get("assunto", "") or pl.get("assunto", ""),
+                "pasta": pasta,
+                "origem": "trilha",
+                "ext": "mp3",
+                "titulo": f.get("titulo", ""),
+                "artista": f.get("artista", ""),
+                "duracao": round((f.get("duracao_ms") or 0) / 1000, 1),
+                "codec": "mp3", "canais": 2, "bitrate": 192,
+                "bytes": local.stat().st_size if local.exists() else 0,
+                "arquivo_origem": "%s/%s" % (pasta, nome_arq),
+                "playlist": "trilha:%s" % pasta,
+                "playlist_nome": pasta,
+            })
+            n += 1
+    return n
+
+
 def main():
     args = sys.argv[1:]
     so_detectar = "--detectar" in args
@@ -305,6 +345,10 @@ def main():
     INDICE.write_text(json.dumps(indice, ensure_ascii=False, indent=1), encoding="utf-8")
 
     mm.salvar(meta)
+    n_trilhas = mesclar_trilhas(meta)
+    mm.salvar(meta)
+    if n_trilhas:
+        print("[OK] %d faixas de trilha de estudo no catalogo" % n_trilhas)
     # o que da pra tocar = o que ta no Release + o que baixou agora nesta maquina
     disp = mm.disponiveis_release() | mm.disponiveis_locais()
     doc = mm.gerar_manifesto(meta, disponiveis=disp)

@@ -23,7 +23,7 @@ SAIDA = RAIZ / "dados" / "playlist.json"
 
 CORES = ["#1ed760", "#4d9de0", "#f0b429", "#e0567f", "#9b7ff0", "#26c281", "#ff7b54", "#5ac8fa"]
 
-CAMPOS = ("id", "spotify_id", "pasta", "origem", "ext", "titulo", "artista",
+CAMPOS = ("id", "spotify_id", "assunto", "pasta", "origem", "ext", "titulo", "artista",
           "duracao", "codec", "canais", "bitrate", "bytes", "arquivo_origem", "playlist")
 
 
@@ -65,16 +65,16 @@ def remover(meta, ids):
 
 
 def disponiveis_locais():
-    """IDs das faixas que tem MP3 na pasta biblioteca/ (o que da pra tocar)."""
+    """IDs das faixas que tem MP3 na pasta (o que da pra tocar)."""
     ids = set()
-    bib = RAIZ / "biblioteca"
-    if not bib.exists():
-        return ids
-    for pasta in bib.iterdir():
-        if not pasta.is_dir():
+    for raiz in (RAIZ / "biblioteca", RAIZ / "trilhas"):
+        if not raiz.exists():
             continue
-        for f in pasta.rglob("*.mp3"):
-            ids.add(f.stem.split(" - ")[0])
+        for pasta in raiz.iterdir():
+            if not pasta.is_dir():
+                continue
+            for f in pasta.rglob("*.mp3"):
+                ids.add(f.stem.split(" - ")[0])
     return ids
 
 

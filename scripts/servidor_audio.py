@@ -24,6 +24,9 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 MUSICAS = Path(r"C:\Users\Matheus\Documents\Matheus Docs\MinimaX\Radio Loja\MUSICAS")
 BIBLIOTECA = RAIZ / "biblioteca"
+TRILHAS = RAIZ / "trilhas"
+
+ROTAS = {"/musicas/": MUSICAS, "/biblioteca/": BIBLIOTECA, "/trilhas/": TRILHAS}
 
 TIPOS = {
     ".html": "text/html; charset=utf-8",
@@ -45,12 +48,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         # self.path vem cru (com %20, %C3%B3...) -> precisa decodificar
         clean = urllib.parse.unquote(path.split("?", 1)[0].split("#", 1)[0])
         clean = urllib.parse.unquote(clean)
-        if clean.startswith("/musicas/"):
-            rel = clean[len("/musicas/"):]
-            return str(MUSICAS / rel)
-        if clean.startswith("/biblioteca/"):
-            rel = clean[len("/biblioteca/"):]
-            return str(BIBLIOTECA / rel)
+        for prefixo, base in ROTAS.items():
+            if clean.startswith(prefixo):
+                rel = clean[len(prefixo):]
+                return str(base / rel)
         if clean in ("", "/", "/index.html"):
             return str(RAIZ / "index.html")
         alvo = (RAIZ / clean.lstrip("/")).resolve()
@@ -117,15 +118,16 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             restante -= len(bloco)
 
     def do_GET(self):
-        if self.path.startswith("/musicas/") or self.path.startswith("/biblioteca/"):
-            caminho = Path(self.translate_path(self.path))
-            if not caminho.exists() or not caminho.is_file():
-                self.send_error(404, "audio nao encontrado")
-                return
-            base = MUSICAS if self.path.startswith("/musicas/") else BIBLIOTECA
-            if not base.exists() or not caminho.resolve().is_relative_to(base.resolve()):
-                self.send_error(403)
-                return
+        for prefixo, base in ROTAS.items():
+            if self.path.startswith(prefixo):
+                caminho = Path(self.translate_path(self.path))
+                if not caminho.exists() or not caminho.is_file():
+                    self.send_error(404, "audio nao encontrado")
+                    return
+                if not base.exists() or not caminho.resolve().is_relative_to(base.resolve()):
+                    self.send_error(403)
+                    return
+                break
         super().do_GET()
 
     def log_message(self, fmt, *args):

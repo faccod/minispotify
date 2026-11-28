@@ -32,6 +32,7 @@
       <button class="nav-item" data-view="favoritas"><span class="ni-ico">&#9733;</span>Favoritas</button>
       <button class="nav-item" data-view="vistas"><span class="ni-ico">&#8635;</span>Vistas recentemente</button>
       <button class="nav-item" data-view="spotify"><span class="ni-ico">&#9670;</span>Minhas playlists (Spotify)</button>
+      <button class="nav-item" data-view="trilhas"><span class="ni-ico">&#128218;</span>Trilhas de estudo</button>
       <button class="nav-item" data-view="radio"><span class="ni-ico">&#9787;</span>Radio</button>
     </nav>
 
@@ -68,6 +69,29 @@
           <div class="hero-acoes">
             <button class="btn-play" id="btnPlayTudo"><span>&#9654;</span> Tocar</button>
             <button class="btn-ghost" id="btnShuffle"><span>&#128256;</span> Aleatorio</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="foco" id="foco" hidden>
+        <div class="foco-topo">
+          <span class="foco-tag">FOCO DE HOJE</span>
+          <span class="foco-streak" id="focoStreak"></span>
+        </div>
+        <div class="foco-corpo">
+          <div class="foco-capa" id="focoCapa"></div>
+          <div class="foco-info">
+            <div class="foco-assunto" id="focoAssunto">—</div>
+            <div class="foco-titulo" id="focoTitulo">—</div>
+            <div class="foco-meta" id="focoMeta"></div>
+          </div>
+          <div class="foco-timer">
+            <div class="foco-relogio" id="focoRelogio">40:00</div>
+            <div class="foco-barra"><span id="focoBarra"></span></div>
+            <div class="foco-botoes">
+              <button class="btn-play" id="btnFocoComecar"><span>&#9654;</span> Come&ccedil;ar (40 min)</button>
+              <button class="btn-ghost" id="btnFocoFeito">&#10004; Conclu&iacute;i</button>
+            </div>
           </div>
         </div>
       </section>

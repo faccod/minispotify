@@ -29,12 +29,15 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 BIBLIOTECA = RAIZ / "biblioteca"
+TRILHAS = RAIZ / "trilhas"
 SPOTIFY_DIR = RAIZ / "dados" / "spotify"
+TRILHA_DIR = RAIZ / "dados" / "trilhas"
 SAIDA = RAIZ / "dados" / "playlist.json"
 MUSICAS_LOJA = Path(r"C:\Users\Matheus\Documents\Matheus Docs\MinimaX\Radio Loja\MUSICAS")
 
 RE_ID_SPOTIFY = re.compile(r"^([A-Za-z0-9]{22})\s*[-–—]")
 RE_ID_YT = re.compile(r"\[([A-Za-z0-9_-]{11})\]")
+RE_ID_YT_SIMPLES = re.compile(r"^([A-Za-z0-9_-]{11})\s*[-–—]")
 RE_SEP = re.compile(r"\s*[-–—]\s*")
 RE_ANOS = re.compile(r"\b(19|20)\d{2}\b")
 RE_LIXO = re.compile(
@@ -126,24 +129,29 @@ def parece_titulo(s):
 
 
 def carregar_spotify():
-    """mapeia id do Spotify -> dados da faixa, e id/nome -> dados da playlist."""
+    """mapeia id -> dados da faixa, e id/nome -> dados da playlist.
+
+    Le as DUAS fontes: `dados/spotify/` (playlists do Spotify) e
+    `dados/trilhas/` (trilhas de estudo do YouTube). Mesmo formato pros dois.
+    """
     faixas, playlists, por_nome = {}, {}, {}
-    if not SPOTIFY_DIR.exists():
-        return faixas, playlists, por_nome
-    for arq in SPOTIFY_DIR.glob("*.json"):
-        try:
-            pl = json.loads(arq.read_text(encoding="utf-8"))
-        except Exception:
+    for pasta_dir in (SPOTIFY_DIR, TRILHA_DIR):
+        if not pasta_dir.exists():
             continue
-        playlists[pl.get("id", arq.stem)] = {
-            "id": pl.get("id", arq.stem),
-            "nome": pl.get("nome", arq.stem),
-            "capa": pl.get("capa", ""),
-            "cores": pl.get("cores", {}),
-        }
-        por_nome[sem_acento(pl.get("nome", ""))] = playlists[pl.get("id", arq.stem)]
-        for f in pl.get("faixas", []):
-            faixas[f["id"]] = f
+        for arq in sorted(pasta_dir.glob("*.json")):
+            try:
+                pl = json.loads(arq.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            playlists[pl.get("id", arq.stem)] = {
+                "id": pl.get("id", arq.stem),
+                "nome": pl.get("nome", arq.stem),
+                "capa": pl.get("capa", ""),
+                "cores": pl.get("cores", {}),
+            }
+            por_nome[sem_acento(pl.get("nome", ""))] = playlists[pl.get("id", arq.stem)]
+            for f in pl.get("faixas", []):
+                faixas[f["id"]] = f
     return faixas, playlists, por_nome
 
 
@@ -170,6 +178,8 @@ def main():
     fontes = []
     if BIBLIOTECA.exists():
         fontes.append(("minha", BIBLIOTECA))
+    if TRILHAS.exists():
+        fontes.append(("trilha", TRILHAS))
     if incluir_loja and MUSICAS_LOJA.exists():
         fontes.append(("loja", MUSICAS_LOJA))
     if not fontes:
@@ -186,13 +196,14 @@ def main():
         bruto = caminho.stem
         m_sp = RE_ID_SPOTIFY.match(bruto)
         m_yt = RE_ID_YT.search(bruto)
+        m_yt_s = RE_ID_YT_SIMPLES.match(bruto)
 
         spotify_id = m_sp.group(1) if m_sp else None
-        yt_id = m_yt.group(1) if m_yt else None
+        yt_id = m_yt.group(1) if m_yt else (m_yt_s.group(1) if m_yt_s else None)
         vid = spotify_id or yt_id or hashlib.sha1(str(caminho).encode("utf-8")).hexdigest()[:11]
 
-        # ---- metadata do Spotify (quando tem) ----
-        sp = sp_faixas.get(spotify_id) if spotify_id else None
+        # ---- metadata do Spotify/trilha (quando tem) ----
+        sp = sp_faixas.get(vid) or (sp_faixas.get(spotify_id) if spotify_id else None)
         if sp:
             artista = sp.get("artista", "")
             titulo = sp.get("titulo", "")
@@ -200,6 +211,7 @@ def main():
             previa = sp.get("previa", "")
         else:
             limpa = limpar_texto(re.sub(r"^\s*[A-Za-z0-9]{22}\s*[-–—]\s*", "", bruto))
+            limpa = limpar_texto(re.sub(r"^\s*[A-Za-z0-9_-]{11}\s*[-–—]\s*", "", limpa))
             partes = RE_SEP.split(limpa, 1)
             a_arq = partes[0].strip() if len(partes) > 1 else ""
             t_arq = partes[1].strip() if len(partes) > 1 else limpa
@@ -219,6 +231,7 @@ def main():
         return {
             "id": vid,
             "spotify_id": spotify_id,
+            "assunto": (sp or {}).get("assunto", ""),
             "pasta": pasta,
             "origem": origem,
             "ext": caminho.suffix.lower().lstrip("."),

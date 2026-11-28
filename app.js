@@ -16,7 +16,11 @@
   var LAN_PORTA = 8787;
   var RADIO_API = 'https://de1.api.radio-browser.info/json/';
 
-  var K = { fav: 'ms.fav', rec: 'ms.rec', fila: 'ms.fila', cfg: 'ms.cfg' };
+  var K = { fav: 'ms.fav', rec: 'ms.rec', fila: 'ms.fila', cfg: 'ms.cfg', foco: 'ms.foco' };
+
+  // "Foco de hoje": a rotina de 40 min de estudo
+  var FOCO_MIN = 40;
+  var CICLO_ASSUNTOS = ['IA', 'Tributario', 'Empreendedorismo', 'Dia a dia'];
 
   // ---------------------------------------------------------------- estado
   var E = {
@@ -36,6 +40,7 @@
     cfg: { origem: 'auto', ip: '', volume: 1, mudo: false, shuffle: false, repeat: 'off' },
     idx: -1,
     radio: [],
+    foco: { dias: {}, sequencia: 0, ultimoDia: '', vistos: [], timer: null },
     carregando: true,
     erro: ''
   };
@@ -104,6 +109,9 @@
       btnTestar: $('btnTestar'), dicaTeste: $('dicaTeste'), dicaLib: $('dicaLib'),
       spClientId: $('spClientId'), btnConectar: $('btnConectar'), btnDesconectar: $('btnDesconectar'), dicaSpotify: $('dicaSpotify'),
       btnExportar: $('btnExportar'), btnImportar: $('btnImportar'), arqImportar: $('arqImportar'), btnLimparTudo: $('btnLimparTudo'),
+      foco: $('foco'), focoStreak: $('focoStreak'), focoCapa: $('focoCapa'), focoAssunto: $('focoAssunto'),
+      focoTitulo: $('focoTitulo'), focoMeta: $('focoMeta'), focoRelogio: $('focoRelogio'),
+      focoBarra: $('focoBarra'), btnFocoComecar: $('btnFocoComecar'), btnFocoFeito: $('btnFocoFeito'),
       toast: $('toast'), player: $('player')
     };
     audio = el.player;
@@ -116,8 +124,10 @@
     }
 
     carregarConfig();
+    carregarFoco();
     ligarEventos();
     carregarBiblioteca();
+    setInterval(tiqueFoco, 1000);
     iniciarSpotify();
     registrarSW();
   }
@@ -155,6 +165,14 @@
     $('thDuracao').addEventListener('click', function () { ordenar('duracao'); });
 
     el.btnPlayTudo.addEventListener('click', function () { tocarLista(listaAtual(), 0); });
+    el.btnFocoComecar.addEventListener('click', function () {
+      if (E.foco.timer) { pausarFoco(); return; }
+      iniciarFoco();
+    });
+    el.btnFocoFeito.addEventListener('click', function () {
+      if ((E.foco.dias || {})[hoje()]) { toast('Ja concluding hoje :)'); return; }
+      concluirFoco();
+    });
     el.btnShuffle.addEventListener('click', function () {
       E.cfg.shuffle = !E.cfg.shuffle; atualizarBotoesModo(); gravar();
       toast(E.cfg.shuffle ? 'Modo aleatorio ligado' : 'Modo aleatorio desligado');
@@ -354,6 +372,7 @@
     if (v === 'radio') { carregarRadio(); }
     if (v === 'spotify') { E.sp.tracks = null; renderSpotify(); }
     renderHero();
+    renderFoco();
     renderLista();
     renderFila();
   }
@@ -367,6 +386,7 @@
       l = ids.map(function (i) { return E.faixasPorId[i]; }).filter(Boolean);
     } else if (E.view === 'radio') l = [];
     else if (E.view === 'spotify') l = [];
+    else if (E.view === 'trilhas') l = faixasTrilha();
     else if (E.view.indexOf('playlist:') === 0) {
       var pl = E.view.slice(9);
       l = E.faixas.filter(function (f) { return f.playlist === pl; });
@@ -412,6 +432,15 @@
         ? ('Conectado como ' + (u ? (u.display_name || u.id) : '') + ' · ' + E.sp.playlists.length + ' playlists')
         : 'Conecte sua conta Spotify (Ajustes) para ver suas playlists, inclusive as privadas';
       aplicarCapa(el.heroCapa, '', '#1ed760');
+    } else if (E.view === 'trilhas') {
+      var ts = faixasTrilha();
+      var assuntos = assuntosPresentes(ts);
+      el.heroTipo.textContent = 'ESTUDO';
+      el.heroTitulo.textContent = 'Trilhas de estudo';
+      el.heroSub.textContent = ts.length
+        ? (ts.length + ' aulas · ' + tempoTotal(ts) + ' · ' + assuntos.length + ' assuntos · 40 min/dia')
+        : 'Conteudo de estudo (IA, tributacao, empreendedorismo, dia a dia) — ainda nao baixado';
+      aplicarCapa(el.heroCapa, '', '#9b7ff0');
     } else {
       el.heroTipo.textContent = E.view === 'todas' ? 'BIBLIOTECA' : 'COLECAO';
       el.heroTitulo.textContent = nomes[E.view] || 'Musicas';
@@ -465,6 +494,157 @@
         '</div></div>';
     }
     el.lista.innerHTML = html;
+  }
+
+  // ---------------------------------------------------------------- foco de hoje (estudo)
+  function carregarFoco() {
+    try {
+      var d = JSON.parse(localStorage.getItem(K.foco) || '{}');
+      E.foco = {
+        dias: d.dias || {}, sequencia: d.sequencia || 0,
+        ultimoDia: d.ultimoDia || '', vistos: d.vistos || [], timer: d.timer || null
+      };
+    } catch (e) { /* estado corrompido: comeca limpo */ }
+  }
+
+  function gravarFoco() {
+    try { localStorage.setItem(K.foco, JSON.stringify(E.foco)); } catch (e) { /* cota cheia */ }
+  }
+
+  function dataBR(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function hoje() { return dataBR(new Date()); }
+  function ontem() {
+    var d = new Date();
+    d.setDate(d.getDate() - 1);
+    return dataBR(d);
+  }
+
+  function faixasTrilha() {
+    return E.faixas.filter(function (f) { return f.origem === 'trilha'; });
+  }
+
+  function assuntosPresentes(lista) {
+    var out = [];
+    CICLO_ASSUNTOS.forEach(function (a) {
+      if (lista.some(function (f) { return f.assunto === a; })) out.push(a);
+    });
+    lista.forEach(function (f) {
+      if (f.assunto && out.indexOf(f.assunto) < 0) out.push(f.assunto);
+    });
+    return out;
+  }
+
+  // o item do dia: gira os assuntos e pega o primeiro que ele ainda nao viu
+  function itemDoDia() {
+    var ts = faixasTrilha();
+    if (!ts.length) return null;
+    var feitos = Object.keys(E.foco.dias || {}).length;
+    var assuntos = assuntosPresentes(ts);
+    if (!assuntos.length) return ts[0];
+    var assunto = assuntos[feitos % assuntos.length];
+    var doAssunto = ts.filter(function (f) { return f.assunto === assunto; });
+    var vistos = E.foco.vistos || [];
+    var novos = doAssunto.filter(function (f) { return vistos.indexOf(f.id) < 0; });
+    return novos[0] || doAssunto[0];
+  }
+
+  function restamSegundos() {
+    if (!E.foco.timer || !E.foco.timer.alvo) return FOCO_MIN * 60;
+    return Math.max(0, Math.round((E.foco.timer.alvo - Date.now()) / 1000));
+  }
+
+  function tiqueFoco() {
+    if (!E.foco.timer || E.view !== 'trilhas') return;
+    var r = restamSegundos();
+    if (r <= 0) {
+      E.foco.timer = null;
+      gravarFoco();
+      toast('⏰ Tempo de 40 min concluído! Marque como concluído.', 5000);
+    }
+    renderFoco();
+  }
+
+  function iniciarFoco() {
+    var item = itemDoDia();
+    if (!item) { toast('Nenhuma trilha de estudo ainda'); return; }
+    E.foco.timer = { alvo: Date.now() + FOCO_MIN * 60 * 1000 };
+    gravarFoco();
+    renderFoco();
+    // comeca a ouvir o item do dia
+    var l = listaAtual();
+    var idx = -1;
+    for (var i = 0; i < l.length; i++) { if (l[i].id === item.id) { idx = i; break; } }
+    if (idx >= 0) tocarLista(l, idx);
+    else if (E.faixasPorId[item.id]) carregarFaixa(E.faixasPorId[item.id], true);
+  }
+
+  function pausarFoco() {
+    E.foco.timer = null;
+    gravarFoco();
+    renderFoco();
+  }
+
+  function concluirFoco() {
+    var item = itemDoDia();
+    var d = hoje();
+    E.foco.dias[d] = { id: item ? item.id : '', assunto: item ? (item.assunto || '') : '', concluido: true };
+    E.foco.sequencia = (E.foco.ultimoDia === ontem()) ? (E.foco.sequencia + 1) : 1;
+    E.foco.ultimoDia = d;
+    if (item && (E.foco.vistos || []).indexOf(item.id) < 0) {
+      E.foco.vistos = (E.foco.vistos || []).concat([item.id]);
+    }
+    E.foco.timer = null;
+    gravarFoco();
+    renderFoco();
+    toast('✅ Foco de hoje concluído! ' + E.foco.sequencia + ' ' +
+      (E.foco.sequencia === 1 ? 'dia seguido' : 'dias seguidos'), 4000);
+  }
+
+  function renderFoco() {
+    if (!el.foco) return;
+    var visivel = E.view === 'trilhas';
+    el.foco.hidden = !visivel;
+    if (!visivel) return;
+
+    var item = itemDoDia();
+    var feitoHoje = !!(E.foco.dias || {})[hoje()];
+
+    if (!item) {
+      el.focoAssunto.textContent = '—';
+      el.focoTitulo.textContent = 'Nenhuma trilha de estudo ainda';
+      el.focoMeta.textContent = 'Quando o conteudo de estudo for baixado, ele aparece aqui.';
+      el.focoRelogio.textContent = FOCO_MIN + ':00';
+      el.focoBarra.style.width = '0%';
+      el.focoStreak.textContent = '';
+      el.btnFocoComecar.disabled = true;
+      el.btnFocoFeito.disabled = true;
+      el.focoCapa.style.background = 'linear-gradient(145deg,#9b7ff0,#101014)';
+      return;
+    }
+
+    el.focoAssunto.textContent = item.assunto || 'Estudo';
+    el.focoTitulo.textContent = item.titulo;
+    el.focoMeta.textContent = [item.artista, item.duracao ? mmss(item.duracao) : ''].filter(Boolean).join(' · ');
+
+    var rest = restamSegundos();
+    el.focoRelogio.textContent = mmss(rest);
+    el.focoBarra.style.width = Math.max(0, Math.min(100, 100 - (rest / (FOCO_MIN * 60)) * 100)) + '%';
+
+    el.focoStreak.textContent = E.foco.sequencia > 0
+      ? ('🔥 ' + E.foco.sequencia + ' ' + (E.foco.sequencia === 1 ? 'dia' : 'dias') + ' seguidos')
+      : 'Comece hoje';
+
+    el.btnFocoComecar.disabled = false;
+    el.btnFocoFeito.disabled = feitoHoje;
+    el.btnFocoFeito.textContent = feitoHoje ? '✔ Feito hoje' : '✔ Concluí';
+    el.btnFocoComecar.innerHTML = E.foco.timer
+      ? '<span>⏸</span> Pausar'
+      : (feitoHoje ? '<span>▶</span> Ouvir de novo' : '<span>▶</span> Começar (40 min)');
+
+    var pl = E.playlistMap[item.playlist];
+    aplicarCapa(el.focoCapa, (pl && pl.capa) || item.capa || '', corDe(item.assunto || 'estudo'));
   }
 
   // ---------------------------------------------------------------- radio
@@ -527,7 +707,7 @@
   // ---------------------------------------------------------------- player
   function origemDe(track) {
     var asset = track.id + '.mp3';
-    var pasta = track.origem === 'loja' ? '/musicas/' : '/biblioteca/';
+    var pasta = track.origem === 'loja' ? '/musicas/' : (track.origem === 'trilha' ? '/trilhas/' : '/biblioteca/');
     var lan = E.cfg.ip ? 'http://' + E.cfg.ip + ':' + LAN_PORTA + pasta + encPath(track.arquivo_origem) : null;
     var rel = RELEASE_BASE + asset;
     if (E.cfg.origem === 'release') return [rel];

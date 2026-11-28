@@ -40,6 +40,74 @@ input, select { font-family: inherit; }
 ::-webkit-scrollbar-thumb { background: #33333f; border-radius: 8px; border: 2px solid var(--bg); }
 ::-webkit-scrollbar-thumb:hover { background: #45455a; }
 
+/* ================= foco de hoje (estudo) ================= */
+.foco {
+  margin: 0 0 18px;
+  border: 1px solid rgba(155,127,240,.30);
+  border-radius: var(--raio);
+  background: linear-gradient(145deg, rgba(155,127,240,.16), rgba(18,18,24,.92));
+  padding: 14px 16px 16px;
+}
+.foco-topo {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 12px;
+}
+.foco-tag {
+  font-size: 11px; font-weight: 700; letter-spacing: .14em;
+  color: #b9a6ff;
+}
+.foco-streak {
+  font-size: 13px; color: var(--txt-2);
+  background: rgba(0,0,0,.28); border: 1px solid var(--linha);
+  padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+}
+.foco-corpo {
+  display: grid;
+  grid-template-columns: 74px 1fr auto;
+  gap: 16px; align-items: center;
+}
+.foco-capa {
+  width: 74px; height: 74px; border-radius: 10px;
+  background: linear-gradient(145deg,#9b7ff0,#101014);
+  background-size: cover; background-position: center;
+  box-shadow: 0 8px 22px rgba(0,0,0,.4);
+}
+.foco-info { min-width: 0; }
+.foco-assunto {
+  font-size: 11px; font-weight: 700; letter-spacing: .10em;
+  color: #b9a6ff; text-transform: uppercase; margin-bottom: 3px;
+}
+.foco-titulo {
+  font-size: 17px; font-weight: 700; line-height: 1.25;
+  overflow: hidden; text-overflow: ellipsis;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.foco-meta { font-size: 13px; color: var(--txt-2); margin-top: 4px; }
+.foco-timer { text-align: right; min-width: 190px; }
+.foco-relogio {
+  font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums;
+  letter-spacing: .02em; line-height: 1;
+}
+.foco-barra {
+  height: 6px; border-radius: 4px; background: rgba(255,255,255,.12);
+  overflow: hidden; margin: 10px 0 12px;
+}
+.foco-barra > span {
+  display: block; height: 100%; width: 0%;
+  background: linear-gradient(90deg, #9b7ff0, #1ed760);
+  transition: width .4s ease;
+}
+.foco-botoes { display: flex; gap: 8px; justify-content: flex-end; }
+.foco-botoes .btn-play, .foco-botoes .btn-ghost { white-space: nowrap; }
+.foco-botoes button[disabled] { opacity: .45; cursor: default; }
+
+@media (max-width: 900px) {
+  .foco-corpo { grid-template-columns: 60px 1fr; }
+  .foco-capa { width: 60px; height: 60px; }
+  .foco-timer { grid-column: 1 / -1; text-align: left; min-width: 0; }
+  .foco-botoes { justify-content: flex-start; }
+}
+
 /* ================= layout ================= */
 .app {
   display: grid;

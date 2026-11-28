@@ -187,7 +187,8 @@ def main():
     for f in faixas:
         vid = f["id"]
         nome = vid + ".mp3"
-        base = MUSICAS if f.get("origem") == "loja" else (RAIZ / "biblioteca")
+        base = (MUSICAS if f.get("origem") == "loja"
+                else (RAIZ / "trilhas" if f.get("origem") == "trilha" else RAIZ / "biblioteca"))
         origem_rel = base / f["arquivo_origem"]
         if not origem_rel.exists():
             print("  [PULOU] arquivo local ausente: %s" % f["arquivo_origem"])
