@@ -127,6 +127,52 @@ Spotify.
 - Endpoints removidos pra app novo (nov/2024): browse/featured, recommendations,
   audio-features e **preview_url** (as previas do embed continuam funcionando).
 
+## Sincronizacao diaria (28/11) — o que entra sozinho
+
+Decisao do Matheus (28/11): **diario as 05:00**, com o PC ligado OU desligado.
+
+### Os scripts novos
+
+| Script | O que faz |
+|---|---|
+| `scripts/spotify_api.py` | cliente da Web API: PKCE, refresh, paginacao. Le a credencial de `.credenciais/spotify.json` OU do ambiente (CI) |
+| `scripts/auth_spotify.py` | roda **uma vez** no PC: abre o navegador, ele autoriza, e o token (com o `refresh_token`) fica em `.credenciais/spotify.json` — **fora do git** |
+| `scripts/sincronizar.py` | o motor: le as playlists -> compara `snapshot_id` -> diff -> baixa SO as faixas novas -> atualiza o catalogo -> regenera o manifesto -> sobe no Release |
+| `scripts/manifesto_meta.py` | guarda o catalogo em `dados/biblioteca-meta.json` e gera o manifesto a partir dele (funciona no CI, onde os 2,3 GB de MP3 nao existem) |
+| `scripts/teste_meta.py` | teste de fumaca: monta o meta do que ja existe e compara o manifesto novo com o antigo (campos, chaves, bytes) |
+
+### O fluxo
+1. `GET /me/playlists` -> so as **dele** (filtra por `owner.id == /me`), inclui as **privadas**
+2. `snapshot_id` igual ao salvo? -> **nao chama nada mais** (custo zero quando ele nao mexeu)
+3. mudou -> `GET /playlists/{id}/items` -> diff por id de faixa
+4. baixa so as novas (yt-dlp, incremental)
+5. `dados/biblioteca-meta.json` (catalogo) + `dados/playlist.json` (manifesto)
+6. `subir_audio.py` sobe so o que falta no Release `v1`
+
+### Regras que JA aprenderam (nao repetir)
+- **O snapshot so avanca DEPOIS do download.** Falhou? a playlist fica pendente e a
+  proxima rodada tenta de novo — nada se perde. Apos **3 tentativas** a faixa entra em
+  "desistidas" e o snapshot avanca (1 faixa ruim nao trava a playlist pra sempre).
+- **O manifesto so lista o que DA pra tocar**: `disponiveis = assets do Release ∪
+  arquivos locais`. Catalogo != o que toca (senao o app mostra 50 faixas e so 1 toca).
+- **Nome de arquivo tem que ser IDENTICO no PC e no CI** -> `sanejar()` normaliza a
+  apostrophe (’ vira '). Sem isso a pasta real (apostrophe reta) e a esperada (curva,
+  como o Spotify manda) nao batem e o upload nao acha o arquivo. `achar_arquivo()`
+  ainda acha o legado pelo prefixo do id.
+- **bitrate em kbps** (o app mostra "192k"), nao em bytes/s.
+- **O `publicar.py` nao pode mais dar `push --force`** (apagava os commits do
+  workflow) e o remote **nao leva token na URL** — o GCM entrega a credencial, entao
+  o token nao fica mais gravado no `.git/config`.
+
+### O workflow (GitHub Actions)
+`.github/workflows/sincronizar.yml` — `cron: "0 8 * * *"` = **05:00 BRT**, com
+`workflow_dispatch` pra rodar na mao (testado em 28/11: `completed success`).
+- Segredos: `SPOTIFY_CLIENT_ID` e `SPOTIFY_REFRESH_TOKEN`.
+- Sem os segredos: o job **pula** (nao fica vermelho).
+- O `GITHUB_TOKEN` do proprio Actions faz o push (permissao `contents: write`).
+- ⚠️ **YouTube bloqueia IP de datacenter**: o download tenta 3 clients
+  (`padrao` -> `tv` -> `web_safari`). Se falhar, a faixa fica pendente.
+
 ## Offline
 
 O botao **⬇** na faixa salva o MP3 no **Cache Storage** do aparelho

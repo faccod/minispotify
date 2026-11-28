@@ -27,6 +27,27 @@ python scripts\baixar_spotify.py               # baixa o resto (demora, mas resu
 python scripts\gerar_manifesto.py
 ```
 
+## Sincronizacao automatica (a partir de 28/11)
+
+A biblioteca se atualiza **sozinha, todo dia as 05:00**, com o PC ligado ou
+desligado (roda no GitHub Actions):
+
+```powershell
+# uma vez so, no PC: autoriza a conta e guarda o token
+python scripts\auth_spotify.py --client-id SEU_CLIENT_ID
+
+# pra rodar na mao / ver o que mudou
+python scripts\sincronizar.py --detectar
+python scripts\sincronizar.py               # baixa e publica
+```
+
+O que ele faz: le as suas playlists (inclusive as **privadas**) -> compara o
+`snapshot_id` de cada uma -> se mudou, baixa **so as faixas novas** -> sobe no
+Release -> regenera o manifesto. Playlist que nao mudou nao custa **nada**.
+
+Segredos do workflow (Settings → Secrets): `SPOTIFY_CLIENT_ID` e
+`SPOTIFY_REFRESH_TOKEN`. Sem eles o job pula sozinho (nao fica vermelho).
+
 ## Como usar
 
 ### Conectar sua conta Spotify (opcional, mas é o melhor caminho)
@@ -92,13 +113,21 @@ Minispotify/
 ├─ icons/             ← icones do PWA
 ├─ biblioteca/        ← OS MP3 BAIXADOS (1 pasta por playlist)
 ├─ dados/
-│  ├─ playlist.json   ← a biblioteca montada (o app le isso)
-│  ├─ spotify/        ← 1 json por playlist importada
+│  ├─ playlist.json      ← a biblioteca montada (o app le isso)
+│  ├─ biblioteca-meta.json ← catalogo de faixas (fonte do manifesto no CI)
+│  ├─ spotify/           ← 1 json por playlist importada
 │  └─ spotify-playlists.json
+├─ .github/workflows/
+│  └─ sincronizar.yml    ← rotina diaria as 05:00 (GitHub Actions)
 └─ scripts/
    ├─ importar_spotify.py  ← le playlist do Spotify sem login
    ├─ baixar_spotify.py    ← yt-dlp: baixa as faixas
-   ├─ gerar_manifesto.py   ← monta o playlist.json
+   ├─ gerar_manifesto.py   ← monta o playlist.json (lendo a pasta)
+   ├─ spotify_api.py       ← cliente da Web API (PKCE, refresh, paginacao)
+   ├─ auth_spotify.py      ← autoriza a conta e guarda o token (.credenciais)
+   ├─ sincronizar.py       ← o motor da sincronizacao diaria
+   ├─ manifesto_meta.py    ← catalogo + manifesto (funciona no CI)
+   ├─ teste_meta.py        ← teste de fumaca do manifesto
    ├─ gerar_icons.py       ← gera os icones
    ├─ servidor_audio.py    ← servidor local COM Range (seek funciona)
    ├─ publicar.py          ← repo + push + Pages
@@ -106,10 +135,14 @@ Minispotify/
    └─ teste_e2e.mjs        ← teste ponta a ponta (Chrome headless)
 ```
 
+> 🔒 `.credenciais/` guarda o token do Spotify — **fora do git** (o `.gitignore`
+> barra). O `refresh_token` nunca vai pro chat, pro quadro nem pra memoria.
+
 ## Testar
 
 ```powershell
-node scripts\teste_e2e.mjs
+node scripts\teste_e2e.mjs          # app completo (render, toca, seek, offline)
+python scripts\teste_meta.py        # manifesto: novo vs antigo, campo a campo
 ```
 
 Confere: biblioteca renderiza · audio carrega e toca · seek anda · favorito
@@ -117,6 +150,8 @@ persiste · busca filtra · service worker registra.
 
 ## Pendencias
 
-- **As playlists do Matheus** — ele precisa mandar os links do Spotify.
+- **O Client ID** — o Matheus cria o app gratuito em developer.spotify.com
+  (marque **só Web API**) e cola no Ajustes do app. Com ele a sincronizacao
+  diaria passa a ler as playlists privadas.
 - Subir o audio pro Release (longo, mas da pra parar e voltar).
 - Os 2 arquivos `.webm` do Radio Loja nao tocam no iPhone (Safari). No Chrome ok.
