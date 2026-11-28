@@ -228,7 +228,7 @@ def main():
 
     print("")
     print("resumo: %d faixas enviadas agora | %d arquivos no release | %.2f GB no total" % (
-        feitos, len(enviados), sum(envados.values()) / 1024 ** 3))
+        feitos, len(enviados), sum(enviados.values()) / 1024 ** 3))
     print("app: https://faccod.github.io/%s/" % REPO.split("/")[-1])
 
 

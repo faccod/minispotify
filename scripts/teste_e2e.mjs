@@ -81,7 +81,9 @@ async function main() {
     await sleep(500);
     try {
       const lista = await (await fetch(`http://127.0.0.1:${PORTA}/json/list`)).json();
-      const alvo = lista.find((t) => t.type === 'page' && t.url.startsWith('http://127.0.0.1'));
+      const origem = new URL(URL_APP).origin;
+      let alvo = lista.find((t) => t.type === 'page' && t.url.startsWith(origem));
+      if (!alvo) alvo = lista.find((t) => t.type === 'page' && !t.url.startsWith('devtools://'));
       if (alvo) { cdp = await CDP.conectar(alvo.webSocketDebuggerUrl); break; }
     } catch { /* ainda subindo */ }
   }
@@ -99,8 +101,12 @@ async function main() {
     if (n > 0) ok(`biblioteca renderizou: ${n} linhas`); else fail('biblioteca nao renderizou');
 
     // 2) apontar para o audio local (modo rede) e tocar a 1a faixa
+    const local = URL_APP.includes('127.0.0.1') || URL_APP.includes('localhost');
+    const cfg = local
+      ? `{origem:'lan', ip:'${IP_LAN}', volume:1, mudo:false, shuffle:false, repeat:'off'}`
+      : `{origem:'release', ip:'', volume:1, mudo:false, shuffle:false, repeat:'off'}`;
     await cdp.avaliar(`
-      localStorage.setItem('ms.cfg', JSON.stringify({origem:'lan', ip:'${IP_LAN}', volume:1, mudo:false, shuffle:false, repeat:'off'}));
+      localStorage.setItem('ms.cfg', JSON.stringify(${cfg}));
       location.reload();
       return 'recarregando';`);
     await sleep(1800);
@@ -123,7 +129,7 @@ async function main() {
         origem: document.getElementById('npOrigem').textContent,
       };`);
     console.log('  -> ' + JSON.stringify(toque));
-    if (/\/(biblioteca|musicas)\//.test(toque.src || '')) ok('audio apontado para a origem correta'); else fail('src do audio errado: ' + toque.src);
+    if (/\/(biblioteca|musicas)\//.test(toque.src || '') || /releases\/download/.test(toque.src || '')) ok('audio apontado para a origem correta'); else fail('src do audio errado: ' + toque.src);
     if (toque.error === null) ok('sem erro de midia'); else fail('erro de midia: ' + toque.error);
     if (toque.readyState >= 1) ok(`metadados carregados (readyState=${toque.readyState})`); else fail('readyState baixo: ' + toque.readyState);
     if (toque.duration > 60) ok(`duracao real: ${toque.duration.toFixed(1)}s`); else fail('duracao invalida: ' + toque.duration);

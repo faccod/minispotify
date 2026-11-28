@@ -202,6 +202,7 @@ input, select { font-family: inherit; }
 }
 .l-acao:hover { color: var(--txt); background: var(--bg-4); }
 .l-acao.fav.ativa { color: var(--verde); opacity: 1; }
+.l-acao.on { color: var(--verde); opacity: 1; }
 .l-acao.fav { opacity: .55; }
 
 .vazio { text-align: center; padding: 60px 20px; color: var(--txt-2); }

@@ -457,7 +457,7 @@
         '<div class="l-pasta">' + esc(nomePlaylist(f)) + '</div>' +
         '<div class="l-dur">' + (f.duracao ? mmss(f.duracao) : '—') + '</div>' +
         '<div class="l-acoes">' +
-        '<button class="l-acao" data-acao="offline" data-id="' + esc(f.id) + '" title="Salvar pra ouvir offline">&#11015;</button>' +
+        '<button class="l-acao' + (estaBaixado(f.id) ? ' on' : '') + '" data-acao="offline" data-id="' + esc(f.id) + '" title="Salvar pra ouvir offline">&#11015;</button>' +
         '<button class="l-acao fav' + (E.favoritos[f.id] ? ' ativa' : '') + '" data-acao="fav" data-id="' + esc(f.id) + '" title="Favorito">&#9733;</button>' +
         '<button class="l-acao" data-acao="fila" data-id="' + esc(f.id) + '" title="Tocar depois">&#43;</button>' +
         '</div></div>';
@@ -556,15 +556,13 @@
     E._indiceTentativa = 0;
     pintarAgoraTocando(f);
     el.npOrigem.textContent = 'carregando…';
-    // 1) offline: o aparelho tem a faixa salva? toca do cache
+    // 1) offline: o aparelho tem a faixa salva? o SW serve da mesma origem
     caches.open(CACHE_AUDIO)
       .then(function (c) { return c.match(chaveCache(f.id)); })
       .then(function (hit) {
         if (!hit) { audio.src = E._tentativas[0]; return null; }
-        return hit.blob().then(function (b) {
-          audio.src = URL.createObjectURL(b);
-          el.npOrigem.textContent = 'Offline · salvo no aparelho';
-        });
+        audio.src = chaveCache(f.id);
+        el.npOrigem.textContent = 'Offline · salvo no aparelho';
       })
       .catch(function () { audio.src = E._tentativas[0]; })
       .then(function () { if (autoPlay) audio.play().catch(function () { /* bloqueado pelo navegador */ }); });
@@ -915,14 +913,34 @@
     var urls = origemDe(track);
     if (!urls.length) { toast('Sem origem de audio configurada'); return; }
     toast('Baixando "' + track.titulo + '" para ouvir offline...', 2200);
-    fetch(urls[0]).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return caches.open(CACHE_AUDIO).then(function (c) { return c.put(chaveCache(track.id), r); });
-    }).then(function () {
-      toast('Salvo no aparelho — toca sem internet');
-    }).catch(function (e) {
-      toast('Nao deu pra salvar: ' + e.message, 4200);
-    });
+    // no-cors: o GitHub nao manda CORS, mas o service worker serve depois
+    // (mesma origem) -> o <audio> toca do cache sem internet
+    fetch(urls[0], { mode: 'no-cors' })
+      .then(function (r) {
+        return caches.open(CACHE_AUDIO).then(function (c) { return c.put(chaveCache(track.id), r); });
+      })
+      .then(function () {
+        toast('Salvo no aparelho — toca sem internet');
+        marcarBaixado(track.id);
+      })
+      .catch(function (e) {
+        toast('Nao deu pra salvar: ' + e.message, 4200);
+      });
+  }
+
+  function marcarBaixado(id) {
+    try {
+      var salvos = JSON.parse(localStorage.getItem('ms.baixados') || '[]');
+      if (salvos.indexOf(id) < 0) salvos.push(id);
+      localStorage.setItem('ms.baixados', JSON.stringify(salvos));
+    } catch (e) { /* ignora */ }
+    renderLista();
+  }
+
+  function estaBaixado(id) {
+    try {
+      return (JSON.parse(localStorage.getItem('ms.baixados') || '[]')).indexOf(id) >= 0;
+    } catch (e) { return false; }
   }
 
   // ---------------------------------------------------------------- media session
