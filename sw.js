@@ -44,7 +44,7 @@ self.addEventListener('fetch', function (ev) {
   // ---- audio salvo pra offline ----
   // o app baixa o MP3 do Release (que nao manda CORS) em no-cors e guarda aqui.
   // o <audio> pede /minispotify-audio/<id>.mp3 (mesma origem) -> servimos do cache.
-  if (url.pathname.indexOf('/minispotify-audio/') === 0) {
+  if (url.pathname.indexOf('/minispotify-audio/') >= 0) {
     ev.respondWith(
       caches.open(CACHE_AUDIO).then(function (c) { return c.match(req); })
         .then(function (hit) {

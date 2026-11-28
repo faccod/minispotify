@@ -45,7 +45,9 @@
   var audio = null;
   var instanciaSW = null;
 
-  function chaveCache(id) { return '/minispotify-audio/' + id + '.mp3'; }
+  // caminho RELATIVO: no Pages o app vive em /minispotify/ (subpasta) —
+  // caminho absoluto (/minispotify-audio/...) cairia fora do repo
+  function chaveCache(id) { return 'minispotify-audio/' + id + '.mp3'; }
 
   // ---------------------------------------------------------------- utils
   function $(id) { return document.getElementById(id); }

@@ -54,12 +54,23 @@ class CDP {
     });
   }
   async avaliar(expr) {
-    const r = await this.send('Runtime.evaluate', {
-      expression: `(async () => { ${expr} })()`,
-      awaitPromise: true, returnByValue: true,
-    });
-    if (r.exceptionDetails) throw new Error('JS: ' + JSON.stringify(r.exceptionDetails.exception?.description || r.exceptionDetails.text));
-    return r.result.value;
+    let ultimo = null;
+    for (let tent = 0; tent < 4; tent++) {
+      try {
+        const r = await this.send('Runtime.evaluate', {
+          expression: `(async () => { ${expr} })()`,
+          awaitPromise: true, returnByValue: true,
+        });
+        if (r.exceptionDetails) throw new Error('JS: ' + JSON.stringify(r.exceptionDetails.exception?.description || r.exceptionDetails.text));
+        return r.result.value;
+      } catch (e) {
+        // reload / troca de SW derrubam o contexto: espera e tenta de novo
+        ultimo = e;
+        if (!String(e.message).includes('Execution context was destroyed')) throw e;
+        await new Promise((r) => setTimeout(r, 1200));
+      }
+    }
+    throw ultimo;
   }
 }
 
@@ -105,11 +116,15 @@ async function main() {
     const cfg = local
       ? `{origem:'lan', ip:'${IP_LAN}', volume:1, mudo:false, shuffle:false, repeat:'off'}`
       : `{origem:'release', ip:'', volume:1, mudo:false, shuffle:false, repeat:'off'}`;
-    await cdp.avaliar(`
-      localStorage.setItem('ms.cfg', JSON.stringify(${cfg}));
-      location.reload();
-      return 'recarregando';`);
-    await sleep(1800);
+    try {
+      await cdp.avaliar(`
+        localStorage.setItem('ms.cfg', JSON.stringify(${cfg}));
+        location.reload();
+        return 'recarregando';`);
+    } catch (e) {
+      // o reload destroi o contexto: erro esperado aqui
+    }
+    await sleep(2500);
     await cdp.avaliar(`
       for (let i = 0; i < 40; i++) {
         if (document.querySelectorAll('.linha').length > 0) return 1;
