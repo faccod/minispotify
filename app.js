@@ -350,7 +350,9 @@
   function montarPlaylists() {
     var html = '';
     E.playlists.forEach(function (p) {
-      var marca = p.capa
+      // capa invalida (o YouTube devolve "NA" quando o video nao tem thumb)
+      // quebraria o <img> — nesse caso fica o quadradinho com a cor
+      var marca = (p.capa && /^https?:\/\//.test(p.capa))
         ? '<img class="ni-capa" src="' + esc(p.capa) + '" alt="" loading="lazy">'
         : '<span class="ni-ico" style="background:' + esc(p.cor || '#666') + '"></span>';
       html += '<button class="nav-item playlist" data-playlist="' + esc(p.id) + '">' + marca +
@@ -452,7 +454,7 @@
   function aplicarCapa(elem, url, cor) {
     elem.style.background = 'linear-gradient(145deg,' + (cor || '#1ed760') + ',#101014)';
     elem.style.backgroundImage = '';
-    if (url) {
+    if (url && /^https?:\/\//.test(url)) {
       elem.style.backgroundImage = 'url("' + url + '")';
       elem.style.backgroundSize = 'cover';
       elem.style.backgroundPosition = 'center';
