@@ -29,6 +29,42 @@ Quase tudo está em português.
 
 ---
 
+## 🙏 Terço do dia
+
+Na lateral → **"Terço do dia"**. Ele já sabe o **mistério do dia** (gira pelo dia
+da semana, tradição católica) e o **mistério do tema** de cada dia.
+
+| No card | O que é |
+|---|---|
+| **Mistérios Gozosos / Dolorosos / Luminosos / Gloriosos** | o conjunto de 5 dezenas de hoje |
+| **5 dezenas** | toca em cada uma **quando rezar** — fica marcado (verde) |
+| **5 orações** | Ato de contrição · Pai Nosso · Ave Maria · Glória · Salve Regina (abre pra ler) |
+| **⏱️ 22 min** | relógio do terço (com barra) |
+| **🔥 sequência** | quantos dias seguidos você rezou |
+
+No fim: **"✔ Concluí"** → marca o dia e sobe a sequência. Tudo fica salvo no
+aparelho (`ms.terco`) — recarregar a página não perde nada.
+
+> 💡 improvements possíveis: **áudio das orações** (pra rezar de olho fechado,
+> no carro) e **lembrete de horário**.
+
+---
+
+## 🎵 Adicionar uma playlist (por link)
+
+O app **não** mais puxa tudo da sua conta do Spotify. Agora é **por link**:
+você escolhe o que entra.
+
+1. Me manda o **link** da playlist do Spotify (ex.: `open.spotify.com/playlist/xxxx`)
+2. Eu rodo o comando que a baixa, sobe o áudio no Release e refaz o app
+3. A partir daí, a sincronização das 05:00 acompanha **só** essa playlist
+
+**Arquivar** (tirar do Spotify mas manter aqui): apague a playlist no app do
+Spotify — o áudio já está baixado, então **continua tocando no Mini Spotify,
+offline e sem cota**. A sync só para de acompanhar (ela não traz de volta).
+
+---
+
 ## 💻 No PC
 
 - Abra o link no Chrome → dá pra usar igual (mesmo app).
