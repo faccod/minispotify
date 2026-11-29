@@ -77,6 +77,17 @@ self.addEventListener('fetch', function (ev) {
             c.put(req, copia).catch(function () {});
           });
         }
+        // O Pages devolve "audio/mp3"; o iOS aceita, mas o Safari e picky com
+        // MIME. Reescreve para o canonico "audio/mpeg" sem mexer no corpo
+        // (vale tambem pro 206 de range, que e o que o player pede).
+        var tipo = r ? (r.headers.get('content-type') || '').toLowerCase() : '';
+        if (r && tipo.indexOf('audio/mp3') >= 0 && tipo.indexOf('mpeg') < 0) {
+          try {
+            var h = new Headers(r.headers);
+            h.set('Content-Type', 'audio/mpeg');
+            return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+          } catch (e) { /* devolve o original */ }
+        }
         return r;
       }).catch(function () {
         return caches.match(req).then(function (hit) {

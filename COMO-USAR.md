@@ -13,9 +13,13 @@
 2. Menu (⋮) → **"Adicionar à tela inicial"** → vira um app com ícone próprio
 3. Cada faixa tem o **⬇** → baixa o MP3 no aparelho → **toca sem internet**
 
-> **No iPhone**: Compartilhar → "Adicionar à Tela de Início". Se algo travar
-> (não toca, não baixa), abra **Ajustes → "Rodar diagnóstico"** e me mande um
-> print da caixa de texto — ela diz exatamente o que o Safari barrou.
+> **No iPhone**: Compartilhar → "Adicionar à Tela de Início".
+>
+> ✅ **O bug do iPhone já foi resolvido**: o áudio agora é servido pelo próprio
+> site (`audio/mpeg` de verdade) em vez do Release do GitHub, que entregava o
+> arquivo como "download genérico" e o Safari recusava tocar. Se ainda travar,
+> abra **Ajustes → "Rodar diagnóstico"** e me mande um print da caixa de texto —
+> ela diz exatamente o que o Safari barrou.
 
 ---
 

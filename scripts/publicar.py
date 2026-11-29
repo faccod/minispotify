@@ -167,7 +167,8 @@ def main():
     print("")
     print("=" * 58)
     print("  APP:  https://%s.github.io/%s/" % (USUARIO, REPO))
-    print("  Audio: ainda falta subir (python scripts/subir_audio.py)")
+    print("  Audio: pasta audio/ no repo (96k, mesma origem -> iPhone toca)")
+    print("         + Release v1 como reserva")
     print("=" * 58)
 
 

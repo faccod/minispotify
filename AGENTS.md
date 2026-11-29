@@ -57,6 +57,28 @@ HEAD no caminho do service worker · último erro de áudio · favoritos/foco.
 Ele **copia** ou o Matheus manda print. É o caminho oficial pra descobrir o que
 o Safari barrou — **não adivinhar causa**.
 
+### 🔊 Onde o áudio mora (decisão 29/11 — o iPhone não tocava)
+
+**O GitHub Release NÃO serve MP3 para o iPhone.** Testado: todo asset sai como
+`Content-Type: application/octet-stream` + `Content-Disposition: attachment`.
+O Chrome deduz o tipo e toca; o **Safari/iOS recusa** (erro de mídia não
+suportada — nem 2 cliques no ▶ resolvem). Subir com `content_type=audio/mpeg`
+**não** resolve: o GitHub ignora e serve octet-stream do mesmo jeito (sonda
+feita: asset enviado como `audio/mpeg` saiu como `application/octet-stream`).
+
+**Solução: o áudio em uso mora no Pages**, em `audio/<id>.mp3` (96 kbps,
+**34 faixas / 323 MB**), servido pela **mesma origem** → `audio/mpeg` de verdade.
+Bônus: o cache do SW deixa de ser **opaco** (o Release não manda CORS) → o
+**offline volta a funcionar no iPhone**.
+
+- `app.js::origemDe()` → ordem: **Pages (`audio/<id>.mp3`)** → Release (reserva) → LAN.
+- `sw.js` → ramo novo `/audio/`: rede primeiro, guarda a resposta 200 (206 = range
+  não entra no Cache API).
+- `manifesto_meta.py::disponiveis_audio()` → o CI sabe o que existe em `audio/`.
+- O Release segue de pé com os 140 arquivos originais (192k) — é a reserva.
+- O `audio/` é **versionado** (diferente de `biblioteca/` e `trilhas/`, que são
+  gitignored por causa do tamanho).
+
 ### iPhone: o que já se sabe
 
 - O `audio.play()` **precisa** estar dentro do gesto do usuário (o Safari
