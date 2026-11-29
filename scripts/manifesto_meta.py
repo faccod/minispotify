@@ -24,7 +24,8 @@ SAIDA = RAIZ / "dados" / "playlist.json"
 CORES = ["#1ed760", "#4d9de0", "#f0b429", "#e0567f", "#9b7ff0", "#26c281", "#ff7b54", "#5ac8fa"]
 
 CAMPOS = ("id", "spotify_id", "assunto", "pasta", "origem", "ext", "titulo", "artista",
-          "duracao", "codec", "canais", "bitrate", "bytes", "arquivo_origem", "playlist")
+          "duracao", "codec", "canais", "bitrate", "bytes", "arquivo_origem", "playlist",
+          "capa", "playlist_capa", "playlist_nome", "album")
 
 
 def carregar():
