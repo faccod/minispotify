@@ -17,17 +17,58 @@ errado**: ele quer a musica DELE, nao a da loja. A biblioteca agora vem do
 **Spotify dele** (importada sem login). A pasta da loja continua disponivel
 (`--incluir-loja`), mas **nao e o padrao**.
 
-## Estado atual
+## Estado atual (29/11/2026 07:15)
 
-- App completo e testado (teste ponta a ponta via DevTools Protocol).
 - **PUBLICADO**: repo `faccod/minispotify` (publico) + Pages em
-  `https://faccod.github.io/minispotify/` (status `built`, build `success`).
-- **Release `v1` criado** (id 461632294) com 1 faixa de teste — o upload roda
-  a **3,7 MB/s** (2,3 GB ≈ 10 min).
-- **Pipeline pronto:** importar playlists do Spotify (sem login) → baixar com
-  yt-dlp → manifesto com capa/duração exatos do Spotify → app toca.
-- **Offline funcionando no app publicado** (botao ⬇ + service worker).
-- **Falta:** as playlists DELE (precisa do Client ID) e baixar as faixas.
+  `https://faccod.github.io/minispotify/` · Release `v1` com **140 arquivos /
+  1,22 GB** de MP3.
+- **Acervo**: **34 faixas / 16 playlists** = **30 aulas de estudo** (14 trilhas,
+  4 assuntos) + **4 áudios do terço**. Todas com capa.
+- **Testes**: `scripts	este_e2e.mjs` (TUDO PASSOU no app publicado) ·
+  `scripts	este_terco.mjs` (100%) · `scripts	este_trilhas.mjs`.
+  O teste de offline faz **poll até 20 s** (antes esperava 3,5 s e dava falso
+  negativo quando a rede oscilava).
+
+### O modelo mudou (28/11 23h): música entra POR LINK
+
+- O app **não** puxa mais a conta toda. `dados/minhas-playlists.json` = a lista
+  escolhida; `dados/arquivo.json` = playlists **arquivadas** (saem do Spotify,
+  continuam no app, a sync nunca as remove). Chave = **nome exato** da playlist.
+- **Reset**: o catálogo foi limpo das faixas de música (145 → 30) e o estado
+  antigo foi para `%TEMP%\minispotify-backup\reset-2828` — **nada apagado**.
+- Comandos: `python scripts\adicionar_playlist.py "<link>"` (`--listar`,
+  `--remover <id>`) · `python scripts\sincronizar.py --forcar` ·
+  `python scripts\publicar.py` (**nunca** `--force`).
+
+### A lateral (reorganizada 29/11)
+
+`Música` (Todas · Favoritas · Vistas · Rádio) · `Estudo` (Trilhas de estudo) ·
+`Fé` (Terço do dia) · `Conta` (Conectar Spotify · Ajustes). As 14 trilhas
+**não** ficam na lista lateral — a view de estudo **agrupa as 30 aulas por
+trilha, na ordem do ciclo** (IA → Tributário → Empreendedorismo → Dia a dia).
+A lateral lista só as playlists do Matheus (hoje: TERÇO DIÁRIO).
+
+### 🩺 Diagnóstico (29/11) — pra diagnosticar iPhone sem o aparelho
+
+**Ajustes → "Rodar diagnóstico"** (`rodarDiagnostico()` em `app.js`) imprime:
+navegador · online · origem do áudio · service worker (registrado/controlando) ·
+caches e **quantas faixas estão offline** · HEAD na URL do Release (CORS) ·
+HEAD no caminho do service worker · último erro de áudio · favoritos/foco.
+Ele **copia** ou o Matheus manda print. É o caminho oficial pra descobrir o que
+o Safari barrou — **não adivinhar causa**.
+
+### iPhone: o que já se sabe
+
+- O `audio.play()` **precisa** estar dentro do gesto do usuário (o Safari
+  bloqueia fora dele) — por isso o `play()` é chamado **antes** da promise do
+  cache. `AbortError` **não** é bloqueio do Safari: é a nossa própria troca de
+  `src` quando o cache offline entra (o toast do "iPhone bloqueia" foi
+  removido nesse caso).
+- O Release do GitHub **não manda CORS** → o SW busca em `no-cors` (resposta
+  **opaca**) e guarda no Cache API; o `<audio>` pede a URL de **mesma origem**
+  (`minispotify-audio/<id>.mp3`, chave **relativa** porque o Pages vive em
+  `/minispotify/`). Salva em ~1 s.
+- **Não testado em iPhone/Safari real** — por isso o diagnóstico.
 
 ## Stack e acesso
 
