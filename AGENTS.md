@@ -207,6 +207,29 @@ Decisao do Matheus (28/11): **diario as 05:00**, com o PC ligado OU desligado.
 - ⚠️ **YouTube bloqueia IP de datacenter**: o download tenta 3 clients
   (`padrao` -> `tv` -> `web_safari`). Se falhar, a faixa fica pendente.
 
+### Arquivar playlist (tirar do Spotify, manter no Mini Spotify)
+
+O Spotify cobra por **stream** e a **1 conta = 1 stream por vez**. O Mini Spotify
+é **cota zero** (toca MP3 do Release, nao do Spotify). Entao da pra **limpar a
+conta do Spotify** sem perder musica:
+
+1. O Matheus **apaga a playlist no app do Spotify** (a API aqui e so de leitura —
+   `playlist-read-private` — entao a remocao e manual, 30 s).
+2. O audio **ja esta baixado** (MP3 no Release) -> continua tocando offline.
+3. O nome exato da playlist vai em **`dados/arquivo.json`**:
+   ```json
+   { "playlists": { "2022": { "id": "2BL6FGvvbSstYFUpHEms2F", "arquivada_em": "28/11/2026" } } }
+   ```
+   A chave e o **nome EXATO** como o Spotify manda (atencao: `Reggae ` tem
+   espaco no fim; `MENTE  EMPREENDEDORA` tem 2 espacos).
+4. A sync das 05:00 **ignora** as arquivadas: nao baixa mais nada e **nao remove**
+   as faixas do catalogo (`sincronizar.py` -> `playlists_arquivadas()`).
+
+Sem o passo 3 ainda funciona (a sync so remove faixa de playlist que ainda
+existe), mas o `arquivo.json` deixa explicito, protege contra remocao
+acidental e documenta a decisao. **As faixas arquivadas nao ocupam cota do
+Spotify** — e esse o motivo do "so o celular usa o Mini Spotify".
+
 ## Offline
 
 O botao **⬇** na faixa salva o MP3 no **Cache Storage** do aparelho
