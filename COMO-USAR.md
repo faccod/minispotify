@@ -1,0 +1,72 @@
+# Mini Spotify — como usar (guia simples)
+
+**Link:** https://faccod.github.io/minispotify/
+
+É o seu player pessoal: a música das **suas** playlists, **offline** e online,
+**sem gastar cota** do Spotify (e a Alexa não sequestra).
+
+---
+
+## 📱 No celular (Android) — 3 passos
+
+1. Abra o link no **Chrome**
+2. Menu (⋮) → **"Adicionar à tela inicial"** → vira um app com ícone próprio
+3. Cada faixa tem o **⬇** → baixa o MP3 no aparelho → **toca sem internet**
+
+> No iPhone: Compartilhar → "Adicionar à Tela de Início" (funciona, mas o iOS
+> guarda cache com mais dificuldade — Android é o caminho redondo).
+
+### 🎓 Foco de hoje (40 min de estudo)
+
+Na lateral → **"Trilhas de estudo"**. O card **FOCO DE HOJE** traz:
+- a aula do dia (rotação: **IA → Tributário → Empreendedorismo → Dia a dia**)
+- ⏱️ cronômetro de **40 min** com barra de progresso
+- 🔥 **sequência de dias seguidos**
+- botão **"✔ Concluí"** → marca o dia e sobe a sequência
+
+Cada bloco: 1 aula principal (25–30 min) + 1 aula curta (10–15 min).
+Quase tudo está em português.
+
+---
+
+## 💻 No PC
+
+- Abra o link no Chrome → dá pra usar igual (mesmo app).
+- **O Spotify oficial no PC continua sendo Spotify.** Para a Alexa parar de
+  sequestrar a sua música: no app do Spotify → ícone de **dispositivo** →
+  **"Este Computador"**. (Esse é o "resolver de 2 toques".)
+- **Mini Spotify = cota zero**: ele não gasta nenhuma das 6 cotas nem disputa
+  dispositivo com o Spotify. Pode usar os dois ao mesmo tempo.
+
+---
+
+## 🔄 Como a biblioteca se atualiza
+
+- Toda noite às **05:00** (com o PC **ligado ou desligado**) o app lê suas
+  playlists do Spotify e baixa o que é novo.
+- **Não precisa fazer nada.** O que você puser no Spotify aparece no dia seguinte.
+- Os **áudios ficam hospedados no Release do GitHub** (por isso o app abre em
+  qualquer lugar, inclusive fora de casa).
+
+---
+
+## 💡 Dicas
+
+- **Antes de sair de casa / pegar o carro:** baixe (⬇) as faixas do dia. Depois
+  toca **sem gastar internet** do celular.
+- Cada MP3 tem ~5–8 MB (192k). Baixar 20 faixas ≈ 150 MB no aparelho.
+- **Buscar** (lupa) funciona em nome de faixa e de artista.
+- **Favoritar** (❤) para achar rápido o que você mais ouve.
+- **"Abrir no Spotify"** leva a faixa lá — mas o app do Spotify **não** é
+  preciso pra ouvir aqui dentro.
+
+---
+
+## ⚠️ Limites conhecidos
+
+- 9 faixas do acervo ainda não acharam áudio equivalente no YouTube
+  (2 da *Reggae* + 7 episódios de podcast da *MENTE EMPREENDEDORA*) — o sistema
+  tenta todo dia às 05:00. As **restantes 136 tocam normalmente**.
+- O app é **leitor**: ele não toca sua conta do Spotify dentro do app (o Web
+  Playback SDK do Spotify está quebrado em Development Mode desde fev/2026).
+  Por isso a música entra por download.
