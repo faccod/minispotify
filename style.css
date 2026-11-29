@@ -452,3 +452,11 @@ input[type=range]::-moz-range-thumb { width: 13px; height: 13px; border-radius: 
 .oracao { border: 1px solid #26262f; border-radius: 10px; margin-bottom: 6px; background: #1b1b23; }
 .oracao summary { padding: 10px 12px; cursor: pointer; font-size: 14px; color: #e0e0ea; }
 .oracao p { padding: 0 12px 12px; margin: 0; font-size: 14px; line-height: 1.6; color: #c9c9d6; }
+
+/* ---- agrupamento do menu lateral ---- */
+.nav-grupo {
+  margin: 16px 12px 4px; font-size: 10px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 1.4px; color: var(--txt-3);
+}
+.nav .nav-grupo:first-child { margin-top: 4px; }
+.nav-list .nav-titulo { margin: 14px 12px 4px; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; }

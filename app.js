@@ -349,7 +349,20 @@
 
   function montarPlaylists() {
     var html = '';
-    E.playlists.forEach(function (p) {
+    var grupo = '';
+    // agrupado por tipo (minha / trilha / loja) — antes era uma lista solta
+    var lista = E.playlists.slice().sort(function (a, b) {
+      var oa = a.origem || 'minha', ob = b.origem || 'minha';
+      if (oa !== ob) return oa < ob ? -1 : 1;
+      return String(a.nome || '').localeCompare(String(b.nome || ''));
+    });
+    lista.forEach(function (p) {
+      var o = p.origem || 'minha';
+      var titulo = o === 'trilha' ? 'Trilhas de estudo' : (o === 'loja' ? 'Loja' : 'Minhas playlists');
+      if (titulo !== grupo) {
+        grupo = titulo;
+        html += '<div class="nav-titulo">' + titulo + '</div>';
+      }
       // capa invalida (o YouTube devolve "NA" quando o video nao tem thumb)
       // quebraria o <img> — nesse caso fica o quadradinho com a cor
       var marca = (p.capa && /^https?:\/\//.test(p.capa))
@@ -902,16 +915,41 @@
     E._indiceTentativa = 0;
     pintarAgoraTocando(f);
     el.npOrigem.textContent = 'carregando…';
+
+    // iPhone/Safari: o play() so vale DENTRO do gesto do usuario. Se a gente
+    // chamar depois da promise do cache, o Safari BLOQUEIA o audio. Por isso
+    // comeca a tocar na hora (origem de rede) e o cache offline ajusta depois.
+    if (autoPlay) {
+      try {
+        audio.src = urls[0];
+        var p0 = audio.play();
+        if (p0 && p0.catch) p0.catch(function () {
+          toast('🔇 Toque no ▶ para tocar — o iPhone bloqueia o autoplay', 4500);
+        });
+      } catch (e) { /* segue o fluxo normal */ }
+    }
+
     // 1) offline: o aparelho tem a faixa salva? o SW serve da mesma origem
     caches.open(CACHE_AUDIO)
       .then(function (c) { return c.match(chaveCache(f.id)); })
       .then(function (hit) {
-        if (!hit) { audio.src = E._tentativas[0]; return null; }
+        if (!hit) {
+          if (!audio.getAttribute('src')) audio.src = E._tentativas[0];
+          return null;
+        }
         audio.src = chaveCache(f.id);
         el.npOrigem.textContent = 'Offline · salvo no aparelho';
+        if (autoPlay) { var p1 = audio.play(); if (p1 && p1.catch) p1.catch(function () {}); }
+        return null;
       })
-      .catch(function () { audio.src = E._tentativas[0]; })
-      .then(function () { if (autoPlay) audio.play().catch(function () { /* bloqueado pelo navegador */ }); });
+      .catch(function () { if (!audio.getAttribute('src')) audio.src = E._tentativas[0]; })
+      .then(function () {
+        if (!autoPlay || !audio.paused) return;
+        var p2 = audio.play();
+        if (p2 && p2.catch) p2.catch(function () {
+          toast('🔇 Toque no ▶ para tocar — o iPhone bloqueia o autoplay', 4500);
+        });
+      });
   }
 
   function falhou() {
@@ -1261,16 +1299,22 @@
     toast('Baixando "' + track.titulo + '" para ouvir offline...', 2200);
     // no-cors: o GitHub nao manda CORS, mas o service worker serve depois
     // (mesma origem) -> o <audio> toca do cache sem internet
-    fetch(urls[0], { mode: 'no-cors' })
-      .then(function (r) {
-        return caches.open(CACHE_AUDIO).then(function (c) { return c.put(chaveCache(track.id), r); });
-      })
+    // Safari costuma recusar resposta OPACA no Cache API: se der erro, tenta
+    // com CORS antes de desistir.
+    function salvar(url, modo) {
+      return fetch(url, { mode: modo })
+        .then(function (r) {
+          return caches.open(CACHE_AUDIO).then(function (c) { return c.put(chaveCache(track.id), r); });
+        });
+    }
+    salvar(urls[0], 'no-cors')
+      .catch(function () { return salvar(urls[0], 'cors'); })
       .then(function () {
         toast('Salvo no aparelho — toca sem internet');
         marcarBaixado(track.id);
       })
       .catch(function (e) {
-        toast('Nao deu pra salvar: ' + e.message, 4200);
+        toast('Não deu pra salvar offline: ' + e.message, 4200);
       });
   }
 
