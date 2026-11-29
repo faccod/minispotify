@@ -506,7 +506,7 @@ def main():
     if n_trilhas:
         print("[OK] %d faixas de trilha de estudo no catalogo" % n_trilhas)
     # o que da pra tocar = o que ta no Release + o que baixou agora nesta maquina
-    disp = mm.disponiveis_release() | mm.disponiveis_locais()
+    disp = mm.disponiveis_release() | mm.disponiveis_locais() | mm.disponiveis_audio()
     doc = mm.gerar_manifesto(meta, disponiveis=disp)
     print("")
     print("manifesto: %d faixas | %d playlists | %.1f h (catalogo: %d)" % (
@@ -526,7 +526,7 @@ def main():
         if r.returncode != 0:
             print("[ERRO] upload falhou: %s" % (r.stderr or "")[-300:])
         # depois do upload o Release e a verdade: refaz o manifesto
-        disp = mm.disponiveis_release() | mm.disponiveis_locais()
+        disp = mm.disponiveis_release() | mm.disponiveis_locais() | mm.disponiveis_audio()
         doc = mm.gerar_manifesto(meta, disponiveis=disp)
         print("manifesto final: %d faixas" % doc["total"])
 

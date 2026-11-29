@@ -927,16 +927,21 @@
   // ---------------------------------------------------------------- player
   function origemDe(track) {
     var asset = track.id + '.mp3';
+    // 1) MESMA ORIGEM (Pages -> /audio/<id>.mp3): o Pages serve .mp3 como
+    //    audio/mpeg de verdade. O Release do GitHub devolve
+    //    application/octet-stream + Content-Disposition: attachment -> o Chrome
+    //    deduz o tipo e toca, mas o SAFARI/iOS recusa ("midia nao suportada").
+    //    Por isso: Pages primeiro, Release como reserva.
+    var pag = 'audio/' + asset;
     var pasta = track.origem === 'loja' ? '/musicas/' : (track.origem === 'trilha' ? '/trilhas/' : '/biblioteca/');
     var lan = E.cfg.ip ? 'http://' + E.cfg.ip + ':' + LAN_PORTA + pasta + encPath(track.arquivo_origem) : null;
     var rel = RELEASE_BASE + asset;
     if (E.cfg.origem === 'release') return [rel];
     if (E.cfg.origem === 'lan') return lan ? [lan] : [];
-    if (E.cfg.origem === 'auto') {
-      if (location.protocol === 'http:' && lan) return [lan, rel];
-      return lan ? [rel, lan] : [rel];
-    }
-    return [rel];
+    // auto: Pages (mesma origem) -> Release (reserva) -> rede local
+    var lista = [pag, rel];
+    if (lan) lista.push(lan);
+    return lista;
   }
 
   function tocarLista(l, idx) {
@@ -1060,6 +1065,7 @@
     if (src.indexOf('/biblioteca/') >= 0 || src.indexOf('/musicas/') >= 0) {
       return 'Rede local · ' + (E.cfg.ip || 'PC') + ':' + LAN_PORTA;
     }
+    if (src.indexOf('/audio/') >= 0) return 'Pages · audio/mpeg';
     if (src.indexOf('releases/download') >= 0) return 'GitHub Release · ' + TAG_RELEASE;
     if (src) return 'Radio ao vivo';
     return '';

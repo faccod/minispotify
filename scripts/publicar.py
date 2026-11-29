@@ -136,9 +136,12 @@ def main():
             # na hora do push. Assim o token NUNCA fica gravado no .git/config.
             [git, "remote", "set-url", "origin", "https://github.com/%s/%s.git" % (USUARIO, REPO)],
         ]
+    # mensagem opcional: python scripts/publicar.py "fix: o que mudou"
+    msg = " ".join(a for a in sys.argv[1:] if not a.startswith("--")) \
+        or "feat: Mini Spotify v1 (player pessoal de musica)"
     comandos += [
         [git, "add", "-A"],
-        [git, "commit", "-m", "feat: Mini Spotify v1 (player pessoal de musica)"],
+        [git, "commit", "-m", msg],
         [git, "push", "-u", "origin", "main"],
     ]
     for cmd in comandos:

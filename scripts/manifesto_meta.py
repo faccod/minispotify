@@ -79,6 +79,22 @@ def disponiveis_locais():
     return ids
 
 
+def disponiveis_audio():
+    """IDs das faixas servidas pelo Pages (pasta audio/ no repo).
+
+    O Release do GitHub sempre devolve application/octet-stream -> o iPhone nao
+    toca. O Pages serve .mp3 como audio/mpeg, entao o acervo em uso tambem mora
+    em audio/ (96 kbps, ~330 MB).
+    """
+    ids = set()
+    pasta = RAIZ / "audio"
+    if not pasta.exists():
+        return ids
+    for f in pasta.glob("*.mp3"):
+        ids.add(f.stem)
+    return ids
+
+
 def disponiveis_release(repo="faccod/minispotify", tag="v1"):
     """IDs das faixas que ja estao no Release (repo publico -> API sem token).
 
@@ -112,7 +128,7 @@ def gerar_manifesto(meta=None, saida=SAIDA, disponiveis=None):
     meta = meta if meta is not None else carregar()
     todas = list((meta.get("faixas") or {}).values())
     if disponiveis is None:
-        disponiveis = disponiveis_locais()
+        disponiveis = disponiveis_locais() | disponiveis_audio()
     faixas = [f for f in todas if f["id"] in disponiveis]
     if disponiveis is not None and not faixas and todas:
         # filtro vazio = bug de filtro (ex.: release ainda nao lido). Nao zera o app.

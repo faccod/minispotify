@@ -65,6 +65,29 @@ self.addEventListener('fetch', function (ev) {
     return;
   }
 
+  // ---- audio do Pages (/audio/<id>.mp3): MESMA ORIGEM, entao o navegador
+  // aceita normal e o cache do SW funciona de verdade (sem resposta opaca).
+  // Rede primeiro; guarda a resposta 200 (206 = range nao entra no Cache API).
+  if (url.pathname.indexOf('/audio/') >= 0) {
+    ev.respondWith(
+      fetch(req).then(function (r) {
+        if (r && r.status === 200) {
+          var copia = r.clone();
+          caches.open(CACHE_AUDIO).then(function (c) {
+            c.put(req, copia).catch(function () {});
+          });
+        }
+        return r;
+      }).catch(function () {
+        return caches.match(req).then(function (hit) {
+          if (hit) return hit;
+          return new Response('offline', { status: 503, statusText: 'offline' });
+        });
+      })
+    );
+    return;
+  }
+
   // ---- app: rede primeiro, cache como reserva ----
   ev.respondWith(
     fetch(req).then(function (r) {
