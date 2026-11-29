@@ -40,7 +40,11 @@ da semana, tradição católica) e o **mistério do tema** de cada dia.
 | **5 dezenas** | toca em cada uma **quando rezar** — fica marcado (verde) |
 | **5 orações** | Ato de contrição · Pai Nosso · Ave Maria · Glória · Salve Regina (abre pra ler) |
 | **⏱️ 22 min** | relógio do terço (com barra) |
+| **♪ Ouvir o terço** | toca o **áudio do mistério do dia** (ele escolhe sozinho pelo dia da semana) |
 | **🔥 sequência** | quantos dias seguidos você rezou |
+
+O áudio vem da playlist **"TERÇO DIÁRIO"** (4 faixas, uma por conjunto de mistérios) —
+já está baixado, então toca **offline**, sem gastar internet.
 
 No fim: **"✔ Concluí"** → marca o dia e sobe a sequência. Tudo fica salvo no
 aparelho (`ms.terco`) — recarregar a página não perde nada.
