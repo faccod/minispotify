@@ -432,3 +432,23 @@ input[type=range]::-moz-range-thumb { width: 13px; height: 13px; border-radius: 
   .painel { width: 100%; }
   .np-capa { max-width: 260px; margin: 0 auto; }
 }
+
+/* ---- terco do dia ---- */
+.terco { margin: 14px 0 6px; padding: 16px; border-radius: 14px; background: #14141a; border: 1px solid #26262f; }
+.terco-cabec { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.terco-misterio { font-size: 17px; font-weight: 700; color: #e9e9f2; }
+.terco-tema { font-size: 13px; color: #9a9aab; margin-top: 3px; }
+.terco-timer { min-width: 150px; }
+.terco-botoes { display: flex; gap: 8px; margin: 12px 0 4px; flex-wrap: wrap; }
+.terco-dezenas { list-style: none; margin: 10px 0 0; padding: 0; }
+.terco-dezenas li { margin: 0 0 6px; }
+.dez { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: #1b1b23; border: 1px solid #2a2a35; color: #dcdce6; font-size: 14px; text-align: left; cursor: pointer; }
+.dez .dez-num { width: 22px; height: 22px; flex: 0 0 22px; border-radius: 50%; background: #2a2a35; color: #cfcfdd; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+.dez .dez-txt { flex: 1; }
+.dez .dez-ok { color: #4ade80; font-weight: 700; }
+.dez.feita { border-color: #2f6f4a; background: #16241c; }
+.dez.feita .dez-num { background: #2f6f4a; color: #eafff2; }
+.terco-oracoes { margin-top: 12px; }
+.oracao { border: 1px solid #26262f; border-radius: 10px; margin-bottom: 6px; background: #1b1b23; }
+.oracao summary { padding: 10px 12px; cursor: pointer; font-size: 14px; color: #e0e0ea; }
+.oracao p { padding: 0 12px 12px; margin: 0; font-size: 14px; line-height: 1.6; color: #c9c9d6; }

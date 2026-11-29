@@ -45,6 +45,33 @@ INDICE = RAIZ / "dados" / "spotify-playlists.json"
 BIBLIOTECA = RAIZ / "biblioteca"
 LOG = RAIZ / "dados" / "download-spotify.json"
 ARQUIVO = RAIZ / "dados" / "arquivo.json"   # playlists arquivadas (fora da sync)
+MINHAS = RAIZ / "dados" / "minhas-playlists.json"   # o que ele QUER (por link)
+
+
+def playlists_sincronizaveis(token, incluir_todas=False):
+    """So as playlists que ele escolheu (link que mandou).
+
+    `dados/minhas-playlists.json` = lista do que a sync acompanha. Vazio ou
+    ausente = todas da conta (comportamento antigo). Isso deixa ele
+    TIRAR playlists do Spotify sem que a sync de 05:00 traga de volta.
+    """
+    pls = playlists_do_usuario(token, incluir_todas)
+    try:
+        doc = json.loads(MINHAS.read_text(encoding="utf-8"))
+    except Exception:
+        return pls
+    itens = doc.get("playlists") or []
+    if not itens:
+        return pls
+    ids = set()
+    for it in itens:
+        pid = it.get("id") if isinstance(it, dict) else it
+        if pid:
+            ids.add(pid)
+    if not ids:
+        return pls
+    return [p for p in pls if p.get("id") in ids]
+
 
 
 def playlists_arquivadas():
@@ -287,7 +314,7 @@ def main():
         raise SystemExit("token invalido (/me -> %s): %s" % (status, str(me)[:200]))
     print("[OK] conta: %s (%s)" % (me.get("display_name") or me.get("id"), me.get("product")))
 
-    pls = playlists_do_usuario(token, incluir_todas)
+    pls = playlists_sincronizaveis(token, incluir_todas)
     print("[OK] %d playlists na conta" % len(pls))
 
     indice = indice_carregar()

@@ -33,6 +33,7 @@
       <button class="nav-item" data-view="vistas"><span class="ni-ico">&#8635;</span>Vistas recentemente</button>
       <button class="nav-item" data-view="spotify"><span class="ni-ico">&#9670;</span>Minhas playlists (Spotify)</button>
       <button class="nav-item" data-view="trilhas"><span class="ni-ico">&#128218;</span>Trilhas de estudo</button>
+      <button class="nav-item" data-view="terco"><span class="ni-ico">&#128591;</span>Terço do dia</button>
       <button class="nav-item" data-view="radio"><span class="ni-ico">&#9787;</span>Radio</button>
     </nav>
 
@@ -96,7 +97,30 @@
         </div>
       </section>
 
-      <div class="toolbar">
+      <section class="terco" id="terco" hidden>
+        <div class="foco-topo">
+          <span class="foco-tag">TERÇO DE HOJE</span>
+          <span class="foco-streak" id="tercoStreak"></span>
+        </div>
+        <div class="terco-cabec">
+          <div class="terco-info">
+            <div class="terco-misterio" id="tercoMisterio">Mistérios</div>
+            <div class="terco-tema" id="tercoTema">—</div>
+          </div>
+          <div class="terco-timer">
+            <div class="foco-relogio" id="tercoRelogio">22:00</div>
+            <div class="foco-barra"><span id="tercoBarra"></span></div>
+          </div>
+        </div>
+        <div class="terco-botoes">
+          <button class="btn-play" id="btnTercoComecar"><span>&#9654;</span> Começar (22 min)</button>
+          <button class="btn-ghost" id="btnTercoFeito">&#10004; Concluí</button>
+        </div>
+        <ol class="terco-dezenas" id="tercoDezenas"></ol>
+        <div class="terco-oracoes" id="tercoOracoes"></div>
+      </section>
+
+      <div class="toolbar" id="toolbar">
         <div class="toolbar-esq">
           <button class="th" id="thIndice" data-ord="indice" title="Posicao">#</button>
           <button class="th" id="thTitulo" data-ord="titulo" title="Titulo">Titulo</button>

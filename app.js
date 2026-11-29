@@ -647,6 +647,146 @@
     aplicarCapa(el.focoCapa, (pl && pl.capa) || item.capa || '', corDe(item.assunto || 'estudo'));
   }
 
+  // ---------------------------------------------------------------- terco (rezar todo dia)
+  // O misterio do dia gira pelo dia da semana (tradicao catolica). O card traz
+  // as 5 dezenas do conjunto do dia (pra marcar conforme reza), as oracoes
+  // (pra ler no celular), o relogio de 22 min e a sequencia de dias.
+  var TERCO_MIN = 22;
+  var TERCO = { dias: {}, sequencia: 0, ultimoDia: '', feitas: {}, timer: null, dados: null };
+  var DIAS_SEMANA = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
+
+  function carregarTerco() {
+    try {
+      var d = JSON.parse(localStorage.getItem('ms.terco') || '{}');
+      TERCO.dias = d.dias || {}; TERCO.sequencia = d.sequencia || 0;
+      TERCO.ultimoDia = d.ultimoDia || ''; TERCO.feitas = d.feitas || {};
+      TERCO.timer = d.timer || null;
+    } catch (e) { /* cota cheia */ }
+    fetch('dados/terco.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (doc) { TERCO.dados = doc; renderTerco(); })
+      .catch(function () { renderTerco(); });
+    setInterval(tiqueTerco, 1000);
+  }
+
+  function gravarTerco() {
+    try {
+      localStorage.setItem('ms.terco', JSON.stringify({
+        dias: TERCO.dias, sequencia: TERCO.sequencia, ultimoDia: TERCO.ultimoDia,
+        feitas: TERCO.feitas, timer: TERCO.timer
+      }));
+    } catch (e) { /* cota cheia */ }
+  }
+
+  function tercoDeHoje() {
+    if (!TERCO.dados || !TERCO.dados.semana) return null;
+    return TERCO.dados.semana[DIAS_SEMANA[new Date().getDay()]] || null;
+  }
+
+  function renderTerco() {
+    var sec = $('terco');
+    if (!sec) return;
+    var visivel = E.view === 'terco';
+    sec.hidden = !visivel;
+    var tb = $('toolbar');
+    if (tb) tb.hidden = visivel;
+    var d = tercoDeHoje();
+    var hj = hoje();
+    var feitas = TERCO.feitas[hj] || [];
+    if (!d) {
+      $('tercoMisterio').textContent = 'Terço';
+      $('tercoTema').textContent = 'Conteúdo do terço ainda não carregado';
+      $('tercoRelogio').textContent = TERCO_MIN + ':00';
+      $('tercoBarra').style.width = '0%';
+      $('tercoDezenas').innerHTML = '';
+      $('tercoOracoes').innerHTML = '';
+      $('tercoStreak').textContent = '';
+      return;
+    }
+    $('tercoMisterio').textContent = 'Mistérios ' + d.misterio;
+    $('tercoTema').textContent = 'Hoje: ' + d.tema;
+    var rel = (TERCO.timer && TERCO.timer.alvo)
+      ? Math.max(0, Math.round((TERCO.timer.alvo - Date.now()) / 1000))
+      : TERCO_MIN * 60;
+    $('tercoRelogio').textContent = mmss(rel);
+    $('tercoBarra').style.width = Math.max(0, Math.min(100, 100 - (rel / (TERCO_MIN * 60)) * 100)) + '%';
+
+    var html = '';
+    (d.dezenas || []).forEach(function (m, i) {
+      var ok = feitas.indexOf(i) >= 0;
+      html += '<li><button class="dez' + (ok ? ' feita' : '') + '" data-dez="' + i + '">'
+        + '<span class="dez-num">' + (i + 1) + '</span>'
+        + '<span class="dez-txt">' + esc(m) + '</span>'
+        + '<span class="dez-ok">' + (ok ? '✔' : '') + '</span></button></li>';
+    });
+    $('tercoDezenas').innerHTML = html;
+
+    var or = '';
+    ((TERCO.dados && TERCO.dados.oracoes) || []).forEach(function (o) {
+      or += '<details class="oracao"><summary>' + esc(o.titulo) + '</summary><p>'
+        + esc(o.texto).replace(/\n/g, '<br>') + '</p></details>';
+    });
+    $('tercoOracoes').innerHTML = or;
+
+    $('tercoStreak').textContent = TERCO.sequencia > 0
+      ? ('🔥 ' + TERCO.sequencia + ' ' + (TERCO.sequencia === 1 ? 'dia' : 'dias') + ' seguidos')
+      : 'Comece hoje';
+    var feitoHoje = !!TERCO.dias[hj];
+    $('btnTercoFeito').disabled = feitoHoje;
+    $('btnTercoFeito').textContent = feitoHoje ? '✔ Feito hoje' : '✔ Concluí';
+    $('btnTercoComecar').innerHTML = TERCO.timer
+      ? '<span>⏸</span> Pausar'
+      : '<span>▶</span> Começar (' + TERCO_MIN + ' min)';
+  }
+
+  function tiqueTerco() {
+    if (E.view !== 'terco' || !TERCO.timer || !TERCO.timer.alvo) return;
+    var rest = Math.max(0, Math.round((TERCO.timer.alvo - Date.now()) / 1000));
+    if (rest <= 0) {
+      TERCO.timer = null;
+      gravarTerco();
+      toast('⏰ Tempo do terço concluído! Marque como concluído.', 5000);
+    }
+    renderTerco();
+  }
+
+  function ligarTerco() {
+    var b1 = $('btnTercoComecar'), b2 = $('btnTercoFeito'), dz = $('tercoDezenas');
+    if (b1) b1.onclick = function () {
+      if (TERCO.timer) { TERCO.timer = null; }
+      else { TERCO.timer = { alvo: Date.now() + TERCO_MIN * 60000 }; }
+      gravarTerco(); renderTerco();
+    };
+    if (b2) b2.onclick = function () {
+      var d = hoje();
+      if (TERCO.dias[d]) { toast('Você já rezou hoje :)'); return; }
+      TERCO.dias[d] = { concluido: true };
+      TERCO.sequencia = (TERCO.ultimoDia === ontem()) ? (TERCO.sequencia + 1) : 1;
+      TERCO.ultimoDia = d;
+      TERCO.timer = null;
+      gravarTerco(); renderTerco();
+      toast('✅ Terço de hoje concluído! ' + TERCO.sequencia + ' ' +
+        (TERCO.sequencia === 1 ? 'dia seguido' : 'dias seguidos'), 4000);
+    };
+    if (dz) dz.onclick = function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-dez]') : null;
+      if (!b) return;
+      var i = parseInt(b.getAttribute('data-dez'), 10);
+      var hj = hoje();
+      var f = (TERCO.feitas[hj] || []).slice();
+      var j = f.indexOf(i);
+      if (j >= 0) f.splice(j, 1); else f.push(i);
+      TERCO.feitas[hj] = f;
+      gravarTerco(); renderTerco();
+    };
+    // o app troca de view por conta propria: redesenha o terco depois da troca
+    var nav = $('nav');
+    if (nav) nav.addEventListener('click', function () { setTimeout(renderTerco, 0); });
+  }
+
+  carregarTerco();
+  ligarTerco();
+
   // ---------------------------------------------------------------- radio
   function carregarRadio() {
     el.lista.innerHTML = '<div class="vazio"><p>Carregando estacoes...</p></div>';
