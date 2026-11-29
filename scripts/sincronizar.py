@@ -84,15 +84,38 @@ def playlists_do_usuario(token, incluir_todas=False):
 
 
 def itens_playlist(pid, token):
-    itens = sa.paginar(
-        "/playlists/%s/items" % pid,
-        {"limit": 100,
-         "fields": "items(track(id,name,duration_ms,artists(name),album(name,images))),next"},
-        token=token)
+    """Lista as faixas de uma playlist.
+
+    Fevereiro/2026: o endpoint antigo `GET /playlists/{id}/items` foi REMOVIDO
+    (devolve 403 em Development Mode). A lista agora vem dentro do proprio
+    objeto da playlist: `items.items[].item` (o `tracks` virou `items`).
+    """
+    status, doc = sa.api_get("/playlists/%s" % pid, None, token=token)
+    if status != 200:
+        raise RuntimeError("playlist %s -> %s: %s" % (pid, status, str(doc)[:160]))
+    bloco = doc.get("items") or {}
+    bruto = bloco.get("items") or []
+    total = bloco.get("total") or len(bruto)
+    if total > len(bruto):
+        print("     [aviso] a API devolveu %d de %d faixas (limite da resposta)" % (len(bruto), total))
+
     faixas = []
-    for it in itens:
-        t = it.get("track") or {}
-        if not t.get("id") or t.get("type") == "episode":
+    for x in bruto:
+        t = x.get("item") or x.get("track") or {}
+        if not t.get("id"):
+            continue
+        if t.get("type") == "episode":
+            # podcast: em Development Mode o objeto vem sem `show`/publisher,
+            # mas tem id, name e duration_ms — e o titulo basta pra achar no YouTube
+            faixas.append({
+                "id": t["id"],
+                "titulo": t.get("name", ""),
+                "artista": "Podcast",
+                "duracao_ms": t.get("duration_ms") or 0,
+                "capa": "",
+                "album": "Podcast",
+                "tipo": "episode",
+            })
             continue
         alb = t.get("album") or {}
         capas = alb.get("images") or []
@@ -101,8 +124,9 @@ def itens_playlist(pid, token):
             "titulo": t.get("name", ""),
             "artista": ", ".join((a.get("name") or "") for a in (t.get("artists") or [])),
             "duracao_ms": t.get("duration_ms") or 0,
-            "capa": (capas[0] or {}).get("url", ""),
+            "capa": (capas[0] or {}).get("url", "") if capas else "",
             "album": alb.get("name", ""),
+            "tipo": "track",
         })
     return faixas
 
@@ -142,7 +166,7 @@ def baixar_faixas(faixas, pasta, log, limite=None):
             ok += 1
             feitos += 1
             continue
-        consulta = "%s - %s" % (f["artista"].split(",")[0], f["titulo"])
+        consulta = ("%s - %s" % (f["artista"].split(",")[0], f["titulo"])) if f.get("artista") else f["titulo"]
         print("   [%s] %s" % (f["id"], f["titulo"][:48]))
         # YouTube bloqueia IP de datacenter (o CI cai nisso): tenta outro client
         tentativas = [(None, None),
@@ -329,7 +353,11 @@ def main():
             mm.remover(meta, [rid])
 
         # so grava o snapshot se nao sobrou pendencia desta playlist
-        if not any(p[0] == pl.get("name") for p in pendentes):
+        # (e NUNCA no modo --detectar: se marcar como "ja visto" sem baixar,
+        #  a proxima rodada nem tenta mais -> as faixas nunca seriam baixadas)
+        if so_detectar:
+            print("     (somente leitura: snapshot nao advancing)")
+        elif not any(p[0] == pl.get("name") for p in pendentes):
             doc["ids"] = [f["id"] for f in faixas]
             estado[pid] = doc
             (SPOTIFY_DIR / ("%s.json" % pid)).write_text(

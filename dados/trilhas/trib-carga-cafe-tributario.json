@@ -1,0 +1,35 @@
+{
+ "id": "trilha:trib-carga-cafe-tributario",
+ "nome": "Tributario — Carga (Cafe Tributario)",
+ "assunto": "Tributario",
+ "canal": "Cafe Tributario",
+ "url": "https://www.youtube.com/@CaféTributário",
+ "capa": "",
+ "total": 2,
+ "duracao_total_ms": 727000,
+ "atualizado_em": "2026-11-28 14:41",
+ "faixas": [
+  {
+   "id": "wu9ltTt-wKE",
+   "titulo": "The Importance of Pricing When Items Are Removed from Tax Substitution",
+   "artista": "NA",
+   "duracao_ms": 336000,
+   "assunto": "Tributario",
+   "trilha": "Tributario — Carga (Cafe Tributario)",
+   "pasta": "Tributario — Carga (Cafe Tributario)",
+   "arquivo": "wu9ltTt-wKE - NA - The Importance of Pricing When Items Are Removed from Tax Su.mp3",
+   "capa": ""
+  },
+  {
+   "id": "OrlNfqh4mzE",
+   "titulo": "How to sell for less than my competitors?",
+   "artista": "NA",
+   "duracao_ms": 391000,
+   "assunto": "Tributario",
+   "trilha": "Tributario — Carga (Cafe Tributario)",
+   "pasta": "Tributario — Carga (Cafe Tributario)",
+   "arquivo": "OrlNfqh4mzE - NA - How to sell for less than my competitors.mp3",
+   "capa": ""
+  }
+ ]
+}

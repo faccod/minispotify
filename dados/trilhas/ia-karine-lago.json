@@ -1,0 +1,35 @@
+{
+ "id": "trilha:ia-karine-lago",
+ "nome": "IA — Karine Lago",
+ "assunto": "IA",
+ "canal": "Karine Lago",
+ "url": "https://www.youtube.com/@KarineLago",
+ "capa": "",
+ "total": 2,
+ "duracao_total_ms": 2029000,
+ "atualizado_em": "2026-11-28 14:40",
+ "faixas": [
+  {
+   "id": "JmPtYJK7CcE",
+   "titulo": "How I Use AI in My Daily Life (and What I've Already Delegated)",
+   "artista": "NA",
+   "duracao_ms": 881000,
+   "assunto": "IA",
+   "trilha": "IA — Karine Lago",
+   "pasta": "IA — Karine Lago",
+   "arquivo": "JmPtYJK7CcE - NA - How I Use AI in My Daily Life (and What I've Already Delegat.mp3",
+   "capa": ""
+  },
+  {
+   "id": "c54x49cBmd4",
+   "titulo": "Learn Google GEMINI in less than 20 minutes",
+   "artista": "NA",
+   "duracao_ms": 1148000,
+   "assunto": "IA",
+   "trilha": "IA — Karine Lago",
+   "pasta": "IA — Karine Lago",
+   "arquivo": "c54x49cBmd4 - NA - Learn Google GEMINI in less than 20 minutes.mp3",
+   "capa": ""
+  }
+ ]
+}

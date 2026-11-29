@@ -1,0 +1,35 @@
+{
+ "id": "trilha:emp-vendas-thiago-concer",
+ "nome": "Empreendedorismo — Vendas (Thiago Concer)",
+ "assunto": "Empreendedorismo",
+ "canal": "Thiago Concer",
+ "url": "https://www.youtube.com/@ThiagoConcer",
+ "capa": "",
+ "total": 2,
+ "duracao_total_ms": 2167000,
+ "atualizado_em": "2026-11-28 14:41",
+ "faixas": [
+  {
+   "id": "uNmnWFO5d5E",
+   "titulo": "Why You're Losing Sales on WhatsApp (And How to Fix It)",
+   "artista": "NA",
+   "duracao_ms": 818000,
+   "assunto": "Empreendedorismo",
+   "trilha": "Empreendedorismo — Vendas (Thiago Concer)",
+   "pasta": "Empreendedorismo — Vendas (Thiago Concer)",
+   "arquivo": "uNmnWFO5d5E - NA - Why You're Losing Sales on WhatsApp (And How to Fix It).mp3",
+   "capa": ""
+  },
+  {
+   "id": "jV-ksTY2bOo",
+   "titulo": "The Art (and Science) of Closing Difficult Deals",
+   "artista": "NA",
+   "duracao_ms": 1349000,
+   "assunto": "Empreendedorismo",
+   "trilha": "Empreendedorismo — Vendas (Thiago Concer)",
+   "pasta": "Empreendedorismo — Vendas (Thiago Concer)",
+   "arquivo": "jV-ksTY2bOo - NA - The Art (and Science) of Closing Difficult Deals.mp3",
+   "capa": ""
+  }
+ ]
+}

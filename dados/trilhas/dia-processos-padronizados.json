@@ -1,0 +1,35 @@
+{
+ "id": "trilha:dia-processos-padronizados",
+ "nome": "Dia a dia — Processos Padronizados",
+ "assunto": "Dia a dia",
+ "canal": "Yasmin / Tivo",
+ "url": "https://www.youtube.com/playlist?list=PLMFWuOIxDwebClEWPoksZvEaa70hoqzcv",
+ "capa": "",
+ "total": 2,
+ "duracao_total_ms": 1213000,
+ "atualizado_em": "2026-11-28 14:41",
+ "faixas": [
+  {
+   "id": "kCwJkltE3DU",
+   "titulo": "Processo gerencial - tutorial completo",
+   "artista": "Yasmin K. B. S. | Gestão & Produtividade",
+   "duracao_ms": 407000,
+   "assunto": "Dia a dia",
+   "trilha": "Dia a dia — Processos Padronizados",
+   "pasta": "Dia a dia — Processos Padronizados",
+   "arquivo": "kCwJkltE3DU - Yasmin K. B. S. Gestão & Produtividade - Processo gerencial - tutorial completo.mp3",
+   "capa": ""
+  },
+  {
+   "id": "ZGDy6sSEGlU",
+   "titulo": "How to define quality standards in your company in practice.",
+   "artista": "Yasmin K. B. S. | Gestão & Produtividade",
+   "duracao_ms": 806000,
+   "assunto": "Dia a dia",
+   "trilha": "Dia a dia — Processos Padronizados",
+   "pasta": "Dia a dia — Processos Padronizados",
+   "arquivo": "ZGDy6sSEGlU - Yasmin K. B. S. Gestão & Produtividade - How to define quality standards in your company in practice.mp3",
+   "capa": ""
+  }
+ ]
+}

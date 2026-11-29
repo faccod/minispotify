@@ -1,0 +1,35 @@
+{
+ "id": "trilha:trib-nfse",
+ "nome": "Tributario — NFS-e",
+ "assunto": "Tributario",
+ "canal": "Tenha Renda",
+ "url": "https://www.youtube.com/playlist?list=PLQG6ot4yXepKT4nrxiyZhmsnuJpgik_Rx",
+ "capa": "",
+ "total": 2,
+ "duracao_total_ms": 1401000,
+ "atualizado_em": "2026-11-28 14:41",
+ "faixas": [
+  {
+   "id": "Ix5pn9nRLQs",
+   "titulo": "MEI (Individual Microentrepreneur) - Needs to Adapt to the New Obligation to Issue Invoices Start...",
+   "artista": "Tenha Renda - O Canal do MEI",
+   "duracao_ms": 752000,
+   "assunto": "Tributario",
+   "trilha": "Tributario — NFS-e",
+   "pasta": "Tributario — NFS-e",
+   "arquivo": "Ix5pn9nRLQs - Tenha Renda - O Canal do MEI - MEI (Individual Microentrepreneur) - Needs to Adapt to the N.mp3",
+   "capa": ""
+  },
+  {
+   "id": "tLHHUZw7qsk",
+   "titulo": "MEI - How to Register and Configure the National Electronic Invoice Issuance System (Free) | NFSe",
+   "artista": "Tenha Renda - O Canal do MEI",
+   "duracao_ms": 649000,
+   "assunto": "Tributario",
+   "trilha": "Tributario — NFS-e",
+   "pasta": "Tributario — NFS-e",
+   "arquivo": "tLHHUZw7qsk - Tenha Renda - O Canal do MEI - MEI - How to Register and Configure the National Electronic .mp3",
+   "capa": ""
+  }
+ ]
+}

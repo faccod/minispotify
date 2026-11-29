@@ -1,0 +1,35 @@
+{
+ "id": "trilha:emp-precificacao-sebrae",
+ "nome": "Empreendedorismo — Precificacao",
+ "assunto": "Empreendedorismo",
+ "canal": "Sebrae",
+ "url": "https://www.youtube.com/playlist?list=PLAJHhOroNvg0",
+ "capa": "",
+ "total": 2,
+ "duracao_total_ms": 618000,
+ "atualizado_em": "2026-11-28 14:41",
+ "faixas": [
+  {
+   "id": "R5FwBws1MWc",
+   "titulo": "Profitable Price: How to Set Your Selling Price Without Losses | Tainá Froner",
+   "artista": "Sebrae Talks",
+   "duracao_ms": 399000,
+   "assunto": "Empreendedorismo",
+   "trilha": "Empreendedorismo — Precificacao",
+   "pasta": "Empreendedorismo — Precificacao",
+   "arquivo": "R5FwBws1MWc - Sebrae Talks - Profitable Price How to Set Your Selling Price Without Losse.mp3",
+   "capa": ""
+  },
+  {
+   "id": "4McVGNGz5fs",
+   "titulo": "Como definir o preço do meu produto ou serviço? | Sebrae, Me Explica",
+   "artista": "Sebrae SP",
+   "duracao_ms": 219000,
+   "assunto": "Empreendedorismo",
+   "trilha": "Empreendedorismo — Precificacao",
+   "pasta": "Empreendedorismo — Precificacao",
+   "arquivo": "4McVGNGz5fs - Sebrae SP - Como definir o preço do meu produto ou serviço Sebrae, Me Ex.mp3",
+   "capa": ""
+  }
+ ]
+}

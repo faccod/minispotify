@@ -14,6 +14,7 @@ Nada de senha: e PKCE. O refresh_token que fica gravado e o unico segredo e
 ele NUNCA entra no chat, no quadro, na memoria ou no git.
 """
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -34,8 +35,10 @@ def main():
         print("Falta o Client ID. Uso:")
         print("   python scripts/auth_spotify.py --client-id <SEU_CLIENT_ID>")
         raise SystemExit(1)
-    if not client_id.isalnum():
-        print("Client ID invalido (esperado: letras e numeros, ~32 chars)")
+    # o Client ID mudou de formato: o antigo era 32 hex, o novo (dashboard 2025+)
+    # vem como "spak_<32 chars>". Aceita os dois.
+    if not re.fullmatch(r"[A-Za-z0-9_-]{16,64}", client_id):
+        print("Client ID invalido (esperado: 32 caracteres, com ou sem o prefixo spak_)")
         raise SystemExit(1)
 
     print("Client ID: %s..." % client_id[:8])

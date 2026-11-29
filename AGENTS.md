@@ -61,6 +61,28 @@ python scripts\gerar_manifesto.py                      # 3) monta dados/playlist
 
 ## O Spotify que ele JA tem no PC (investigado 28/11) — o que da pra tirar de la
 
+### ⚠️ "spak_..." NAO e o Client ID (armadilha da dashboard)
+
+O dashboard novo tem **duas** coisas parecidas:
+- **Client ID** = **32 caracteres hex** (só `0-9 a-f`), ex. `4a61f8c8085cd3ad14b84c88b40b95b0`
+  → é o que o PKCE usa. **Público** (aparece no código do navegador).
+- **Spotify Soloist API Key** = começa com **`spak_`** (base64url) → é da API que
+  **substitui o Spotify Connect** (serve pra virar receptor Connect), **não** serve
+  pra Web API. Testado: `POST accounts.spotify.com/api/token` com ele devolve
+  **`invalid_client`** e a tela de authorize mostra **"client_id: Inválido"**.
+
+**Como criar o app (o que o Matheus fez de errado):** o Dashboard precisa de
+**"Create app"** (botão roxo) → App Name + Description + tick em *Developer Terms* →
+**CREATE**. Só depois o app existe e a página dele mostra o **Client ID**. A aba
+"Soloist API Key" do dashboard é outra coisa e não serve.
+
+**Ordem correta:** Create app → copiar o **Client ID** → *Edit Settings* → Redirect
+URIs (`https://faccod.github.io/minispotify/` + `http://127.0.0.1:8899/callback`) →
+SAVE → *User Management* → o e-mail dele na allowlist (Development Mode exige).
+**O Client Secret NÃO é preciso** (PKCE não usa) e não deve ser compartilhado.
+
+### O Spotify que ele JA tem no PC (investigado 28/11) — o que da pra tirar de la
+
 O Spotify dele no PC e a versao **Microsoft Store (AppX)**: `SpotifyAB.SpotifyMusic`
 1.310.2586.0, em `C:\Program Files\WindowsApps\...`. O perfil (dados do app) fica em
 `%LOCALAPPDATA%\Packages\SpotifyAB.SpotifyMusic_zpdnekdrzrea0\LocalState\Spotify\`
@@ -163,6 +185,18 @@ Decisao do Matheus (28/11): **diario as 05:00**, com o PC ligado OU desligado.
 - **O `publicar.py` nao pode mais dar `push --force`** (apagava os commits do
   workflow) e o remote **nao leva token na URL** — o GCM entrega a credencial, entao
   o token nao fica mais gravado no `.git/config`.
+- 🐛 **NUNCA use `Path.with_suffix(".mp3")` pra montar o caminho do arquivo.**
+  `with_suffix` troca tudo depois do **ultimo ponto** do nome — com artista/titulo
+  que tem ponto ("Yasmin K. B. S.", "AC/DC", "Dr. Jones") ele troca o trecho errado
+  e a checagem "o arquivo existe?" falha **mesmo com o download certo no disco**
+  (vira "[falhou]" fantasma e a faixa some do catalogo). Usar `Path(str(base) + ".mp3")`
+  e `Path(str(destino)[:-4])` pra tirar o ".mp3". Bugachado em 28/11 em
+  `baixar_spotify.py` e `trilhas.py`.
+- 🐛 **No `.gitignore`, `trilhas/` sem barra ignora QUALQUER pasta com esse nome** —
+  inclusive `dados/trilhas/` (os **catalogos** das aulas de estudo). Resultado: o CI
+  gerava o manifesto **sem as trilhas**. O certo e `/trilhas/` (so a raiz). E cuidado:
+  **`#` so comenta no INICIO da linha** — um comentario na mesma linha do padrao
+  vira parte do padrao e a regra para de funcionar.
 
 ### O workflow (GitHub Actions)
 `.github/workflows/sincronizar.yml` — `cron: "0 8 * * *"` = **05:00 BRT**, com

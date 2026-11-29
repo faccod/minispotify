@@ -41,6 +41,12 @@ import baixar_spotify as bs  # noqa: E402
 
 RE_ID_YT = re.compile(r"^[A-Za-z0-9_-]{11}$")
 
+# O "Foco de hoje" e um bloco de 40 min: item muito curto (short) nao serve
+# como aula, e item muito longo nao cabe no bloco.
+MIN_SEG = 150   # 2min30
+MAX_SEG = 2400  # 40 min
+
+
 
 def achar_ytdlp():
     if YTDLP.exists():
@@ -103,7 +109,7 @@ def baixar(ytdlp, vid, destino_base, extra=None):
     if extra:
         cmd += ["--extractor-args", extra]
     subprocess.run(cmd, capture_output=True, text=True)
-    mp3 = destino_base.with_suffix(".mp3")
+    mp3 = Path(str(destino_base) + ".mp3")   # sem with_suffix: nome com ponto quebra
     if mp3.exists() and mp3.stat().st_size > 10000:
         return mp3
     return None
@@ -159,10 +165,20 @@ def main():
             print("   [vazio] nao consegui listar (canal privado? bloqueado?)")
             continue
 
-        # os mais recentes primeiro (o yt-dlp lista do mais novo pro mais antigo
+        # o mais recentes primeiro (o yt-dlp lista do mais novo pro mais antigo
         # em canais; em playlists pode vir em ordem -> inverte se vierem antigos)
         if t.get("ordem") == "antigo":
             itens = list(reversed(itens))
+
+        # filtro de duracao: o bloco do dia e de 40 min. Short (abaixo de 2 min)
+        # nao serve, e aula de 60+ min nao cabe no bloco.
+        antes = len(itens)
+        itens = [it for it in itens
+                 if not it.get("duracao_ms") or (MIN_SEG * 1000 <= it["duracao_ms"] <= MAX_SEG * 1000)]
+        pulados = antes - len(itens)
+        if pulados:
+            print("   %d item(ns) fora da faixa %d-%d min (curto ou longo demais)"
+                  % (pulados, MIN_SEG, MAX_SEG))
 
         quantos = t.get("itens", 3) if limite is None else limite
         escolhidos = itens[:quantos]
@@ -175,7 +191,7 @@ def main():
                 print("   baixando: %s" % it["titulo"][:56])
                 ok = False
                 for extra in (None, "youtube:player_client=tv", "youtube:player_client=web_safari"):
-                    saida = baixar(ytdlp, it["id"], destino.with_suffix(""), extra)
+                    saida = baixar(ytdlp, it["id"], Path(str(destino)[:-4]), extra)
                     if saida:
                         ok = True
                         break

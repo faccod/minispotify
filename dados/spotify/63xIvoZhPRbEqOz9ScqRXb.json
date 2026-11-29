@@ -1,0 +1,96 @@
+{
+ "id": "63xIvoZhPRbEqOz9ScqRXb",
+ "nome": "variadas",
+ "capa": "https://mosaic.scdn.co/640/ab67616d00001e0203cd0cc77bfd4ce717a3d879ab67616d00001e0236bcf89d1fa0c989c4384b62ab67616d00001e0295659820ddc3ba4bef316d9bab67616d00001e02b20eb3f96b2ea67149d05aca",
+ "cores": {},
+ "total": 8,
+ "duracao_total_ms": 1461287,
+ "snapshot_id": "AAAACadh6HYa6C0gVIKKzB0dX5WF/t64",
+ "owner": "w29ulis1k4cdajuv72vrk6km8",
+ "publica": true,
+ "atualizado_em": "2026-11-28 14:35",
+ "faixas": [
+  {
+   "id": "2PADJK4rhdklqFLQFa5oMX",
+   "titulo": "Cerveja De Garrafa (Fumaça Que Eu Faço) - Ao Vivo Em São Paulo / 2017",
+   "artista": "Atitude 67",
+   "duracao_ms": 210386,
+   "capa": "https://i.scdn.co/image/ab67616d0000b273b20eb3f96b2ea67149d05aca",
+   "album": "Atitude 67 (Ao Vivo)",
+   "tipo": "track"
+  },
+  {
+   "id": "2nPYWC7Jtd3gsd1iMQT3Vs",
+   "titulo": "Pesadão",
+   "artista": "IZA, Marcelo Falcão",
+   "duracao_ms": 199200,
+   "capa": "https://i.scdn.co/image/ab67616d0000b27336bcf89d1fa0c989c4384b62",
+   "album": "Dona de mim",
+   "tipo": "track"
+  },
+  {
+   "id": "6etab3UBCo5GOTMZqUvRka",
+   "titulo": "Ta Tum Tum",
+   "artista": "MC Kevinho, Simone & Simaria",
+   "duracao_ms": 164157,
+   "capa": "https://i.scdn.co/image/ab67616d0000b27303cd0cc77bfd4ce717a3d879",
+   "album": "Ta Tum Tum",
+   "tipo": "track"
+  },
+  {
+   "id": "6tuzPD1zPPvwMbGiD0TBay",
+   "titulo": "Fuleragem",
+   "artista": "MC WM",
+   "duracao_ms": 141473,
+   "capa": "https://i.scdn.co/image/ab67616d0000b27395659820ddc3ba4bef316d9b",
+   "album": "Fuleragem",
+   "tipo": "track"
+  },
+  {
+   "id": "6wXYGqXCLtEHx4VDb2TPcM",
+   "titulo": "Apelido Carinhoso",
+   "artista": "Gusttavo Lima",
+   "duracao_ms": 199701,
+   "capa": "https://i.scdn.co/image/ab67616d0000b2734cf5953a183b97a44466cfcb",
+   "album": "Buteco do Gusttavo Lima, Vol. 2",
+   "tipo": "track"
+  },
+  {
+   "id": "74gguwbBvfBTurNJUWFOsC",
+   "titulo": "Largado As Traças - Acústico",
+   "artista": "Zé Neto & Cristiano",
+   "duracao_ms": 217846,
+   "capa": "https://i.scdn.co/image/ab67616d0000b2739fd5a4d139f98bda50c8bb56",
+   "album": "Zé Neto & Cristiano - Acústico",
+   "tipo": "track"
+  },
+  {
+   "id": "0ihMkv4Usn03EEEF8Rlw22",
+   "titulo": "Rapariga Não - Ao Vivo",
+   "artista": "João Neto & Frederico, Simone & Simaria",
+   "duracao_ms": 163450,
+   "capa": "https://i.scdn.co/image/ab67616d0000b273bc1f5dc52c09002dc4b10167",
+   "album": "Em Sintonia (Ao Vivo) - Deluxe",
+   "tipo": "track"
+  },
+  {
+   "id": "2EVaHMfXlWw4ANf6Mb8c5P",
+   "titulo": "Na Conta Da Loucura - Ao Vivo",
+   "artista": "Bruno & Marrone",
+   "duracao_ms": 165074,
+   "capa": "https://i.scdn.co/image/ab67616d0000b273294c660d441da10e69cad7b9",
+   "album": "Ensaio (Ao Vivo)",
+   "tipo": "track"
+  }
+ ],
+ "ids": [
+  "2PADJK4rhdklqFLQFa5oMX",
+  "2nPYWC7Jtd3gsd1iMQT3Vs",
+  "6etab3UBCo5GOTMZqUvRka",
+  "6tuzPD1zPPvwMbGiD0TBay",
+  "6wXYGqXCLtEHx4VDb2TPcM",
+  "74gguwbBvfBTurNJUWFOsC",
+  "0ihMkv4Usn03EEEF8Rlw22",
+  "2EVaHMfXlWw4ANf6Mb8c5P"
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "trilha:ia-picinini",
+ "nome": "IA — Bruno Picinini",
+ "assunto": "IA",
+ "canal": "Bruno Picinini",
+ "url": "https://www.youtube.com/@brunopicinini",
+ "capa": "",
+ "total": 2,
+ "duracao_total_ms": 2789000,
+ "atualizado_em": "2026-11-28 14:40",
+ "faixas": [
+  {
+   "id": "Xebz8vUPVaQ",
+   "titulo": "How to Build a Startup That No One Can Copy",
+   "artista": "NA",
+   "duracao_ms": 1338000,
+   "assunto": "IA",
+   "trilha": "IA — Bruno Picinini",
+   "pasta": "IA — Bruno Picinini",
+   "arquivo": "Xebz8vUPVaQ - NA - How to Build a Startup That No One Can Copy.mp3",
+   "capa": ""
+  },
+  {
+   "id": "PAPpoXbErT8",
+   "titulo": "Stop Writing Prompts. Be the AI Director",
+   "artista": "NA",
+   "duracao_ms": 1451000,
+   "assunto": "IA",
+   "trilha": "IA — Bruno Picinini",
+   "pasta": "IA — Bruno Picinini",
+   "arquivo": "PAPpoXbErT8 - NA - Stop Writing Prompts. Be the AI Director.mp3",
+   "capa": ""
+  }
+ ]
+}

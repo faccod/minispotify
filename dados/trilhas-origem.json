@@ -1,0 +1,165 @@
+{
+ "_nota": "Curadoria de estudo PT-BR para o Foco de hoje (40 min/dia). Cada entrada = um canal/playlist do YouTube validado com yt-dlp em 28/11/2026. O campo 'assunto' precisa bater EXATO com CICLO_ASSUNTOS do app.js: IA | Tributario | Empreendedorismo | Dia a dia. Fonte da curadoria: dados/TRILHAS-ESTUDO.md",
+ "trilhas": [
+  {
+   "slug": "ia-karine-lago",
+   "nome": "IA — Karine Lago",
+   "assunto": "IA",
+   "canal": "Karine Lago",
+   "url": "https://www.youtube.com/@KarineLago",
+   "itens": 2,
+   "varrer": 25,
+   "por_que": "Didatica limpa, do zero: planilha virada em dashboard, manual de equipe gravando a tela, Claude no Google Workspace. Aulas de 8-24 min."
+  },
+  {
+   "slug": "ia-automacoes-negocios-mente",
+   "nome": "IA — Automacoes com IAs",
+   "assunto": "IA",
+   "canal": "Negocios em Mente",
+   "url": "https://www.youtube.com/playlist?list=PLl9p_cO-hdIt9D5UqUxPpfmdPigcx4VYZ",
+   "itens": 2,
+   "varrer": 25,
+   "por_que": "Playlist montada de automacao com IA: agentes, automacao de conteudo, recursos pouco conhecidos. Serve de roteiro de 1 mes. 8-21 min."
+  },
+  {
+   "slug": "ia-picinini",
+   "nome": "IA — Bruno Picinini",
+   "assunto": "IA",
+   "canal": "Bruno Picinini",
+   "url": "https://www.youtube.com/@brunopicinini",
+   "itens": 2,
+   "varrer": 25,
+   "por_que": "O melhor para PENSAR IA: 'Pare de escrever prompts. Seja o diretor da IA'. Ensaio curto (8-21 min)."
+  },
+  {
+   "slug": "ia-loja-asyntai",
+   "nome": "IA — Loja (Asyntai)",
+   "assunto": "IA",
+   "canal": "Asyntai PT",
+   "url": "https://www.youtube.com/@asyntaiPT",
+   "itens": 2,
+   "varrer": 25,
+   "por_que": "Microaula de caso de uso em loja: reposicao de estoque, click & collect, chatbot no WhatsApp. 5-7 min cada — 5 videos cabem nos 40 min."
+  },
+  {
+   "slug": "trib-mei-tenha-renda",
+   "nome": "Tributario — Tenha Renda (MEI)",
+   "assunto": "Tributario",
+   "canal": "Tenha Renda",
+   "url": "https://www.youtube.com/@TENHARENDA",
+   "itens": 2,
+   "varrer": 25,
+   "por_que": "Canal de MEI mais atualizado do Brasil: PixMEI, perdao de dividas, pro-labore. Publica varias vezes por semana. 5-15 min."
+  },
+  {
+   "slug": "trib-dasn-simei",
+   "nome": "Tributario — DASN-SIMEI",
+   "assunto": "Tributario",
+   "canal": "Tenha Renda",
+   "url": "https://www.youtube.com/playlist?list=PLQG6ot4yXepLsWTgfdkIEpMQsNzgFMZPw",
+   "itens": 2,
+   "varrer": 25,
+   "por_que": "Declaracao anual: preencher, diferenca DASN x IR, como apurar faturamento bruto pra declarar. Vence dia 20 — entra na segunda do mes. 5-27 min."
+  },
+  {
+   "slug": "trib-nfse",
+   "nome": "Tributario — NFS-e",
+   "assunto": "Tributario",
+   "canal": "Tenha Renda",
+   "url": "https://www.youtube.com/playlist?list=PLQG6ot4yXepKT4nrxiyZhmsnuJpgik_Rx",
+   "itens": 2,
+   "varrer": 25,
+   "por_que": "Nota fiscal de servico no Emissor Nacional: cadastro, emissao pelo celular, recibo pelo app. Passos de tela. 1-13 min."
+  },
+  {
+   "slug": "trib-carga-cafe-tributario",
+   "nome": "Tributario — Carga (Cafe Tributario)",
+   "assunto": "Tributario",
+   "canal": "Cafe Tributario",
+   "url": "https://www.youtube.com/@CaféTributário",
+   "itens": 2,
+   "varrer": 25,
+   "por_que": "Foco em otimizacao de carga tributaria: precificacao fora da ST, PIS/COFINS no e-commerce, Simples Hibrido x CBS 11,3%. 3-8 min."
+  },
+  {
+   "slug": "emp-precificacao-sebrae",
+   "nome": "Empreendedorismo — Precificacao",
+   "assunto": "Empreendedorismo",
+   "canal": "Sebrae",
+   "url": "https://www.youtube.com/playlist?list=PLAJHhOroNvg0",
+   "itens": 2,
+   "varrer": 25,
+   "por_que": "O item que mais devolve dinheiro por minuto assistido: como definir o preco de venda, passo a passo. 3-11 min."
+  },
+  {
+   "slug": "emp-360-varejo",
+   "nome": "Empreendedorismo — Gestao de Loja (360 Varejo)",
+   "assunto": "Empreendedorismo",
+   "canal": "360 Varejo",
+   "url": "https://www.youtube.com/@360varejo",
+   "itens": 2,
+   "varrer": 25,
+   "por_que": "Fala com a operacao da loja: perfis de gerente de vendas, treinamento de funcionario, indicadores do varejo. 5-38 min."
+  },
+  {
+   "slug": "emp-vendas-thiago-concer",
+   "nome": "Empreendedorismo — Vendas (Thiago Concer)",
+   "assunto": "Empreendedorismo",
+   "canal": "Thiago Concer",
+   "url": "https://www.youtube.com/@ThiagoConcer",
+   "itens": 2,
+   "varrer": 25,
+   "por_que": "Venda em si: por que voce perde vendas no WhatsApp e como reverter, tecnica da objecao isolada. 7-13 min."
+  },
+  {
+   "slug": "emp-ecommerce-na-pratica",
+   "nome": "Empreendedorismo — Loja Online (Ecommerce na Pratica)",
+   "assunto": "Empreendedorismo",
+   "canal": "Ecommerce na Pratica",
+   "url": "https://www.youtube.com/@ecommercenapratica",
+   "itens": 2,
+   "varrer": 25,
+   "por_que": "Analise honesta de operacao: 'Sua loja vende mas nao sobra dinheiro', estoque multiempresa, dependencia de marketplace. 1-22 min."
+  },
+  {
+   "slug": "dia-organizacao-gabi",
+   "nome": "Dia a dia — Organizacao (Gabi Teixeira)",
+   "assunto": "Dia a dia",
+   "canal": "Gabi Teixeira",
+   "url": "https://www.youtube.com/@gabiteixeirap",
+   "itens": 2,
+   "varrer": 25,
+   "por_que": "Melhor curadoria de organizacao pratica: reset financeiro, organizar uma despesa grande, papelaria que funciona. 7-25 min."
+  },
+  {
+   "slug": "dia-organizacao-financeira",
+   "nome": "Dia a dia — Organizacao Financeira",
+   "assunto": "Dia a dia",
+   "canal": "Gabi Teixeira",
+   "url": "https://www.youtube.com/playlist?list=PLbYkpZ__qFgpxXDFhWxTV84xLkJDFu7ce",
+   "itens": 2,
+   "varrer": 25,
+   "por_que": "Trilha fechada de organizacao financeira: organizar as financas com planilha, reserva de emergencia na pratica. 8-25 min."
+  },
+  {
+   "slug": "dia-processos-padronizados",
+   "nome": "Dia a dia — Processos Padronizados",
+   "assunto": "Dia a dia",
+   "canal": "Yasmin / Tivo",
+   "url": "https://www.youtube.com/playlist?list=PLMFWuOIxDwebClEWPoksZvEaa70hoqzcv",
+   "itens": 2,
+   "varrer": 25,
+   "por_que": "O mais aplicavel ao dono: padronizar o processo de credito, de faturamento, padrao de qualidade. 6-13 min. (usar a playlist: o canal migrou pra conteudo pessoal)"
+  },
+  {
+   "slug": "dia-gestao-do-tempo",
+   "nome": "Dia a dia — Gestao do Tempo",
+   "assunto": "Dia a dia",
+   "canal": "Yasmin / Tivo",
+   "url": "https://www.youtube.com/playlist?list=PLMFWuOIxDweaEu4gkvwkFdCmPYgrsX440",
+   "itens": 2,
+   "varrer": 25,
+   "por_que": "Rotina de trabalho no Google Calendar do zero, frameworks de gestao de tempo, priorizar tarefas. 8-13 min."
+  }
+ ]
+}

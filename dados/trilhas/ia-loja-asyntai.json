@@ -1,0 +1,35 @@
+{
+ "id": "trilha:ia-loja-asyntai",
+ "nome": "IA — Loja (Asyntai)",
+ "assunto": "IA",
+ "canal": "Asyntai PT",
+ "url": "https://www.youtube.com/@asyntaiPT",
+ "capa": "",
+ "total": 2,
+ "duracao_total_ms": 795000,
+ "atualizado_em": "2026-11-28 14:40",
+ "faixas": [
+  {
+   "id": "pP2q5OofqhU",
+   "titulo": "Como responder perguntas sobre idade mínima e regras de entrada com IA | Asyntai",
+   "artista": "NA",
+   "duracao_ms": 380000,
+   "assunto": "IA",
+   "trilha": "IA — Loja (Asyntai)",
+   "pasta": "IA — Loja (Asyntai)",
+   "arquivo": "pP2q5OofqhU - NA - Como responder perguntas sobre idade mínima e regras de entr.mp3",
+   "capa": ""
+  },
+  {
+   "id": "Fa6YMvAMIjw",
+   "titulo": "Como responder perguntas sobre datas de reposição de estoque com IA | Asyntai",
+   "artista": "NA",
+   "duracao_ms": 415000,
+   "assunto": "IA",
+   "trilha": "IA — Loja (Asyntai)",
+   "pasta": "IA — Loja (Asyntai)",
+   "arquivo": "Fa6YMvAMIjw - NA - Como responder perguntas sobre datas de reposição de estoque.mp3",
+   "capa": ""
+  }
+ ]
+}

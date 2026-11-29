@@ -1,0 +1,35 @@
+{
+ "id": "trilha:emp-ecommerce-na-pratica",
+ "nome": "Empreendedorismo — Loja Online (Ecommerce na Pratica)",
+ "assunto": "Empreendedorismo",
+ "canal": "Ecommerce na Pratica",
+ "url": "https://www.youtube.com/@ecommercenapratica",
+ "capa": "",
+ "total": 2,
+ "duracao_total_ms": 1620000,
+ "atualizado_em": "2026-11-28 14:41",
+ "faixas": [
+  {
+   "id": "lnnGyBoZ0ns",
+   "titulo": "The problem of selling on multiple marketplaces! And how to solve it!",
+   "artista": "NA",
+   "duracao_ms": 472000,
+   "assunto": "Empreendedorismo",
+   "trilha": "Empreendedorismo — Loja Online (Ecommerce na Pratica)",
+   "pasta": "Empreendedorismo — Loja Online (Ecommerce na Pratica)",
+   "arquivo": "lnnGyBoZ0ns - NA - The problem of selling on multiple marketplaces! And how to .mp3",
+   "capa": ""
+  },
+  {
+   "id": "Ukr_8_y7ivY",
+   "titulo": "How to Find Domestic Suppliers for Dropshipping in 2026",
+   "artista": "NA",
+   "duracao_ms": 1148000,
+   "assunto": "Empreendedorismo",
+   "trilha": "Empreendedorismo — Loja Online (Ecommerce na Pratica)",
+   "pasta": "Empreendedorismo — Loja Online (Ecommerce na Pratica)",
+   "arquivo": "Ukr_8_y7ivY - NA - How to Find Domestic Suppliers for Dropshipping in 2026.mp3",
+   "capa": ""
+  }
+ ]
+}

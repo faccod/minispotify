@@ -150,7 +150,7 @@ def baixar(ytdlp, video_id, destino_base, duracao_max=1200, extra=None):
         # nessa; trocar o client do extractor costuma destravar.
         cmd += ["--extractor-args", extra]
     r = subprocess.run(cmd, capture_output=True, text=True)
-    mp3 = destino_base.with_suffix(".mp3")
+    mp3 = Path(str(destino_base) + ".mp3")   # sem with_suffix: nome com ponto quebra
     if mp3.exists() and mp3.stat().st_size > 10000:
         return mp3
     return None
@@ -213,7 +213,7 @@ def main():
                 escolhido = escolher(cands, f)
                 if not escolhido:
                     raise RuntimeError("nenhum candidato")
-                destino_base = destino.with_suffix("")
+                destino_base = Path(str(destino)[:-4])   # tira o .mp3 do fim
                 saida = baixar(ytdlp, escolhido["id"], destino_base)
                 if not saida:
                     raise RuntimeError("download falhou")

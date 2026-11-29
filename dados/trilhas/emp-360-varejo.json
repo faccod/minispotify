@@ -1,0 +1,35 @@
+{
+ "id": "trilha:emp-360-varejo",
+ "nome": "Empreendedorismo — Gestao de Loja (360 Varejo)",
+ "assunto": "Empreendedorismo",
+ "canal": "360 Varejo",
+ "url": "https://www.youtube.com/@360varejo",
+ "capa": "",
+ "total": 2,
+ "duracao_total_ms": 1746000,
+ "atualizado_em": "2026-11-28 14:41",
+ "faixas": [
+  {
+   "id": "Lm7-iwaJt98",
+   "titulo": "The 4 sales profiles every sales manager needs to know",
+   "artista": "NA",
+   "duracao_ms": 893000,
+   "assunto": "Empreendedorismo",
+   "trilha": "Empreendedorismo — Gestao de Loja (360 Varejo)",
+   "pasta": "Empreendedorismo — Gestao de Loja (360 Varejo)",
+   "arquivo": "Lm7-iwaJt98 - NA - The 4 sales profiles every sales manager needs to know.mp3",
+   "capa": ""
+  },
+  {
+   "id": "TlIO0WGpYhc",
+   "titulo": "Why your best salesperson might be destroying your store's culture",
+   "artista": "NA",
+   "duracao_ms": 853000,
+   "assunto": "Empreendedorismo",
+   "trilha": "Empreendedorismo — Gestao de Loja (360 Varejo)",
+   "pasta": "Empreendedorismo — Gestao de Loja (360 Varejo)",
+   "arquivo": "TlIO0WGpYhc - NA - Why your best salesperson might be destroying your store's c.mp3",
+   "capa": ""
+  }
+ ]
+}

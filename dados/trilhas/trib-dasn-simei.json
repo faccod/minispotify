@@ -1,0 +1,35 @@
+{
+ "id": "trilha:trib-dasn-simei",
+ "nome": "Tributario — DASN-SIMEI",
+ "assunto": "Tributario",
+ "canal": "Tenha Renda",
+ "url": "https://www.youtube.com/playlist?list=PLQG6ot4yXepLsWTgfdkIEpMQsNzgFMZPw",
+ "capa": "",
+ "total": 2,
+ "duracao_total_ms": 1973000,
+ "atualizado_em": "2026-11-28 14:41",
+ "faixas": [
+  {
+   "id": "Zp7MWmJvSgU",
+   "titulo": "MEI - Everything About DASN-SIMEI | Learn Everything You Need to Know to Comply with This Obligat...",
+   "artista": "Tenha Renda - O Canal do MEI",
+   "duracao_ms": 1652000,
+   "assunto": "Tributario",
+   "trilha": "Tributario — DASN-SIMEI",
+   "pasta": "Tributario — DASN-SIMEI",
+   "arquivo": "Zp7MWmJvSgU - Tenha Renda - O Canal do MEI - MEI - Everything About DASN-SIMEI Learn Everything You Need .mp3",
+   "capa": ""
+  },
+  {
+   "id": "U-gjNVdiMsw",
+   "titulo": "How to File the Annual Declaration for MEI | DASN-SIMEI 2025",
+   "artista": "Tenha Renda - O Canal do MEI",
+   "duracao_ms": 321000,
+   "assunto": "Tributario",
+   "trilha": "Tributario — DASN-SIMEI",
+   "pasta": "Tributario — DASN-SIMEI",
+   "arquivo": "U-gjNVdiMsw - Tenha Renda - O Canal do MEI - How to File the Annual Declaration for MEI DASN-SIMEI 2025.mp3",
+   "capa": ""
+  }
+ ]
+}

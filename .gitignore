@@ -10,7 +10,15 @@ t_probe.html
 
 # os MP3 NAO vao no repo (2,3 GB > 100 MB/arquivo): vao no Release do GitHub
 biblioteca/
-trilhas/
+# so a pasta RAIZ de MP3. Precisa da barra na frente: "trilhas/" sem barra
+# tambem pegava dados/trilhas/ (os CATALOGOS das aulas) e o CI gerava o
+# manifesto sem elas.
+/trilhas/
 
 # credenciais do Spotify (client_id + refresh_token) — NUNCA no repo
 .credenciais/
+
+# logs locais de download (nao vao pro repo)
+dados/download-trilhas.json
+dados/download-trilhas.log
+dados/sync.log

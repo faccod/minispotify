@@ -1,0 +1,35 @@
+{
+ "id": "trilha:ia-automacoes-negocios-mente",
+ "nome": "IA — Automacoes com IAs",
+ "assunto": "IA",
+ "canal": "Negocios em Mente",
+ "url": "https://www.youtube.com/playlist?list=PLl9p_cO-hdIt9D5UqUxPpfmdPigcx4VYZ",
+ "capa": "",
+ "total": 2,
+ "duracao_total_ms": 1830000,
+ "atualizado_em": "2026-11-28 14:40",
+ "faixas": [
+  {
+   "id": "moNDVaBWuX0",
+   "titulo": "Forget AI Automation: Here’s What I Would Learn in 2027",
+   "artista": "Negócios em Mente",
+   "duracao_ms": 533000,
+   "assunto": "IA",
+   "trilha": "IA — Automacoes com IAs",
+   "pasta": "IA — Automacoes com IAs",
+   "arquivo": "moNDVaBWuX0 - Negócios em Mente - Forget AI Automation Here's What I Would Learn in 2027.mp3",
+   "capa": ""
+  },
+  {
+   "id": "tZoO6_02qK8",
+   "titulo": "SILICON VALLEY is ADDICTED to this FREE AI. I got invites to give away! Instinct AI",
+   "artista": "Negócios em Mente",
+   "duracao_ms": 1297000,
+   "assunto": "IA",
+   "trilha": "IA — Automacoes com IAs",
+   "pasta": "IA — Automacoes com IAs",
+   "arquivo": "tZoO6_02qK8 - Negócios em Mente - SILICON VALLEY is ADDICTED to this FREE AI. I got invites to.mp3",
+   "capa": ""
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "id": "68FU0sQKq4RDllogOdqWHq",
+ "nome": "Minha playlist nº 2",
+ "capa": "https://mosaic.scdn.co/640/ab67616d00001e0251c17ddd64470c17a509d402ab67616d00001e02aec9c3ee1750f0860b1d2235ab67616d00001e02d4619f8c7d69c6dbcbf69d7fab67616d00001e02ffbc93c9a5d09f703297ccf3",
+ "cores": {},
+ "total": 19,
+ "duracao_total_ms": 4154952,
+ "snapshot_id": "AAAAFA415PE3Q4mPLmrd3el/qvFpfd3O",
+ "owner": "w29ulis1k4cdajuv72vrk6km8",
+ "publica": true,
+ "atualizado_em": "2026-11-28 14:33",
+ "faixas": [
+  {
+   "id": "1ere9b9vDw2N3m9d4uiXxa",
+   "titulo": "Facas - Ao Vivo",
+   "artista": "Diego & Victor Hugo, Bruno & Marrone",
+   "duracao_ms": 196379,
+   "capa": "https://i.scdn.co/image/ab67616d0000b27351c17ddd64470c17a509d402",
+   "album": "Facas (Ao Vivo)",
+   "tipo": "track"
+  },
+  {
+   "id": "5ra6CI0pEzqjxPEZeBz0d7",
+   "titulo": "Amor e Fé - Acústico",
+   "artista": "Hungria",
+   "duracao_ms": 322736,
+   "capa": "https://i.scdn.co/image/ab67616d0000b273aec9c3ee1750f0860b1d2235",
+   "album": "Cheiro do Mato (Acústico)",
+   "tipo": "track"
+  },
+  {
+   "id": "1mRlQhtsBxEeZv6fsRxGfp",
+   "titulo": "Pisando na Lua - Acústico",
+   "artista": "Hungria",
+   "duracao_ms": 246103,
+   "capa": "https://i.scdn.co/image/ab67616d0000b273aec9c3ee1750f0860b1d2235",
+   "album": "Cheiro do Mato (Acústico)",
+   "tipo": "track"
+  },
+  {
+   "id": "0icMH5J8ZzboYQm56kVVjC",
+   "titulo": "Voando Alto",
+   "artista": "Pacificadores, Hungria, ÉaBest, Neguim Pacificadores",
+   "duracao_ms": 208249,
+   "capa": "https://i.scdn.co/image/ab67616d0000b273f5d6d085b838d9bd2966701f",
+   "album": "Voando Alto",
+   "tipo": "track"
+  },
+  {
+   "id": "5YXVOB676Cfdy0T1sZou80",
+   "titulo": "Um Pedido - Acústico",
+   "artista": "Hungria",
+   "duracao_ms": 209304,
+   "capa": "https://i.scdn.co/image/ab67616d0000b273aec9c3ee1750f0860b1d2235",
+   "album": "Cheiro do Mato (Acústico)",
+   "tipo": "track"
+  },
+  {
+   "id": "46Cuhr0KET5BfXQ2X8ihm8",
+   "titulo": "Hoje Ela Já Chorou - Acústico",
+   "artista": "Hungria",
+   "duracao_ms": 208092,
+   "capa": "https://i.scdn.co/image/ab67616d0000b273aec9c3ee1750f0860b1d2235",
+   "album": "Cheiro do Mato (Acústico)",
+   "tipo": "track"
+  },
+  {
+   "id": "4d2sSjYgtVjaUPxyM1tetN",
+   "titulo": "Muleque De Vila",
+   "artista": "Projota",
+   "duracao_ms": 274482,
+   "capa": "https://i.scdn.co/image/ab67616d0000b273ffbc93c9a5d09f703297ccf3",
+   "album": "A Milenar Arte De Meter O Louco",
+   "tipo": "track"
+  },
+  {
+   "id": "34IR3mQhewelUrIzahBAsG",
+   "titulo": "Céu",
+   "artista": "3030",
+   "duracao_ms": 228187,
+   "capa": "https://i.scdn.co/image/ab67616d0000b273a40a000087dee657ba2c118f",
+   "album": "Infinito Interno",
+   "tipo": "track"
+  },
+  {
+   "id": "7rJK5hWRhsG40Ga9zp7DlO",
+   "titulo": "Gigante",
+   "artista": "Kawe, Original Quality, Cita",
+   "duracao_ms": 147130,
+   "capa": "https://i.scdn.co/image/ab67616d0000b273fb8ac7bfbbdf833cdbb25898",
+   "album": "Gigante",
+   "tipo": "track"
+  },
+  {
+   "id": "5hKasGh9sAwltFjtEXCJNn",
+   "titulo": "Namastê",
+   "artista": "DENNIS, Natiruts",
+   "duracao_ms": 207360,
+   "capa": "https://i.scdn.co/image/ab67616d0000b273e5d692cd16c0f320fcffe522",
+   "album": "Dennis & Friends",
+   "tipo": "track"
+  },
+  {
+   "id": "6DuJzDbnQxVLbOv1Y1Ix9N",
+   "titulo": "Sonho",
+   "artista": "Atitude 67",
+   "duracao_ms": 256567,
+   "capa": "https://i.scdn.co/image/ab67616d0000b2736fdd31ab15eca09dc8be4e3d",
+   "album": "Label 67 (Ao Vivo)",
+   "tipo": "track"
+  },
+  {
+   "id": "1ogT9sE0IgZPe8YAMnwNrI",
+   "titulo": "O Amor Que Tudo Pode",
+   "artista": "Falamansa",
+   "duracao_ms": 211045,
+   "capa": "https://i.scdn.co/image/ab67616d0000b2738ff02c897e5b7e830c7f47dc",
+   "album": "O Amor Que Tudo Pode",
+   "tipo": "track"
+  },
+  {
+   "id": "52yvnBV90B2ZUC5b25cFer",
+   "titulo": "Espetinho - Ao Vivo",
+   "artista": "Gusttavo Lima",
+   "duracao_ms": 171116,
+   "capa": "https://i.scdn.co/image/ab67616d0000b273c65cac636afc12e0f311cbad",
+   "album": "O Embaixador - The Legacy (Ao Vivo)",
+   "tipo": "track"
+  },
+  {
+   "id": "56F3ngwk3a42aLY0o5QgBF",
+   "titulo": "Fala Comigo - Ao Vivo",
+   "artista": "Gusttavo Lima",
+   "duracao_ms": 140629,
+   "capa": "https://i.scdn.co/image/ab67616d0000b273c65cac636afc12e0f311cbad",
+   "album": "O Embaixador - The Legacy (Ao Vivo)",
+   "tipo": "track"
+  },
+  {
+   "id": "5upbYedO0GhVf7wOMcj2Lk",
+   "titulo": "Morena",
+   "artista": "Maneva",
+   "duracao_ms": 215424,
+   "capa": "https://i.scdn.co/image/ab67616d0000b273c75c38976b9d46086dae23c2",
+   "album": "Tudo Vira Reggae",
+   "tipo": "track"
+  },
+  {
+   "id": "4pfHImzvWHwf0nvt9eXNVo",
+   "titulo": "Metamorfose Ambulante",
+   "artista": "Maneva",
+   "duracao_ms": 207642,
+   "capa": "https://i.scdn.co/image/ab67616d0000b273c75c38976b9d46086dae23c2",
+   "album": "Tudo Vira Reggae",
+   "tipo": "track"
+  },
+  {
+   "id": "4zsiMjB0794HztyqUkD3Zi",
+   "titulo": "Sogra - Ao Vivo",
+   "artista": "Dilsinho, Henrique & Juliano",
+   "duracao_ms": 177067,
+   "capa": "https://i.scdn.co/image/ab67616d0000b2739be8c17bbd3e68ec09a84b8d",
+   "album": "Open House (Ao Vivo)",
+   "tipo": "track"
+  },
+  {
+   "id": "2FOX7ZyBh277GEHtQOBBog",
+   "titulo": "Saber Voar",
+   "artista": "Chimarruts",
+   "duracao_ms": 312720,
+   "capa": "https://i.scdn.co/image/ab67616d0000b2733c20cf946e15787fe807c05e",
+   "album": "Todos Somos Um",
+   "tipo": "track"
+  },
+  {
+   "id": "56uDpIaanoNNoJ4EeqmPiF",
+   "titulo": "Flor D'Liz (O Sol, a Lis e o Beija-Flor)",
+   "artista": "Edu Ribeiro",
+   "duracao_ms": 214720,
+   "capa": "https://i.scdn.co/image/ab67616d0000b27380e099d429f13c1910b2cf89",
+   "album": "Luau",
+   "tipo": "track"
+  }
+ ],
+ "ids": [
+  "1ere9b9vDw2N3m9d4uiXxa",
+  "5ra6CI0pEzqjxPEZeBz0d7",
+  "1mRlQhtsBxEeZv6fsRxGfp",
+  "0icMH5J8ZzboYQm56kVVjC",
+  "5YXVOB676Cfdy0T1sZou80",
+  "46Cuhr0KET5BfXQ2X8ihm8",
+  "4d2sSjYgtVjaUPxyM1tetN",
+  "34IR3mQhewelUrIzahBAsG",
+  "7rJK5hWRhsG40Ga9zp7DlO",
+  "5hKasGh9sAwltFjtEXCJNn",
+  "6DuJzDbnQxVLbOv1Y1Ix9N",
+  "1ogT9sE0IgZPe8YAMnwNrI",
+  "52yvnBV90B2ZUC5b25cFer",
+  "56F3ngwk3a42aLY0o5QgBF",
+  "5upbYedO0GhVf7wOMcj2Lk",
+  "4pfHImzvWHwf0nvt9eXNVo",
+  "4zsiMjB0794HztyqUkD3Zi",
+  "2FOX7ZyBh277GEHtQOBBog",
+  "56uDpIaanoNNoJ4EeqmPiF"
+ ]
+}

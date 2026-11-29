@@ -162,30 +162,30 @@
   }
 
   function faixasDaPlaylist(id) {
-    var out = [], url = 'playlists/' + id + '/items?limit=100';
-    function pagina() {
-      return api(url).then(function (d) {
-        (d.items || []).forEach(function (it) {
-          var t = it.track;
-          if (!t || !t.id) return;
-          out.push({
-            id: t.id,
-            uri: t.uri,
-            titulo: t.name,
-            artista: (t.artists || []).map(function (a) { return a.name; }).join(', '),
-            album: t.album ? t.album.name : '',
-            duracao: t.duration_ms ? Math.round(t.duration_ms / 100) / 10 : 0,
-            capa: t.album && t.album.images && t.album.images.length
-              ? t.album.images[t.album.images.length - 1].url : '',
-            explicito: !!(t.explicit || false),
-            tocavel: !!(t.is_playable !== false)
-          });
+    // Fevereiro/2026: o endpoint antigo GET /playlists/{id}/items foi REMOVIDO
+    // (403 em Development Mode). A lista vem dentro do proprio objeto da
+    // playlist: items.items[].item
+    return api('playlists/' + id).then(function (d) {
+      var bruto = (d && d.items && d.items.items) || [];
+      var out = [];
+      bruto.forEach(function (x) {
+        var t = (x && (x.item || x.track)) || {};
+        if (!t.id || t.type === 'episode') return;
+        out.push({
+          id: t.id,
+          uri: t.uri,
+          titulo: t.name,
+          artista: (t.artists || []).map(function (a) { return a.name; }).join(', '),
+          album: t.album ? t.album.name : '',
+          duracao: t.duration_ms ? Math.round(t.duration_ms / 100) / 10 : 0,
+          capa: t.album && t.album.images && t.album.images.length
+            ? t.album.images[t.album.images.length - 1].url : '',
+          explicito: !!(t.explicit || false),
+          tocavel: !!(t.is_playable !== false)
         });
-        if (d.next && out.length < 500) { url = d.next.replace('https://api.spotify.com/v1/', ''); return pagina(); }
-        return out;
       });
-    }
-    return pagina();
+      return out;
+    });
   }
 
   function tocarNaSpotify(uri) {
