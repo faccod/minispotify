@@ -1,0 +1,56 @@
+{
+ "id": "5oFB7Xprvm7Be1LDE1KAxJ",
+ "nome": "TERÇO DIÁRIO",
+ "capa": "https://mosaic.scdn.co/640/ab67656300005f1f593ef663311cc195c0796addab67656300005f1f63a4fb2f78a6eca705f4a1f0ab67656300005f1f65c1507e4d2bca6ce134b7e7ab67656300005f1fb09f450e6115b7a85912773f",
+ "cores": {},
+ "total": 4,
+ "duracao_total_ms": 4566991,
+ "snapshot_id": "AAAABXPzITZDXvPsTiK10yaP8mDu7dQ8",
+ "owner": "quqxaak3vpjnivvueviuxi3ui",
+ "publica": true,
+ "atualizado_em": "2026-11-28 23:39",
+ "faixas": [
+  {
+   "id": "40C4mdMyDVINKK9UsEj53E",
+   "titulo": "Mistérios Gozosos - segunda-feira e sábado",
+   "artista": "Comunidade Católica VIDA NOVA",
+   "duracao_ms": 1146531,
+   "capa": "",
+   "album": "",
+   "tipo": "track"
+  },
+  {
+   "id": "0l8aI9AUHqqMyQirmjD1t9",
+   "titulo": "Mistérios Dolorosos - terça-feira e sexta-feira ",
+   "artista": "Comunidade Católica VIDA NOVA",
+   "duracao_ms": 1140889,
+   "capa": "",
+   "album": "",
+   "tipo": "track"
+  },
+  {
+   "id": "7tLB6nDKAUvdeO49VUIYws",
+   "titulo": "Mistérios Gloriosos - quarta-feira e domingo",
+   "artista": "Comunidade Católica VIDA NOVA",
+   "duracao_ms": 1138845,
+   "capa": "",
+   "album": "",
+   "tipo": "track"
+  },
+  {
+   "id": "2eXumY32jtqsMFR4zgwasK",
+   "titulo": "Mistérios Luminosos - quinta-feira",
+   "artista": "Comunidade Católica VIDA NOVA",
+   "duracao_ms": 1140726,
+   "capa": "",
+   "album": "",
+   "tipo": "track"
+  }
+ ],
+ "ids": [
+  "40C4mdMyDVINKK9UsEj53E",
+  "0l8aI9AUHqqMyQirmjD1t9",
+  "7tLB6nDKAUvdeO49VUIYws",
+  "2eXumY32jtqsMFR4zgwasK"
+ ]
+}

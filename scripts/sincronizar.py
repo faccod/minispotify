@@ -28,6 +28,8 @@ foram baixadas com sucesso. Se o download falhar (YouTube bloqueou, rede),
 a playlist fica pendente e a proxima rodada tenta de novo — nada se perde.
 """
 import json
+import urllib.request
+import re
 import os
 import subprocess
 import sys
@@ -63,14 +65,26 @@ def playlists_sincronizaveis(token, incluir_todas=False):
     itens = doc.get("playlists") or []
     if not itens:
         return pls
-    ids = set()
+    ids = []
     for it in itens:
         pid = it.get("id") if isinstance(it, dict) else it
-        if pid:
-            ids.add(pid)
+        if pid and pid not in ids:
+            ids.append(pid)
     if not ids:
         return pls
-    return [p for p in pls if p.get("id") in ids]
+    # as da conta primeiro; as de FORA da conta (link que ele mandou de uma
+    # playlist que ele so segue) busca por id direto
+    por_id = {p.get("id"): p for p in playlists_do_usuario(token, True)}
+    for pid in ids:
+        if pid in por_id:
+            continue
+        status, pl = sa.api_get("/playlists/%s" % pid, None, token=token)
+        if status == 200:
+            por_id[pid] = pl
+            print("   [ok] playlist de fora da sua conta: %s" % (pl.get("name") or pid))
+        else:
+            print("   [aviso] playlist %s nao abriu (HTTP %s)" % (pid, status))
+    return [por_id[pid] for pid in ids if pid in por_id]
 
 
 
@@ -126,6 +140,43 @@ def playlists_do_usuario(token, incluir_todas=False):
     return minhas
 
 
+UA_EMBED = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+             "(KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36")
+
+
+def itens_embed(pid):
+    """Faixas pelo embed PUBLICO — funciona para playlist de outra pessoa.
+
+    A API em Development Mode nao devolve `items` de playlist que ele nao e
+    dono, e os endpoints antigos sao 403. O embed ainda traz a trackList.
+    """
+    try:
+        url = "https://open.spotify.com/embed/playlist/%s" % pid
+        req = urllib.request.Request(url, headers={"User-Agent": UA_EMBED})
+        html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
+    except Exception:
+        return []
+    m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', html, re.S)
+    if not m:
+        return []
+    try:
+        dd = json.loads(m.group(1))
+        ent = dd["props"]["pageProps"]["state"]["data"]["entity"]
+    except Exception:
+        return []
+    # devolve o CRU do embed (title/subtitle/duration/coverArt): quem normaliza
+    # e o itens_playlist(), que sabe ler os 2 formatos (API e embed)
+    brutos = []
+    for t in (ent.get("trackList") or []):
+        vid = (t.get("uri") or "").split(":")[-1]
+        if not vid:
+            continue
+        item = dict(t)
+        item["id"] = vid
+        brutos.append(item)
+    return brutos
+
+
 def itens_playlist(pid, token):
     """Lista as faixas de uma playlist.
 
@@ -138,13 +189,22 @@ def itens_playlist(pid, token):
         raise RuntimeError("playlist %s -> %s: %s" % (pid, status, str(doc)[:160]))
     bloco = doc.get("items") or {}
     bruto = bloco.get("items") or []
+    if not bruto:
+        # playlist de OUTRA pessoa: a API nao devolve `items` e os endpoints
+        # antigos sao 403 -> tenta o embed publico
+        bruto = itens_embed(pid)
+        if bruto:
+            print("     [embed] %d faixas pela pagina publica (a API nao devolveu)" % len(bruto))
+        else:
+            raise RuntimeError("playlist %s sem faixas: a API nao devolveu items e o embed publico "
+                               "nao trouxe nada (privada?)" % pid)
     total = bloco.get("total") or len(bruto)
     if total > len(bruto):
         print("     [aviso] a API devolveu %d de %d faixas (limite da resposta)" % (len(bruto), total))
 
     faixas = []
     for x in bruto:
-        t = x.get("item") or x.get("track") or {}
+        t = x.get("item") or x.get("track") or x
         if not t.get("id"):
             continue
         if t.get("type") == "episode":
@@ -162,11 +222,19 @@ def itens_playlist(pid, token):
             continue
         alb = t.get("album") or {}
         capas = alb.get("images") or []
+        # o embed PUBLICO usa "title"/"subtitle"/"duration"; a API usa
+        # "name"/"artists"/"duration_ms" — normaliza os dois formatos
+        if not capas:
+            fontes = (t.get("coverArt") or {}).get("sources") or []
+            capas = [{"url": fontes[0].get("url", "")}] if fontes else []
+        artistas = t.get("artists") or []
+        if not artistas and t.get("subtitle"):
+            artistas = [{"name": t.get("subtitle", "")}]
         faixas.append({
             "id": t["id"],
-            "titulo": t.get("name", ""),
-            "artista": ", ".join((a.get("name") or "") for a in (t.get("artists") or [])),
-            "duracao_ms": t.get("duration_ms") or 0,
+            "titulo": t.get("name") or t.get("title", ""),
+            "artista": ", ".join((a.get("name") or "") for a in artistas),
+            "duracao_ms": t.get("duration_ms") or t.get("duration") or 0,
             "capa": (capas[0] or {}).get("url", "") if capas else "",
             "album": alb.get("name", ""),
             "tipo": "track",
@@ -290,6 +358,8 @@ def mesclar_trilhas(meta):
                 "arquivo_origem": "%s/%s" % (pasta, nome_arq),
                 "playlist": "trilha:%s" % pasta,
                 "playlist_nome": pasta,
+                "capa": f.get("capa", ""),
+                "playlist_capa": pl.get("capa", ""),
             })
             n += 1
     return n
@@ -400,7 +470,7 @@ def main():
                 "playlist": "minha:%s" % pasta.name,
                 "playlist_nome": pl.get("name"),
                 "capa": f.get("capa", ""),
-                "playlist_capa": pl.get("capa", ""),
+                "playlist_capa": doc.get("capa", ""),
                 "album": f.get("album", ""),
             }
             mm.upsert(meta, entrada)

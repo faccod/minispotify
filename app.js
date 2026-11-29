@@ -734,9 +734,12 @@
     var feitoHoje = !!TERCO.dias[hj];
     $('btnTercoFeito').disabled = feitoHoje;
     $('btnTercoFeito').textContent = feitoHoje ? '✔ Feito hoje' : '✔ Concluí';
+    var aud = audioDoTerco();
     $('btnTercoComecar').innerHTML = TERCO.timer
       ? '<span>⏸</span> Pausar'
-      : '<span>▶</span> Começar (' + TERCO_MIN + ' min)';
+      : (aud
+        ? '<span>&#9834;</span> Ouvir o terço (' + mmss((aud.duracao || 0) * 1000) + ')'
+        : '<span>&#9654;</span> Começar (' + TERCO_MIN + ' min)');
   }
 
   function tiqueTerco() {
@@ -750,12 +753,31 @@
     renderTerco();
   }
 
+  function audioDoTerco() {
+    // a faixa de audio do conjunto de misterios do dia (ex.: "Mistérios Gozosos")
+    var d = tercoDeHoje();
+    if (!d) return null;
+    var alvo = (d.misterio || '').toLowerCase();
+    if (!alvo) return null;
+    var achados = E.faixas.filter(function (f) {
+      return (f.titulo || '').toLowerCase().indexOf(alvo) >= 0;
+    });
+    return achados[0] || null;
+  }
+
   function ligarTerco() {
     var b1 = $('btnTercoComecar'), b2 = $('btnTercoFeito'), dz = $('tercoDezenas');
     if (b1) b1.onclick = function () {
-      if (TERCO.timer) { TERCO.timer = null; }
-      else { TERCO.timer = { alvo: Date.now() + TERCO_MIN * 60000 }; }
+      if (TERCO.timer) {
+        TERCO.timer = null;
+        gravarTerco(); renderTerco();
+        return;
+      }
+      TERCO.timer = { alvo: Date.now() + TERCO_MIN * 60000 };
       gravarTerco(); renderTerco();
+      // comeca a tocar a audio do misterio do dia (se ela estiver na biblioteca)
+      var f = audioDoTerco();
+      if (f) { tocarLista([f], 0); }
     };
     if (b2) b2.onclick = function () {
       var d = hoje();

@@ -135,7 +135,7 @@ def escolher(candidatos, faixa):
     return melhor
 
 
-def baixar(ytdlp, video_id, destino_base, duracao_max=1200, extra=None):
+def baixar(ytdlp, video_id, destino_base, duracao_max=2400, extra=None):
     cmd = [
         ytdlp, "https://www.youtube.com/watch?v=%s" % video_id,
         "-f", "bestaudio/best",

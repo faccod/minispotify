@@ -1,9 +1,9 @@
 {
- "gerado_em": "2026-11-28 23:21",
- "total": 30,
- "duracao_total_seg": 22666,
- "duracao_total_hms": "6h17m",
- "tamanho_bytes": 543659526,
+ "gerado_em": "2026-11-28 23:39",
+ "total": 34,
+ "duracao_total_seg": 27233,
+ "duracao_total_hms": "7h33m",
+ "tamanho_bytes": 665998650,
  "playlists": [
   {
    "id": "trilha:Empreendedorismo — Gestao de Loja (360 Varejo)",
@@ -198,6 +198,21 @@
    "faixas": [
     "kCwJkltE3DU",
     "ZGDy6sSEGlU"
+   ]
+  },
+  {
+   "id": "minha:TERÇO DIÁRIO",
+   "nome": "TERÇO DIÁRIO",
+   "capa": "",
+   "cor": "#5ac8fa",
+   "origem": "minha",
+   "total": 4,
+   "duracao_total": 4567,
+   "faixas": [
+    "40C4mdMyDVINKK9UsEj53E",
+    "0l8aI9AUHqqMyQirmjD1t9",
+    "7tLB6nDKAUvdeO49VUIYws",
+    "2eXumY32jtqsMFR4zgwasK"
    ]
   }
  ],
@@ -681,6 +696,70 @@
    "bytes": 34812333,
    "arquivo_origem": "IA — Bruno Picinini/PAPpoXbErT8 - NA - Stop Writing Prompts. Be the AI Director.mp3",
    "playlist": "trilha:IA — Bruno Picinini"
+  },
+  {
+   "id": "40C4mdMyDVINKK9UsEj53E",
+   "spotify_id": "40C4mdMyDVINKK9UsEj53E",
+   "pasta": "TERÇO DIÁRIO",
+   "origem": "minha",
+   "ext": "mp3",
+   "duracao": 1146.5,
+   "codec": "mp3",
+   "canais": 2,
+   "bitrate": 192,
+   "bytes": 30742893,
+   "arquivo_origem": "TERÇO DIÁRIO/40C4mdMyDVINKK9UsEj53E - Comunidade Católica VIDA NOVA - Mistérios Gozosos - segunda-feira e sábado.mp3",
+   "playlist": "minha:TERÇO DIÁRIO",
+   "titulo": "Mistérios Gozosos - segunda-feira e sábado",
+   "artista": "Comunidade Católica VIDA NOVA"
+  },
+  {
+   "id": "0l8aI9AUHqqMyQirmjD1t9",
+   "spotify_id": "0l8aI9AUHqqMyQirmjD1t9",
+   "pasta": "TERÇO DIÁRIO",
+   "origem": "minha",
+   "ext": "mp3",
+   "duracao": 1140.9,
+   "codec": "mp3",
+   "canais": 2,
+   "bitrate": 192,
+   "bytes": 33816429,
+   "arquivo_origem": "TERÇO DIÁRIO/0l8aI9AUHqqMyQirmjD1t9 - Comunidade Católica VIDA NOVA - Mistérios Dolorosos - terça-feira e sexta-feira.mp3",
+   "playlist": "minha:TERÇO DIÁRIO",
+   "titulo": "Mistérios Dolorosos - terça-feira e sexta-feira ",
+   "artista": "Comunidade Católica VIDA NOVA"
+  },
+  {
+   "id": "7tLB6nDKAUvdeO49VUIYws",
+   "spotify_id": "7tLB6nDKAUvdeO49VUIYws",
+   "pasta": "TERÇO DIÁRIO",
+   "origem": "minha",
+   "ext": "mp3",
+   "duracao": 1138.8,
+   "codec": "mp3",
+   "canais": 2,
+   "bitrate": 192,
+   "bytes": 34239789,
+   "arquivo_origem": "TERÇO DIÁRIO/7tLB6nDKAUvdeO49VUIYws - Comunidade Católica VIDA NOVA - Mistérios Gloriosos - quarta-feira e domingo.mp3",
+   "playlist": "minha:TERÇO DIÁRIO",
+   "titulo": "Mistérios Gloriosos - quarta-feira e domingo",
+   "artista": "Comunidade Católica VIDA NOVA"
+  },
+  {
+   "id": "2eXumY32jtqsMFR4zgwasK",
+   "spotify_id": "2eXumY32jtqsMFR4zgwasK",
+   "pasta": "TERÇO DIÁRIO",
+   "origem": "minha",
+   "ext": "mp3",
+   "duracao": 1140.7,
+   "codec": "mp3",
+   "canais": 2,
+   "bitrate": 192,
+   "bytes": 23540013,
+   "arquivo_origem": "TERÇO DIÁRIO/2eXumY32jtqsMFR4zgwasK - Comunidade Católica VIDA NOVA - Mistérios Luminosos - quinta-feira.mp3",
+   "playlist": "minha:TERÇO DIÁRIO",
+   "titulo": "Mistérios Luminosos - quinta-feira",
+   "artista": "Comunidade Católica VIDA NOVA"
   }
  ]
 }
