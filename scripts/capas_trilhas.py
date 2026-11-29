@@ -69,8 +69,10 @@ def main():
                 continue
             mudou = False
             for f in d.get("faixas", []):
-                th = mapa.get(f.get("id"))
-                if th and f.get("capa") != th:
+                # thumbnail do YouTube: a URL padrao SEMPRE existe para um id
+                # valido. (o yt-dlp no modo flat devolve "NA" e nao serve)
+                th = "https://i.ytimg.com/vi/%s/hqdefault.jpg" % f.get("id")
+                if f.get("capa") != th:
                     f["capa"] = th
                     mudou = True
             primeira = next((f.get("capa") for f in d.get("faixas", []) if f.get("capa")), "")
