@@ -75,6 +75,10 @@ Bônus: o cache do SW deixa de ser **opaco** (o Release não manda CORS) → o
 - `sw.js` → ramo novo `/audio/`: rede primeiro, guarda a resposta 200 (206 = range
   não entra no Cache API).
 - `manifesto_meta.py::disponiveis_audio()` → o CI sabe o que existe em `audio/`.
+- ⚠️ **O E2E forçava `origem:'release'`** no localStorage (para testar o Release)
+  — e com isso ele testava justamente o caminho que o iPhone não toca, e o
+  download offline falhava com "Failed to fetch" (CORS no Release). Agora ele
+  usa `origem:'auto'` (Pages primeiro) e o Release fica só como reserva.
 - O Release segue de pé com os 140 arquivos originais (192k) — é a reserva.
 - O `audio/` é **versionado** (diferente de `biblioteca/` e `trilhas/`, que são
   gitignored por causa do tamanho).
@@ -90,6 +94,16 @@ Bônus: o cache do SW deixa de ser **opaco** (o Release não manda CORS) → o
   **opaca**) e guarda no Cache API; o `<audio>` pede a URL de **mesma origem**
   (`minispotify-audio/<id>.mp3`, chave **relativa** porque o Pages vive em
   `/minispotify/`). Salva em ~1 s.
+- ⚠️ **Cuidado com 206 (range) no Cache API:** guardar a resposta direta do
+  `fetch` pode cachear um **206 parcial** → a cópia offline fica truncada e o
+  iPhone "não toca offline". Por isso o `baixarOffline` agora **lê o corpo
+  inteiro** (`r.blob()`) com `cache:'no-store'` e grava um **Response novo,
+  200 + `audio/mpeg`**. E o SW usa **`ev.waitUntil()`** ao cachear o MP3 — sem
+  isso o iOS pode matar o service worker no meio da gravação e deixar a cópia
+  pela metade.
+- 🧪 **Teste do cache:** a entrada aparece no Cache API **antes** do corpo
+  encher (dá pra ver 0 bytes por alguns segundos). Qualquer teste que leia
+  "bytes do cache" tem que **esperar o corpo**, não só a entrada.
 - **Não testado em iPhone/Safari real** — por isso o diagnóstico.
 
 ## Stack e acesso

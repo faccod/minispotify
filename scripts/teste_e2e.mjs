@@ -115,7 +115,7 @@ async function main() {
     const local = URL_APP.includes('127.0.0.1') || URL_APP.includes('localhost');
     const cfg = local
       ? `{origem:'lan', ip:'${IP_LAN}', volume:1, mudo:false, shuffle:false, repeat:'off'}`
-      : `{origem:'release', ip:'', volume:1, mudo:false, shuffle:false, repeat:'off'}`;
+      : `{origem:'auto', ip:'', volume:1, mudo:false, shuffle:false, repeat:'off'}`;
     try {
       await cdp.avaliar(`
         localStorage.setItem('ms.cfg', JSON.stringify(${cfg}));
@@ -144,7 +144,7 @@ async function main() {
         origem: document.getElementById('npOrigem').textContent,
       };`);
     console.log('  -> ' + JSON.stringify(toque));
-    if (/\/(biblioteca|musicas)\//.test(toque.src || '') || /releases\/download/.test(toque.src || '')) ok('audio apontado para a origem correta'); else fail('src do audio errado: ' + toque.src);
+    if (/\/(biblioteca|musicas)\//.test(toque.src || '') || /releases\/download/.test(toque.src || '') || /\/audio\//.test(toque.src || '')) ok('audio apontado para a origem correta'); else fail('src do audio errado: ' + toque.src);
     if (toque.error === null) ok('sem erro de midia'); else fail('erro de midia: ' + toque.error);
     if (toque.readyState >= 1) ok(`metadados carregados (readyState=${toque.readyState})`); else fail('readyState baixo: ' + toque.readyState);
     if (toque.duration > 60) ok(`duracao real: ${toque.duration.toFixed(1)}s`); else fail('duracao invalida: ' + toque.duration);
@@ -201,30 +201,35 @@ async function main() {
     await cdp.avaliar(`document.querySelector('[data-view="todas"]').click(); await new Promise(r => setTimeout(r, 400)); return 1;`);
 
     // 7) salvar faixa para ouvir offline
-    const off = await cdp.avaliar(`
+    const alvo = await cdp.avaliar(`
       const linha = document.querySelector('.linha');
       const id = linha.dataset.id;
       const btn = linha.querySelector('[data-acao="offline"]');
       if (!btn) return { semBotao: true };
       btn.click();
+      return { id };`);
+    const off = alvo.semBotao ? { semBotao: true } : await cdp.avaliar(`
+      const id = ${JSON.stringify(alvo.id || '')};
       const cache = await caches.open('minispotify-audio-v1');
       let hit = null, bytes = 0;
       // espera o download TERMINAR: a entrada aparece no cache antes do corpo
-      // encher (da pra ver 0 bytes por uns segundos). So conta quando tem corpo.
-      for (let i = 0; i < 25; i++) {
+      // encher. blob() pode travar esperando -> race com 3s.
+      for (let i = 0; i < 20; i++) {
         await new Promise(r => setTimeout(r, 1000));
         hit = await cache.match('minispotify-audio/' + id + '.mp3');   // chave RELATIVA (subpasta do Pages)
         if (!hit) continue;
-        const b = await hit.blob();      // blob() consome o corpo -> guarda aqui
+        const b = await Promise.race([hit.blob(), new Promise(r => setTimeout(() => r({ size: 0 }), 3000))]);
         if (b.size > 0) { bytes = b.size; break; }
       }
-      return { id, salvou: !!hit, bytes };`);
+      const tx = document.getElementById('toast');
+      const chaves = (await cache.keys()).map(k => k.url.split('/').pop());
+      return { id, salvou: !!hit, bytes, toast: tx ? tx.textContent : '', chaves };`);
     if (off.semBotao) {
       const temOffline = await cdp.avaliar(`
         return document.querySelectorAll('[data-acao="offline"]').length;`);
       if (temOffline > 0) ok('botao de offline existe'); else fail('sem botao de offline');
     } else if (off.salvou) ok(`offline: faixa salva no aparelho (${(off.bytes / 1048576).toFixed(1)} MB)`);
-    else fail('offline: nao salvou no cache');
+    else fail('offline: nao salvou no cache | ' + JSON.stringify(off));
 
     // 8) tocar do cache (sem internet)
     const offplay = await cdp.avaliar(`
