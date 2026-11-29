@@ -207,9 +207,14 @@ async function main() {
       const btn = linha.querySelector('[data-acao="offline"]');
       if (!btn) return { semBotao: true };
       btn.click();
-      await new Promise(r => setTimeout(r, 3500));
       const cache = await caches.open('minispotify-audio-v1');
-      const hit = await cache.match('minispotify-audio/' + id + '.mp3');   // chave RELATIVA (subpasta do Pages)
+      let hit = null;
+      // espera o download terminar em vez de torcer por 3,5s (a rede oscila)
+      for (let i = 0; i < 20; i++) {
+        await new Promise(r => setTimeout(r, 1000));
+        hit = await cache.match('minispotify-audio/' + id + '.mp3');   // chave RELATIVA (subpasta do Pages)
+        if (hit) break;
+      }
       return { id, salvou: !!hit, bytes: hit ? (await hit.blob()).size : 0 };`);
     if (off.semBotao) {
       const temOffline = await cdp.avaliar(`

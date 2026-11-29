@@ -13,8 +13,21 @@
 2. Menu (⋮) → **"Adicionar à tela inicial"** → vira um app com ícone próprio
 3. Cada faixa tem o **⬇** → baixa o MP3 no aparelho → **toca sem internet**
 
-> No iPhone: Compartilhar → "Adicionar à Tela de Início" (funciona, mas o iOS
-> guarda cache com mais dificuldade — Android é o caminho redondo).
+> **No iPhone**: Compartilhar → "Adicionar à Tela de Início". Se algo travar
+> (não toca, não baixa), abra **Ajustes → "Rodar diagnóstico"** e me mande um
+> print da caixa de texto — ela diz exatamente o que o Safari barrou.
+
+---
+
+## 🧭 A lateral (onde fica o quê)
+
+| Grupo | O que tem |
+|---|---|
+| **Música** | Todas as músicas · Favoritas · Vistas recentemente · Rádio |
+| **Estudo** | **Trilhas de estudo** — as aulas agrupadas por trilha, na ordem do ciclo (IA → Tributário → Empreendedorismo → Dia a dia) |
+| **Fé** | **Terço do dia** |
+| **Minhas playlists** | as playlists que você me mandou por link (+ a do terço) |
+| **Conta** | **Conectar Spotify** · Ajustes |
 
 ### 🎓 Foco de hoje (40 min de estudo)
 
@@ -82,9 +95,12 @@ offline e sem cota**. A sync só para de acompanhar (ela não traz de volta).
 
 ## 🔄 Como a biblioteca se atualiza
 
-- Toda noite às **05:00** (com o PC **ligado ou desligado**) o app lê suas
-  playlists do Spotify e baixa o que é novo.
-- **Não precisa fazer nada.** O que você puser no Spotify aparece no dia seguinte.
+- Toda noite às **05:00** (com o PC **ligado ou desligado**) o app lê **a lista
+  que você escolheu** (`minhas-playlists.json`) e baixa o que é novo.
+- **Não precisa fazer nada.** Se você puser uma faixa nova numa playlist que já
+  está na lista, ela aparece no dia seguinte.
+- **Arquivada** (tirada do Spotify) não volta: ela para de ser acompanhada e
+  continua tocando aqui, offline.
 - Os **áudios ficam hospedados no Release do GitHub** (por isso o app abre em
   qualquer lugar, inclusive fora de casa).
 
@@ -104,9 +120,10 @@ offline e sem cota**. A sync só para de acompanhar (ela não traz de volta).
 
 ## ⚠️ Limites conhecidos
 
-- 9 faixas do acervo ainda não acharam áudio equivalente no YouTube
-  (2 da *Reggae* + 7 episódios de podcast da *MENTE EMPREENDEDORA*) — o sistema
-  tenta todo dia às 05:00. As **restantes 136 tocam normalmente**.
+- 9 faixas do acervo antigo ainda não acharam áudio equivalente no YouTube
+  (2 da *Reggae* + 7 episódios de podcast da *MENTE EMPREENDEDORA*) — saíram
+  do escopo no reset de 28/11. O acervo atual tem **34 faixas** (30 aulas de
+  estudo + 4 áudios do terço) e **todas** tocam normalmente.
 - O app é **leitor**: ele não toca sua conta do Spotify dentro do app (o Web
   Playback SDK do Spotify está quebrado em Development Mode desde fev/2026).
   Por isso a música entra por download.
