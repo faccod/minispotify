@@ -1,0 +1,4 @@
+{
+ "_nota": "Playlists ARQUIVADAS. Chave = nome EXATO da playlist no Spotify. Ao listar aqui, a playlist para de sincronizar (o audio ja esta baixado no Release), continua tocando no Mini Spotify e nao ocupa mais cota do Spotify. Para arquivar: apague a playlist no Spotify e adicione aqui o nome exato.",
+ "playlists": {}
+}

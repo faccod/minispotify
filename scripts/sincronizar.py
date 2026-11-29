@@ -44,6 +44,22 @@ SPOTIFY_DIR = RAIZ / "dados" / "spotify"
 INDICE = RAIZ / "dados" / "spotify-playlists.json"
 BIBLIOTECA = RAIZ / "biblioteca"
 LOG = RAIZ / "dados" / "download-spotify.json"
+ARQUIVO = RAIZ / "dados" / "arquivo.json"   # playlists arquivadas (fora da sync)
+
+
+def playlists_arquivadas():
+    """Playlists que ele tirou do Spotify: continuam no app, param de sincronizar.
+
+    "Arquivar" = o audio JA esta baixado (MP3 no Release), entao a playlist some
+    do Spotify (limpa a conta, libera cota) e continua tocando no Mini Spotify
+    sem gastar nada.
+    """
+    try:
+        doc = json.loads(ARQUIVO.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    return doc.get("playlists") or {}
+
 
 
 def log_carregar():
@@ -285,7 +301,19 @@ def main():
     baixadas_total = 0
     pendentes = []
 
+    # playlists ARQUIVADAS: ficam no app, mas nao entram mais na sync
+    arq = playlists_arquivadas()
+    arq_nomes = set(arq.keys())
+    arq_ids = set(v.get('id') for v in arq.values()
+                    if isinstance(v, dict) and v.get('id'))
+    if arq:
+        print("  arquivadas (fora da sync): %s" % ", ".join(sorted(arq_nomes)))
+
     for pl in pls:
+        nome_pl = pl.get("name") or ""
+        if nome_pl in arq_nomes or pl.get('id') in arq_ids:
+            print("  = %-38s ARQUIVADA (nao sincroniza)" % nome_pl[:38])
+            continue
         pid = pl["id"]
         ant = estado.get(pid) or {}
         snap = pl.get("snapshot_id")
@@ -350,6 +378,9 @@ def main():
             }
             mm.upsert(meta, entrada)
         for rid in removidas:
+            # nunca remove faixa de playlist arquivada
+            if (meta.get('faixas', {}).get(rid) or {}).get('playlist_nome') in arq_nomes:
+                continue
             mm.remover(meta, [rid])
 
         # so grava o snapshot se nao sobrou pendencia desta playlist
