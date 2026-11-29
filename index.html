@@ -41,7 +41,7 @@
       <button class="nav-item" data-view="terco"><span class="ni-ico">&#128591;</span>Terço do dia</button>
 
       <div class="nav-grupo">Conta</div>
-      <button class="nav-item" data-view="spotify"><span class="ni-ico">&#9670;</span>Minhas playlists (Spotify)</button>
+      <button class="nav-item" data-view="spotify"><span class="ni-ico">&#9670;</span>Conectar Spotify</button>
     </nav>
 
     <div id="listaPlaylists" class="nav-list"></div>
@@ -239,6 +239,16 @@
     <div class="campo">
       <label>Biblioteca</label>
       <p class="dica" id="dicaLib"></p>
+    </div>
+
+    <div class="campo">
+      <label>Diagnóstico (problema no iPhone?)</label>
+      <div class="linha-botoes">
+        <button class="btn-ghost" id="btnDiag">Rodar diagnóstico</button>
+        <button class="btn-ghost" id="btnCopiarDiag">Copiar</button>
+      </div>
+      <pre id="diagOut" style="white-space:pre-wrap;font-size:12px;line-height:1.5;max-height:240px;overflow:auto;background:#14141a;border:1px solid #26262f;border-radius:10px;padding:10px;margin-top:10px;color:#dcdce6"></pre>
+      <p class="dica">Roda o teste e me manda um print dessa caixa.</p>
     </div>
 
     <div class="campo">

@@ -460,3 +460,7 @@ input[type=range]::-moz-range-thumb { width: 13px; height: 13px; border-radius: 
 }
 .nav .nav-grupo:first-child { margin-top: 4px; }
 .nav-list .nav-titulo { margin: 14px 12px 4px; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; }
+
+/* ---- agrupamento das aulas por playlist (view de estudo) ---- */
+.l-grupo { margin: 20px 12px 6px; font-size: 12px; font-weight: 700; color: #b9b9ca; letter-spacing: .2px; }
+.l-grupo:first-child { margin-top: 4px; }

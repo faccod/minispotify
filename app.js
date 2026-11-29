@@ -42,7 +42,8 @@
     radio: [],
     foco: { dias: {}, sequencia: 0, ultimoDia: '', vistos: [], timer: null },
     carregando: true,
-    erro: ''
+    erro: '',
+    ultimoErro: ''   // ultimo erro de audio (vai no diagnostico)
   };
 
   var CACHE_AUDIO = 'minispotify-audio-v1';
@@ -112,7 +113,8 @@
       foco: $('foco'), focoStreak: $('focoStreak'), focoCapa: $('focoCapa'), focoAssunto: $('focoAssunto'),
       focoTitulo: $('focoTitulo'), focoMeta: $('focoMeta'), focoRelogio: $('focoRelogio'),
       focoBarra: $('focoBarra'), btnFocoComecar: $('btnFocoComecar'), btnFocoFeito: $('btnFocoFeito'),
-      toast: $('toast'), player: $('player')
+      toast: $('toast'), player: $('player'),
+      btnDiag: $('btnDiag'), btnCopiarDiag: $('btnCopiarDiag'), diagOut: $('diagOut')
     };
     audio = el.player;
 
@@ -261,6 +263,16 @@
     el.btnFecharPainel.addEventListener('click', function () { el.painel.classList.remove('aberto'); });
 
     el.btnAjustes.addEventListener('click', abrirAjustes);
+    el.btnDiag.addEventListener('click', rodarDiagnostico);
+    el.btnCopiarDiag.addEventListener('click', function () {
+      var txt = el.diagOut.textContent || '';
+      if (!txt) { toast('Rode o diagnostico primeiro'); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(
+          function () { toast('Diagnostico copiado'); },
+          function () { toast('Nao consegui copiar - tire print da caixa'); });
+      } else { toast('Nao consegui copiar - tire print da caixa'); }
+    });
     el.btnFecharAjustes.addEventListener('click', function () { el.modalAjustes.hidden = true; });
     el.modalAjustes.addEventListener('click', function (ev) { if (ev.target === el.modalAjustes) el.modalAjustes.hidden = true; });
     el.selOrigem.addEventListener('change', function () { E.cfg.origem = el.selOrigem.value; gravar(); atualizarDicaOrigem(); });
@@ -358,7 +370,10 @@
     });
     lista.forEach(function (p) {
       var o = p.origem || 'minha';
-      var titulo = o === 'trilha' ? 'Trilhas de estudo' : (o === 'loja' ? 'Loja' : 'Minhas playlists');
+      // as trilhas NAO vao pra lateral: tem a propria view, agrupada por
+      // playlist. Sem isso, 'Trilhas de estudo' aparecia 2x na tela.
+      if (o === 'trilha') return;
+      var titulo = o === 'loja' ? 'Loja' : 'Minhas playlists';
       if (titulo !== grupo) {
         grupo = titulo;
         html += '<div class="nav-titulo">' + titulo + '</div>';
@@ -492,9 +507,37 @@
       return;
     }
     var html = '';
-    for (var i = 0; i < l.length; i++) {
+    // na view de estudo, agrupa as aulas por playlist (14 trilhas) - senao
+    // vira uma lista solta de 30 itens sem contexto
+    var agruparPl = (E.view === 'trilhas');
+    var grupoAtual = '';
+    var ordem = [];
+    for (var j = 0; j < l.length; j++) ordem.push(j);
+    if (agruparPl) {
+      // na ordem do ciclo de estudos (IA, Tributario, Empreendedorismo, Dia a dia)
+      ordem.sort(function (a, b) {
+        var fa = l[a], fb = l[b];
+        var ia = CICLO_ASSUNTOS.indexOf(fa.assunto || '');
+        var ib = CICLO_ASSUNTOS.indexOf(fb.assunto || '');
+        if (ia < 0) ia = 99;
+        if (ib < 0) ib = 99;
+        if (ia !== ib) return ia - ib;
+        var na = nomePlaylist(fa), nb = nomePlaylist(fb);
+        if (na !== nb) return na.localeCompare(nb);
+        return a - b;
+      });
+    }
+    for (var k = 0; k < ordem.length; k++) {
+      var i = ordem[k];
       var f = l[i];
       var at = E.tocadas[E.idx] && E.tocadas[E.idx].id === f.id;
+      if (agruparPl) {
+        var nomePl = nomePlaylist(f);
+        if (nomePl !== grupoAtual) {
+          grupoAtual = nomePl;
+          html += '<div class="l-grupo">' + esc(nomePl) + '</div>';
+        }
+      }
       html += '<div class="linha' + (at ? ' atual' : '') + '" data-idx="' + i + '" data-id="' + esc(f.id) + '">' +
         '<div class="l-ind">' + (i + 1) + '</div>' +
         '<button class="l-play" title="Tocar">&#9654;</button>' +
@@ -923,7 +966,11 @@
       try {
         audio.src = urls[0];
         var p0 = audio.play();
-        if (p0 && p0.catch) p0.catch(function () {
+        if (p0 && p0.catch) p0.catch(function (err) {
+          // AbortError = a gente trocou o src (cache offline entrou depois).
+          // Nao e bloqueio do iPhone - o fluxo normal continua.
+          if (err && err.name === 'AbortError') return;
+          E.ultimoErro = 'play(): ' + (err && err.name ? err.name + ' - ' + err.message : String(err));
           toast('🔇 Toque no ▶ para tocar — o iPhone bloqueia o autoplay', 4500);
         });
       } catch (e) { /* segue o fluxo normal */ }
@@ -946,7 +993,9 @@
       .then(function () {
         if (!autoPlay || !audio.paused) return;
         var p2 = audio.play();
-        if (p2 && p2.catch) p2.catch(function () {
+        if (p2 && p2.catch) p2.catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          E.ultimoErro = 'play(): ' + (err && err.name ? err.name + ' - ' + err.message : String(err));
           toast('🔇 Toque no ▶ para tocar — o iPhone bloqueia o autoplay', 4500);
         });
       });
@@ -961,6 +1010,8 @@
       audio.play().catch(function () {});
       return;
     }
+    var er = audio.error;
+    E.ultimoErro = 'media: ' + (er ? ('code ' + er.code + ' - ' + (er.message || '')) : 'sem detalhes');
     var msg = 'Nao consegui tocar. ' +
       (location.protocol === 'https:' && E.cfg.origem !== 'release'
         ? 'O modo rede nao funciona em https (GitHub Pages). Use o GitHub Release ou abra o app pelo servidor local.'
@@ -1102,6 +1153,72 @@
         '<button class="fi-x" data-i="' + i + '" title="Remover">&#10005;</button></div>';
     }
     el.fila.innerHTML = html || '<div class="fila-vazia">Fila vazia.</div>';
+  }
+
+  // ---------------------------------------------------------------- diagnostico
+  // Bateria de checks no aparelho do usuario (iPhone). Sem o aparelho na
+  // mao, essa e a unica forma de saber o que o Safari esta bloqueando.
+  function rodarDiagnostico() {
+    var out = [];
+    function render() { el.diagOut.textContent = out.join('\n'); }
+    function p(k, v) { out.push(k + ': ' + v); render(); }
+    p('quando', new Date().toLocaleString('pt-BR'));
+    p('navegador', navigator.userAgent);
+    p('online', navigator.onLine);
+    p('origem do audio', E.cfg.origem);
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        p('service worker', reg ? ('registrado - scope ' + reg.scope + ' - ' + (reg.active ? 'ativo' : 'instalando')) : 'NAO registrado');
+        p('controlando a pagina', navigator.serviceWorker.controller ? 'sim' : 'nao (recarregue a pagina)');
+      }).catch(function (e) { p('service worker', 'erro: ' + e.message); });
+    } else {
+      p('service worker', 'API ausente neste navegador');
+    }
+    if (window.caches) {
+      caches.keys().then(function (ks) {
+        p('caches', ks.join(', ') || 'nenhum');
+        var ca = ks.filter(function (k) { return k.indexOf('audio') >= 0; })[0];
+        if (!ca) { p('audio salvo', 'nenhuma faixa offline ainda'); return; }
+        return caches.open(ca).then(function (c) {
+          return c.keys().then(function (reqs) {
+            p('audio salvo', reqs.length + ' faixa(s) offline');
+            return Promise.all(reqs.slice(0, 4).map(function (rq) {
+              return c.match(rq).then(function (r) {
+                if (!r || !r.blob) return '';
+                return r.blob().then(function (b) {
+                  return '   ' + rq.url.split('/').pop() + ' = ' + (b.size / 1048576).toFixed(2) + ' MB';
+                }).catch(function () { return '   ' + rq.url.split('/').pop() + ' = tamanho ilegivel'; });
+              }).catch(function () { return ''; });
+            }));
+          }).then(function (ls) {
+            ls.filter(Boolean).forEach(function (l) { p('  ', l); });
+          });
+        });
+      }).catch(function (e) { p('caches', 'erro: ' + e.message); });
+    } else {
+      p('caches', 'API ausente neste navegador');
+    }
+    var f0 = (E.faixas && E.faixas[0]) || null;
+    if (f0) {
+      var urls = origemDe(f0);
+      p('faixa de teste', f0.titulo);
+      p('url do audio', urls[0] || 'nenhuma');
+      fetch(urls[0], { method: 'HEAD', mode: 'cors' }).then(function (r) {
+        p('HEAD na url', 'HTTP ' + r.status + ' - type ' + (r.type || 'basic') + ' - ' + (r.headers.get('content-length') || 'sem tamanho'));
+      }).catch(function (e) {
+        p('HEAD na url', 'falhou: ' + e.message + ' (CORS bloqueado ou sem rede)');
+      });
+      fetch('minispotify-audio/' + f0.id + '.mp3', { method: 'HEAD' }).then(function (r) {
+        p('HEAD no caminho do service worker', 'HTTP ' + r.status + ' (' + (r.status === 404 ? 'esta faixa nao esta offline' : 'servindo do cache') + ')');
+      }).catch(function (e) {
+        p('HEAD no caminho do service worker', 'falhou: ' + e.message);
+      });
+    } else {
+      p('faixa de teste', 'catalogo vazio');
+    }
+    p('ultimo erro de audio', E.ultimoErro || 'nenhum registrado');
+    p('favoritos', Object.keys(E.favoritos || {}).length + ' - foco ' + (E.foco ? (E.foco.sequencia || 0) + ' dia(s)' : '0'));
+    render();
   }
 
   // ---------------------------------------------------------------- ajustes
