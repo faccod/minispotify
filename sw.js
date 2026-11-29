@@ -73,9 +73,14 @@ self.addEventListener('fetch', function (ev) {
       fetch(req).then(function (r) {
         if (r && r.status === 200) {
           var copia = r.clone();
-          caches.open(CACHE_AUDIO).then(function (c) {
-            c.put(req, copia).catch(function () {});
-          });
+          // waitUntil: segura o service worker vivo enquanto o MP3 inteiro
+          // entra no cache (sem isso o iOS pode matar o SW no meio e deixar
+          // a copia truncada -> offline quebrado)
+          ev.waitUntil(
+            caches.open(CACHE_AUDIO).then(function (c) {
+              return c.put(req, copia);
+            }).catch(function () {})
+          );
         }
         // O Pages devolve "audio/mp3"; o iOS aceita, mas o Safari e picky com
         // MIME. Reescreve para o canonico "audio/mpeg" sem mexer no corpo

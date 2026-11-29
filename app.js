@@ -1425,9 +1425,23 @@
     // Safari costuma recusar resposta OPACA no Cache API: se der erro, tenta
     // com CORS antes de desistir.
     function salvar(url, modo) {
-      return fetch(url, { mode: modo })
+      // Le o corpo INTEIRO e grava um Response limpo (200 + audio/mpeg).
+      // Guardar a resposta direto pode cachear um 206 (range) e deixar a copia
+      // offline truncada -> no iPhone isso vira "nao toca offline".
+      // cache:'no-store' evita que o HTTP cache do navegador devolva um 206.
+      return fetch(url, { mode: modo, cache: 'no-store' })
         .then(function (r) {
-          return caches.open(CACHE_AUDIO).then(function (c) { return c.put(chaveCache(track.id), r); });
+          if (!r || !r.ok) throw new Error('HTTP ' + (r ? r.status : '?'));
+          return r.blob();
+        })
+        .then(function (b) {
+          if (!b || !b.size) throw new Error('body vazio');
+          return caches.open(CACHE_AUDIO).then(function (c) {
+            return c.put(chaveCache(track.id), new Response(b, {
+              status: 200,
+              headers: { 'Content-Type': 'audio/mpeg', 'Content-Length': String(b.size) }
+            }));
+          });
         });
     }
     salvar(urls[0], 'no-cors')

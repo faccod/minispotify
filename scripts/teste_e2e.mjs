@@ -208,14 +208,17 @@ async function main() {
       if (!btn) return { semBotao: true };
       btn.click();
       const cache = await caches.open('minispotify-audio-v1');
-      let hit = null;
-      // espera o download terminar em vez de torcer por 3,5s (a rede oscila)
-      for (let i = 0; i < 20; i++) {
+      let hit = null, bytes = 0;
+      // espera o download TERMINAR: a entrada aparece no cache antes do corpo
+      // encher (da pra ver 0 bytes por uns segundos). So conta quando tem corpo.
+      for (let i = 0; i < 25; i++) {
         await new Promise(r => setTimeout(r, 1000));
         hit = await cache.match('minispotify-audio/' + id + '.mp3');   // chave RELATIVA (subpasta do Pages)
-        if (hit) break;
+        if (!hit) continue;
+        const b = await hit.blob();      // blob() consome o corpo -> guarda aqui
+        if (b.size > 0) { bytes = b.size; break; }
       }
-      return { id, salvou: !!hit, bytes: hit ? (await hit.blob()).size : 0 };`);
+      return { id, salvou: !!hit, bytes };`);
     if (off.semBotao) {
       const temOffline = await cdp.avaliar(`
         return document.querySelectorAll('[data-acao="offline"]').length;`);
