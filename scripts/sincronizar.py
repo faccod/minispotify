@@ -40,6 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import spotify_api as sa  # noqa: E402
 import manifesto_meta as mm  # noqa: E402
 import baixar_spotify as bs  # noqa: E402
+import duracao_real as dr  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 SPOTIFY_DIR = RAIZ / "dados" / "spotify"
@@ -465,6 +466,14 @@ def main():
             nome = "%s - %s - %s.mp3" % (f["id"], bs.sanejar(f["artista"], 45), bs.sanejar(f["titulo"], 60))
             arq = bs.achar_arquivo(pasta, nome, f["id"])
             nome_real = arq.name if arq is not None else nome
+            # a duracao do Spotify e a do EPISODIO (as vezes um corte). O que
+            # toca no app e o arquivo completo -> a duracao tem que ser a do
+            # arquivo, senao o tempo na tela mente (o terco era 19:06 no
+            # manifesto e tocava 21:21).
+            dur = round((f.get("duracao_ms") or 0) / 1000, 1)
+            real = dr.duracao_real(f["id"])
+            if real:
+                dur = real
             entrada = {
                 "id": f["id"],
                 "spotify_id": f["id"],
@@ -473,7 +482,7 @@ def main():
                 "ext": "mp3",
                 "titulo": f["titulo"],
                 "artista": f["artista"],
-                "duracao": round((f.get("duracao_ms") or 0) / 1000, 1),
+                "duracao": dur,
                 "codec": "mp3", "canais": 2, "bitrate": 192,  # kbps (o app mostra "192k")
                 "bytes": arq.stat().st_size if arq is not None else 0,
                 "arquivo_origem": "%s/%s" % (pasta.name, nome_real),

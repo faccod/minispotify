@@ -6,7 +6,7 @@
    "pasta": "TERÇO DIÁRIO",
    "origem": "minha",
    "ext": "mp3",
-   "duracao": 1146.5,
+   "duracao": 1280.9,
    "codec": "mp3",
    "canais": 2,
    "bitrate": 192,
@@ -24,7 +24,7 @@
    "pasta": "TERÇO DIÁRIO",
    "origem": "minha",
    "ext": "mp3",
-   "duracao": 1140.9,
+   "duracao": 1409.0,
    "codec": "mp3",
    "canais": 2,
    "bitrate": 192,
@@ -42,7 +42,7 @@
    "pasta": "TERÇO DIÁRIO",
    "origem": "minha",
    "ext": "mp3",
-   "duracao": 1138.8,
+   "duracao": 1426.6,
    "codec": "mp3",
    "canais": 2,
    "bitrate": 192,
@@ -60,7 +60,7 @@
    "pasta": "TERÇO DIÁRIO",
    "origem": "minha",
    "ext": "mp3",
-   "duracao": 1140.7,
+   "duracao": 1426.6,
    "codec": "mp3",
    "canais": 2,
    "bitrate": 192,
@@ -928,5 +928,5 @@
    "playlist_nome": "Tributario — Reforma tributaria (CBS/IBS)"
   }
  },
- "atualizado_em": "2026-11-30 10:58"
+ "atualizado_em": "2026-11-30 11:23"
 }

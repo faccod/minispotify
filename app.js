@@ -790,11 +790,16 @@
     $('tercoTema').textContent = (d.misterio === sel)
       ? ('Hoje: ' + ((c.dezenas || [])[d.decena || 0] || ''))
       : (c.quando || '');
+    // o relogio acompanha o AUDIO do conjunto escolhido (o arquivo completo
+    // dura 21-24 min; o Spotify corta). Antes era um fixo de 22 min e o
+    // "tempo concluído" chegava antes da oracao acabar.
+    var aud = audioDoTerco(sel);
+    var total = tercoTotal(aud);
     var rel = (TERCO.timer && TERCO.timer.alvo)
       ? Math.max(0, Math.round((TERCO.timer.alvo - Date.now()) / 1000))
-      : TERCO_MIN * 60;
+      : total;
     $('tercoRelogio').textContent = mmss(rel);
-    $('tercoBarra').style.width = Math.max(0, Math.min(100, 100 - (rel / (TERCO_MIN * 60)) * 100)) + '%';
+    $('tercoBarra').style.width = Math.max(0, Math.min(100, 100 - (rel / total) * 100)) + '%';
 
     var html = '';
     var feitasSel = feitasDo(hj, sel);
@@ -820,7 +825,6 @@
     var feitoHoje = !!TERCO.dias[hj];
     $('btnTercoFeito').disabled = feitoHoje;
     $('btnTercoFeito').textContent = feitoHoje ? '✔ Feito hoje' : '✔ Concluí';
-    var aud = audioDoTerco(sel);
     $('btnTercoComecar').innerHTML = TERCO.timer
       ? '<span>⏸</span> Pausar'
       : (aud
@@ -884,6 +888,13 @@
     return achados[0] || null;
   }
 
+  function tercoTotal(aud) {
+    // quanto tempo dura o audio do conjunto (o arquivo completo do canal, que
+    // e mais longo que o episodio cortado do Spotify)
+    var d = aud && aud.duracao ? Math.round(aud.duracao) : 0;
+    return d ? d : TERCO_MIN * 60;
+  }
+
   function ligarTerco() {
     var b1 = $('btnTercoComecar'), b2 = $('btnTercoFeito'), dz = $('tercoDezenas');
     if (b1) b1.onclick = function () {
@@ -892,10 +903,11 @@
         gravarTerco(); renderTerco();
         return;
       }
-      TERCO.timer = { alvo: Date.now() + TERCO_MIN * 60000 };
+      // toca o conjunto ESCOLHIDO (o botao promete "Ouvir: <conjunto>");
+      // sem escolha, o do dia
+      var f = audioDoTerco(TERCO.sel);
+      TERCO.timer = { alvo: Date.now() + tercoTotal(f) * 1000 };
       gravarTerco(); renderTerco();
-      // comeca a tocar a audio do misterio selecionado (se estiver na biblioteca)
-      var f = audioDoTerco();
       if (f) { tocarLista([f], 0); }
     };
     if (b2) b2.onclick = function () {
