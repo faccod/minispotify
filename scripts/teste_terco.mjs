@@ -33,6 +33,9 @@ async function main() {
         tema: document.getElementById('tercoTema').textContent,
         relogio: document.getElementById('tercoRelogio').textContent,
         dezenas: document.querySelectorAll('#tercoDezenas .dez').length,
+        chips: document.querySelectorAll('#tercoMisterios .mchip').length,
+        chipHoje: document.querySelectorAll('#tercoMisterios .mchip.hoje').length,
+        chipSel: document.querySelectorAll('#tercoMisterios .mchip.sel').length,
         oracoes: document.querySelectorAll('#tercoOracoes details').length,
         streak: document.getElementById('tercoStreak').textContent,
         toolbarOculto: document.getElementById('toolbar').hidden,
@@ -43,6 +46,9 @@ async function main() {
     if (/Mistérios/i.test(abriu.misterio)) ok('misterio do dia: ' + abriu.misterio); else fail('misterio: ' + abriu.misterio);
     if (abriu.tema && abriu.tema !== '—') ok('tema: ' + abriu.tema); else fail('tema vazio');
     if (abriu.dezenas === 5) ok('5 dezenas do conjunto do dia'); else fail('dezenas: ' + abriu.dezenas);
+    if (abriu.chips === 4) ok('4 conjuntos na pilula (Gozosos/Dolorosos/Luminosos/Gloriosos)'); else fail('pilulas: ' + abriu.chips);
+    if (abriu.chipHoje === 1) ok('conjunto do dia marcado'); else fail('marcados: ' + abriu.chipHoje);
+    if (abriu.chipSel === 1) ok('um conjunto selecionado'); else fail('selecionados: ' + abriu.chipSel);
     if (abriu.oracoes >= 4) ok(abriu.oracoes + ' oracoes para ler'); else fail('oracoes: ' + abriu.oracoes);
     if (/^22:00$/.test(abriu.relogio)) ok('relogio comeca em 22:00'); else fail('relogio: ' + abriu.relogio);
     if (abriu.toolbarOculto) ok('toolbar de musicas escondida na view do terco'); else fail('toolbar nao escondeu');
@@ -52,9 +58,13 @@ async function main() {
       document.querySelector('#tercoDezenas .dez').click();
       await new Promise(r => setTimeout(r, 400));
       const f = JSON.parse(localStorage.getItem('ms.terco') || '{}');
+      const v = (f.feitas && Object.values(f.feitas)[0]) || [];
+      const salvas = Array.isArray(v)
+        ? v.length
+        : Object.values(v || {}).reduce((a, x) => a + (x ? x.length : 0), 0);
       return {
         feita: !!document.querySelector('#tercoDezenas .dez.feita'),
-        salvas: (f.feitas && Object.values(f.feitas)[0]) || [],
+        salvas: salvas,
       };`);
     console.log('  -> ' + JSON.stringify(marcada));
     if (marcada.feita && (marcada.salvas || []).length === 1) ok('dezena marcada e guardada no aparelho'); else fail('dezena nao marcou');
