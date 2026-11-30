@@ -1,110 +1,82 @@
 {
- "_nota": "Terco diario. O misterio do dia gira pelo dia da semana (tradicao catolica). As 5 dezenas vem do conjunto do dia. Os textos sao as oracoes tradicionais em portugues.",
- "minutos": 22,
- "oracoes": [
-  {
-   "id": "contricao",
-   "titulo": "Ato de contricao (comeco)",
-   "texto": "Eu confesso a Ti, Senhor Jesus, que me pesa de ter Te ofendido, porque so Tu es bom e nao ofendes. Tenho pena de ter Te ofendido, porque quero servir-Te melhor e nao Te ofender mais, para merecer a vida eterna. Amem."
+  "_nota": "Terço diário. Os 4 conjuntos de mistérios com suas 5 dezenas. A semana diz qual conjunto e qual dezena se reza no dia (tradição católica): Gloriosos = domingo, Gozosos = segunda e sábado, Dolorosos = terça e sexta, Luminosos = quarta e quinta.",
+  "minutos": 22,
+  "oracoes": [
+   {
+    "id": "contricao",
+    "titulo": "Ato de contricao (comeco)",
+    "texto": "Eu confesso a Ti, Senhor Jesus, que me pesa de ter Te ofendido, porque so Tu es bom e nao ofendes. Tenho pena de ter Te ofendido, porque quero servir-Te melhor e nao Te ofender mais, para merecer a vida eterna. Amem."
+   },
+   {
+    "id": "pai",
+    "titulo": "Pai Nosso (1a decena)",
+    "texto": "Pai nosso, que esta nos ceus,\nsantificado seja o teu nome.\nVenha a nos o teu reino.\nSeja feita a tua vontade, assim na terra, assim no ceu.\nO pao nosso de cada dia nos dai hoje.\nPerdoa as nossas ofensas, como tambem nos perdoamos a quem nos ofendeu.\nNao nos deixes cair em tentacao, mas liberta-nos do mal.\nPorque teu e o reino, o poder e a gloria, para sempre.\nAmem."
+   },
+   {
+    "id": "ave",
+    "titulo": "Ave Maria (10x em cada decena)",
+    "texto": "Ave Maria, cheia de graca,\no Senhor e contigo.\nBendita tu es entre as mulheres\n e bendito e o fruto do teu ventre, Jesus.\nSanta Maria, mae de Deus,\nroga por nos, pecadores,\nagora e na hora da nossa morte.\nAmem."
+   },
+   {
+    "id": "gloria",
+    "titulo": "Gloria (apos a 3a e a 5a decena)",
+    "texto": "Gloria ao Pai, ao Filho e ao Espirito Santo,\ncomo era no inicio, e agora e sempre. Amem.\n\nE a paz do Senhor, que e maior que a nossa razao, esteja com todos nos.\nLouvemos ao Senhor. Amem."
+   },
+   {
+    "id": "salve",
+    "titulo": "Salve Regina (fim do terço)",
+    "texto": "Salve, Regina, mae da misericordia,\nvida, docura e esperanca nossa, salve.\nA ti chamamos, exilados filhos de Eva,\na ti suspiramos, gemendo e chorando nesta vale de lagrimas.\nAdvogue por nos, a Santissima Virgem Maria,\ne nao nos deixe sem resposta,\ne liberta-nos de todos os males,\nagora e na hora da nossa morte.\nAmem."
+   }
+  ],
+  "conjuntos": {
+   "Gozosos": {
+    "quando": "segunda-feira e sábado",
+    "dezenas": [
+     "A Encarnacao do Senhor",
+     "A Epifania do Senhor",
+     "O Reino de Deus nos Anuncios aos Pastores",
+     "A bondose do Bom Pastor",
+     "A Apresentacao do Senhor no Templo"
+    ]
+   },
+   "Dolorosos": {
+    "quando": "terça-feira e sexta-feira",
+    "dezenas": [
+     "A Agonia no Jardim",
+     "A Flagelacao",
+     "A Coroa de Espinhos",
+     "Jesus carrega a Cruz",
+     "A Crucificacao"
+    ]
+   },
+   "Luminosos": {
+    "quando": "quarta-feira e quinta-feira",
+    "dezenas": [
+     "O Batismo de Jesus",
+     "As Bodas de Cana",
+     "A Transfiguracao",
+     "A Ressurreicao de Lazaro",
+     "A Entrada Triunfal em Jerusalem"
+    ]
+   },
+   "Gloriosos": {
+    "quando": "domingo",
+    "dezenas": [
+     "A Ressurreicao do Senhor",
+     "A Ascension do Senhor",
+     "A Descida do Espirito Santo",
+     "A Assuncao de Nossa Senhora",
+     "A Coroacao de Nossa Senhora"
+    ]
+   }
   },
-  {
-   "id": "pai",
-   "titulo": "Pai Nosso (1a decena)",
-   "texto": "Pai nosso, que esta nos ceus,\nsantificado seja o teu nome.\nVenha a nos o teu reino.\nSeja feita a tua vontade, assim na terra, assim no ceu.\nO pao nosso de cada dia nos dai hoje.\nPerdoa as nossas ofensas, como tambem nos perdoamos a quem nos ofendeu.\nNao nos deixes cair em tentacao, mas liberta-nos do mal.\nPorque teu e o reino, o poder e a gloria, para sempre.\nAmem."
-  },
-  {
-   "id": "ave",
-   "titulo": "Ave Maria (10x em cada decena)",
-   "texto": "Ave Maria, cheia de graca,\no Senhor e contigo.\nBendita tu es entre as mulheres\n e bendito e o fruto do teu ventre, Jesus.\nSanta Maria, mae de Deus,\nroga por nos, pecadores,\nagora e na hora da nossa morte.\nAmem."
-  },
-  {
-   "id": "gloria",
-   "titulo": "Gloria (apos a 3a e a 5a decena)",
-   "texto": "Gloria ao Pai, ao Filho e ao Espirito Santo,\ncomo era no inicio, e agora e sempre. Amem.\n\nE a paz do Senhor, que e maior que a nossa razao, esteja com todos nos.\nLouvemos ao Senhor. Amem."
-  },
-  {
-   "id": "salve",
-   "titulo": "Salve Regina (fim do terco)",
-   "texto": "Salve, Regina, mae da misericordia,\nvida, docura e esperanca nossa, salve.\nA ti chamamos, exilados filhos de Eva,\na ti suspiramos, gemendo e chorando nesta vale de lagrimas.\nAdvogue por nos, a Santissima Virgem Maria,\ne nao nos deixe sem resposta,\ne liberta-nos de todos os males,\nagora e na hora da nossa morte.\nAmem."
+  "semana": {
+   "domingo": { "misterio": "Gloriosos", "decena": 0 },
+   "segunda": { "misterio": "Gozosos", "decena": 0 },
+   "terca": { "misterio": "Dolorosos", "decena": 0 },
+   "quarta": { "misterio": "Luminosos", "decena": 0 },
+   "quinta": { "misterio": "Luminosos", "decena": 3 },
+   "sexta": { "misterio": "Dolorosos", "decena": 4 },
+   "sabado": { "misterio": "Gozosos", "decena": 2 }
   }
- ],
- "semana": {
-  "domingo": {
-   "misterio": "Gozosos",
-   "tema": "A Ressurreicao do Senhor",
-   "dezenas": [
-    "A Encarnacao do Senhor",
-    "A Epifania do Senhor",
-    "O Reino de Deus nos Anuncios aos Pastores",
-    "A bondade do Bom Pastor",
-    "A Apresentacao do Senhor no Templo"
-   ]
-  },
-  "segunda": {
-   "misterio": "Dolorosos",
-   "tema": "A Encarnacao do Senhor",
-   "dezenas": [
-    "A Agonia no Jardim",
-    "A Flagelacao",
-    "A Coroa de Espinhos",
-    "Jesus carrega a Cruz",
-    "A Crucificacao"
-   ]
-  },
-  "terca": {
-   "misterio": "Luminosos",
-   "tema": "A Apresentacao do Senhor no Templo",
-   "dezenas": [
-    "O Batismo de Jesus",
-    "As Bodas de Cana",
-    "A Transfiguracao",
-    "A Ressurreicao de Lazaro",
-    "A Entrada Triunfal em Jerusalem"
-   ]
-  },
-  "quarta": {
-   "misterio": "Dolorosos",
-   "tema": "A Agonia no Jardim",
-   "dezenas": [
-    "A Agonia no Jardim",
-    "A Flagelacao",
-    "A Coroa de Espinhos",
-    "Jesus carrega a Cruz",
-    "A Crucificacao"
-   ]
-  },
-  "quinta": {
-   "misterio": "Luminosos",
-   "tema": "A Ascension do Senhor",
-   "dezenas": [
-    "O Batismo de Jesus",
-    "As Bodas de Cana",
-    "A Transfiguracao",
-    "A Ressurreicao de Lazaro",
-    "A Entrada Triunfal em Jerusalem"
-   ]
-  },
-  "sexta": {
-   "misterio": "Dolorosos",
-   "tema": "A Crucificacao",
-   "dezenas": [
-    "A Agonia no Jardim",
-    "A Flagelacao",
-    "A Coroa de Espinhos",
-    "Jesus carrega a Cruz",
-    "A Crucificacao"
-   ]
-  },
-  "sabado": {
-   "misterio": "Gloriosos",
-   "tema": "A Assuncao de Nossa Senhora",
-   "dezenas": [
-    "A Ressurreicao",
-    "A Ascension",
-    "A Descida do Espirito Santo",
-    "A Assuncao de Nossa Senhora",
-    "A Coroacao de Nossa Senhora"
-   ]
-  }
- }
 }

@@ -51,9 +51,19 @@ Quase tudo está em português.
 Na lateral → **"Terço do dia"**. Ele já sabe o **mistério do dia** (gira pelo dia
 da semana, tradição católica) e o **mistério do tema** de cada dia.
 
+**Os 4 mistérios ficam em pílulas no topo do card** — toca pra rezar o que
+quiser. O do dia vem com a etiqueta **"hoje"**:
+
+| Mistério | Quando se reza |
+|---|---|
+| **Gloriosos** | domingo |
+| **Gozosos** | segunda e sábado |
+| **Dolorosos** | terça e sexta |
+| **Luminosos** | quarta e quinta |
+
 | No card | O que é |
 |---|---|
-| **Mistérios Gozosos / Dolorosos / Luminosos / Gloriosos** | o conjunto de 5 dezenas de hoje |
+| **Pílulas Gozosos / Dolorosos / Luminosos / Gloriosos** | os 4 conjuntos — o de hoje marcado; troca as 5 dezenas e o áudio na hora |
 | **5 dezenas** | toca em cada uma **quando rezar** — fica marcado (verde) |
 | **5 orações** | Ato de contrição · Pai Nosso · Ave Maria · Glória · Salve Regina (abre pra ler) |
 | **⏱️ 22 min** | relógio do terço (com barra) |

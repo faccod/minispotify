@@ -384,7 +384,7 @@
         ? '<img class="ni-capa" src="' + esc(p.capa) + '" alt="" loading="lazy">'
         : '<span class="ni-ico" style="background:' + esc(p.cor || '#666') + '"></span>';
       html += '<button class="nav-item playlist" data-playlist="' + esc(p.id) + '">' + marca +
-        '<span class="ni-txt">' + esc(p.nome) + '</span>' +
+        '<span class="ni-txt">' + esc(p.nome_curto || p.nome) + '</span>' +
         '<span class="ni-n">' + p.total + '</span></button>';
     });
     el.listaPlaylists.innerHTML = html || '<div class="fila-vazia">nenhuma playlist ainda</div>';
@@ -511,6 +511,7 @@
     // vira uma lista solta de 30 itens sem contexto
     var agruparPl = (E.view === 'trilhas');
     var grupoAtual = '';
+    var grupoAssunto = '';
     var ordem = [];
     for (var j = 0; j < l.length; j++) ordem.push(j);
     if (agruparPl) {
@@ -533,9 +534,15 @@
       var at = E.tocadas[E.idx] && E.tocadas[E.idx].id === f.id;
       if (agruparPl) {
         var nomePl = nomePlaylist(f);
-        if (nomePl !== grupoAtual) {
+        var ass = f.assunto || '';
+        if (ass !== grupoAssunto) {          // cabecalho do ASSUNTO
+          grupoAssunto = ass;
+          grupoAtual = null;
+          html += '<div class="l-grupo l-grupo-assunto">' + esc(ass || 'Outros') + '</div>';
+        }
+        if (nomePl !== grupoAtual) {         // cabecalho da TRILHA
           grupoAtual = nomePl;
-          html += '<div class="l-grupo">' + esc(nomePl) + '</div>';
+          html += '<div class="l-grupo l-grupo-playlist">' + esc(nomePl) + '</div>';
         }
       }
       html += '<div class="linha' + (at ? ' atual' : '') + '" data-idx="' + i + '" data-id="' + esc(f.id) + '">' +
@@ -710,7 +717,7 @@
   // as 5 dezenas do conjunto do dia (pra marcar conforme reza), as oracoes
   // (pra ler no celular), o relogio de 22 min e a sequencia de dias.
   var TERCO_MIN = 22;
-  var TERCO = { dias: {}, sequencia: 0, ultimoDia: '', feitas: {}, timer: null, dados: null };
+  var TERCO = { dias: {}, sequencia: 0, ultimoDia: '', feitas: {}, timer: null, dados: null, sel: '' };
   var DIAS_SEMANA = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
 
   function carregarTerco() {
@@ -719,6 +726,7 @@
       TERCO.dias = d.dias || {}; TERCO.sequencia = d.sequencia || 0;
       TERCO.ultimoDia = d.ultimoDia || ''; TERCO.feitas = d.feitas || {};
       TERCO.timer = d.timer || null;
+      TERCO.sel = d.sel || '';
     } catch (e) { /* cota cheia */ }
     fetch('dados/terco.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -731,7 +739,7 @@
     try {
       localStorage.setItem('ms.terco', JSON.stringify({
         dias: TERCO.dias, sequencia: TERCO.sequencia, ultimoDia: TERCO.ultimoDia,
-        feitas: TERCO.feitas, timer: TERCO.timer
+        feitas: TERCO.feitas, timer: TERCO.timer, sel: TERCO.sel
       }));
     } catch (e) { /* cota cheia */ }
   }
@@ -751,6 +759,7 @@
     var d = tercoDeHoje();
     var hj = hoje();
     var feitas = TERCO.feitas[hj] || [];
+    var feitasDia = TERCO.feitas[hj];
     if (!d) {
       $('tercoMisterio').textContent = 'Terço';
       $('tercoTema').textContent = 'Conteúdo do terço ainda não carregado';
@@ -761,8 +770,24 @@
       $('tercoStreak').textContent = '';
       return;
     }
-    $('tercoMisterio').textContent = 'Mistérios ' + d.misterio;
-    $('tercoTema').textContent = 'Hoje: ' + d.tema;
+    var conjuntos = (TERCO.dados && TERCO.dados.conjuntos) || {};
+    // o misterio selecionado: o do dia, ou outro que ele chose
+    var sel = (TERCO.sel && conjuntos[TERCO.sel]) ? TERCO.sel : d.misterio;
+    var c = conjuntos[sel] || { dezenas: [] };
+    // chips: os 4 conjuntos, marcando o do dia
+    var chips = '';
+    Object.keys(conjuntos).forEach(function (nome) {
+      var doDia = (d.misterio === nome);
+      chips += '<button class="mchip' + (doDia ? ' hoje' : '') + (nome === sel ? ' sel' : '') +
+        '" data-mist="' + esc(nome) + '">' + esc(nome) +
+        (doDia ? '<span class="mchip-hoje">hoje</span>' : '') + '</button>';
+    });
+    var cx = $('tercoMisterios');
+    if (cx) cx.innerHTML = chips;
+    $('tercoMisterio').textContent = 'Mistérios ' + sel;
+    $('tercoTema').textContent = (d.misterio === sel)
+      ? ('Hoje: ' + ((c.dezenas || [])[d.decena || 0] || ''))
+      : (c.quando || '');
     var rel = (TERCO.timer && TERCO.timer.alvo)
       ? Math.max(0, Math.round((TERCO.timer.alvo - Date.now()) / 1000))
       : TERCO_MIN * 60;
@@ -770,8 +795,9 @@
     $('tercoBarra').style.width = Math.max(0, Math.min(100, 100 - (rel / (TERCO_MIN * 60)) * 100)) + '%';
 
     var html = '';
-    (d.dezenas || []).forEach(function (m, i) {
-      var ok = feitas.indexOf(i) >= 0;
+    var feitasSel = feitasDo(hj, sel);
+    (c.dezenas || []).forEach(function (m, i) {
+      var ok = feitasSel.indexOf(i) >= 0;
       html += '<li><button class="dez' + (ok ? ' feita' : '') + '" data-dez="' + i + '">'
         + '<span class="dez-num">' + (i + 1) + '</span>'
         + '<span class="dez-txt">' + esc(m) + '</span>'
@@ -792,11 +818,11 @@
     var feitoHoje = !!TERCO.dias[hj];
     $('btnTercoFeito').disabled = feitoHoje;
     $('btnTercoFeito').textContent = feitoHoje ? '✔ Feito hoje' : '✔ Concluí';
-    var aud = audioDoTerco();
+    var aud = audioDoTerco(sel);
     $('btnTercoComecar').innerHTML = TERCO.timer
       ? '<span>⏸</span> Pausar'
       : (aud
-        ? '<span>&#9834;</span> Ouvir o terço (' + mmss((aud.duracao || 0) * 1000) + ')'
+        ? '<span>&#9834;</span> Ouvir: ' + esc(sel) + ' (' + mmss(aud.duracao || 0) + ')'
         : '<span>&#9654;</span> Começar (' + TERCO_MIN + ' min)');
   }
 
@@ -811,12 +837,45 @@
     renderTerco();
   }
 
-  function audioDoTerco() {
-    // a faixa de audio do conjunto de misterios do dia (ex.: "Mistérios Gozosos")
+  function misterioSel() {
     var d = tercoDeHoje();
-    if (!d) return null;
-    var alvo = (d.misterio || '').toLowerCase();
-    if (!alvo) return null;
+    if (!d) return '';
+    var conjuntos = (TERCO.dados && TERCO.dados.conjuntos) || {};
+    return (TERCO.sel && conjuntos[TERCO.sel]) ? TERCO.sel : d.misterio;
+  }
+
+  // as dezenas marcadas: por dia E por conjunto (formato antigo = lista solta)
+  function feitasDo(hj, mist) {
+    var v = TERCO.feitas[hj];
+    if (!v) return [];
+    if (Object.prototype.toString.call(v) === '[object Array]') {
+      var hj2 = tercoDeHoje();
+      return (mist === (hj2 || {}).misterio) ? v : [];
+    }
+    return v[mist] || [];
+  }
+
+  function marcarFeita(hj, mist, i) {
+    var v = TERCO.feitas[hj];
+    if (!v) v = {};
+    if (Object.prototype.toString.call(v) === '[object Array]') {
+      var hj2 = tercoDeHoje();
+      var antigo = v;
+      v = {};
+      v[(hj2 || {}).misterio] = antigo;
+    }
+    if (!v[mist]) v[mist] = [];
+    var f = v[mist];
+    var j = f.indexOf(i);
+    if (j >= 0) f.splice(j, 1); else f.push(i);
+    TERCO.feitas[hj] = v;
+  }
+
+  function audioDoTerco(misterio) {
+    // a faixa de audio do conjunto (ex.: "Mistérios Gozosos")
+    var nome = misterio || (tercoDeHoje() || {}).misterio;
+    if (!nome) return null;
+    var alvo = nome.toLowerCase();
     var achados = E.faixas.filter(function (f) {
       return (f.titulo || '').toLowerCase().indexOf(alvo) >= 0;
     });
@@ -833,7 +892,7 @@
       }
       TERCO.timer = { alvo: Date.now() + TERCO_MIN * 60000 };
       gravarTerco(); renderTerco();
-      // comeca a tocar a audio do misterio do dia (se ela estiver na biblioteca)
+      // comeca a tocar a audio do misterio selecionado (se estiver na biblioteca)
       var f = audioDoTerco();
       if (f) { tocarLista([f], 0); }
     };
@@ -853,10 +912,15 @@
       if (!b) return;
       var i = parseInt(b.getAttribute('data-dez'), 10);
       var hj = hoje();
-      var f = (TERCO.feitas[hj] || []).slice();
-      var j = f.indexOf(i);
-      if (j >= 0) f.splice(j, 1); else f.push(i);
-      TERCO.feitas[hj] = f;
+      marcarFeita(hj, misterioSel(), i);
+      gravarTerco(); renderTerco();
+    };
+    // chips: escolher qual conjunto rezar (o do dia vem marcado)
+    var ms = $('tercoMisterios');
+    if (ms) ms.onclick = function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-mist]') : null;
+      if (!b) return;
+      TERCO.sel = b.getAttribute('data-mist') || '';
       gravarTerco(); renderTerco();
     };
     // o app troca de view por conta propria: redesenha o terco depois da troca
@@ -1027,7 +1091,10 @@
 
   function nomePlaylist(f) {
     var p = E.playlistMap[f.playlist];
-    return p ? p.nome : (f.pasta || '');
+    if (!p) return f.pasta || '';
+    // nome curto: sem o prefixo do assunto ("Empreendedorismo — Gestao de Loja"
+    // vira "Gestao de Loja") — o assunto ja e o grupo
+    return p.nome_curto || p.nome;
   }
 
   function pintarAgoraTocando(f) {

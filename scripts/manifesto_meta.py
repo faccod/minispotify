@@ -118,6 +118,23 @@ def disponiveis_release(repo="faccod/minispotify", tag="v1"):
     return ids
 
 
+ASSUNTOS = ("IA", "Tributario", "Empreendedorismo", "Dia a dia")
+
+
+def nome_curto(nome):
+    """'Empreendedorismo \u2014 Gestao de Loja' -> 'Gestao de Loja'.
+
+    No app o assunto ja e o grupo (IA, Tributario...), entao o nome da
+    playlist nao precisa repetir o prefixo: a lista fica curta e legivel.
+    """
+    nome = nome or ""
+    for a in ASSUNTOS:
+        pref = a + " \u2014 "
+        if nome.startswith(pref):
+            return nome[len(pref):].strip()
+    return nome
+
+
 def gerar_manifesto(meta=None, saida=SAIDA, disponiveis=None):
     """Monta dados/playlist.json no MESMO formato do gerar_manifesto.py.
 
@@ -151,6 +168,7 @@ def gerar_manifesto(meta=None, saida=SAIDA, disponiveis=None):
         playlists.append({
             "id": chave,
             "nome": nome,
+            "nome_curto": nome_curto(nome),
             "capa": fs[0].get("playlist_capa") or fs[0].get("capa", ""),
             "cor": fs[0].get("cor") or CORES[i % len(CORES)],
             "origem": fs[0].get("origem", "minha"),
