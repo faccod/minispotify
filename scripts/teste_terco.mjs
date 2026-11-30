@@ -50,7 +50,12 @@ async function main() {
     if (abriu.chipHoje === 1) ok('conjunto do dia marcado'); else fail('marcados: ' + abriu.chipHoje);
     if (abriu.chipSel === 1) ok('um conjunto selecionado'); else fail('selecionados: ' + abriu.chipSel);
     if (abriu.oracoes >= 4) ok(abriu.oracoes + ' oracoes para ler'); else fail('oracoes: ' + abriu.oracoes);
-    if (/^22:00$/.test(abriu.relogio)) ok('relogio comeca em 22:00'); else fail('relogio: ' + abriu.relogio);
+    // o relogio acompanha o AUDIO do conjunto escolhido (o arquivo completo do
+    // canal dura 21-24 min — o Spotify corta). Antes era um fixo de 22:00.
+    const mm2 = /^(\d+):(\d\d)$/.exec(abriu.relogio);
+    const seg = mm2 ? (+mm2[1]) * 60 + (+mm2[2]) : 0;
+    if (seg >= 19 * 60 && seg <= 25 * 60) ok('relogio comeca no tempo do audio: ' + abriu.relogio);
+    else fail('relogio: ' + abriu.relogio);
     if (abriu.toolbarOculto) ok('toolbar de musicas escondida na view do terco'); else fail('toolbar nao escondeu');
 
     // marca a 1a dezena
@@ -77,7 +82,7 @@ async function main() {
       return { relogio: document.getElementById('tercoRelogio').textContent, timer: f.timer };`);
     console.log('  -> ' + JSON.stringify(comecou));
     if (comecou.timer && comecou.timer.alvo) ok('cronometro rodando (guardado no aparelho)'); else fail('cronometro nao ligou');
-    if (comecou.relogio !== '22:00') ok('relogio contando: ' + comecou.relogio); else fail('relogio parado');
+    if (comecou.relogio !== abriu.relogio) ok('relogio contando: ' + comecou.relogio); else fail('relogio parado');
 
     // conclui o dia
     const concluiu = await cdp.avaliar(`
