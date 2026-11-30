@@ -67,7 +67,7 @@ async function main() {
         salvas: salvas,
       };`);
     console.log('  -> ' + JSON.stringify(marcada));
-    if (marcada.feita && (marcada.salvas || []).length === 1) ok('dezena marcada e guardada no aparelho'); else fail('dezena nao marcou');
+    if (marcada.feita && (marcada.salvas || 0) === 1) ok('dezena marcada e guardada no aparelho'); else fail('dezena nao marcou: ' + JSON.stringify(marcada));
 
     // comeca o cronometro
     const comecou = await cdp.avaliar(`

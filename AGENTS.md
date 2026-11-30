@@ -40,13 +40,32 @@ errado**: ele quer a musica DELE, nao a da loja. A biblioteca agora vem do
   `--remover <id>`) · `python scripts\sincronizar.py --forcar` ·
   `python scripts\publicar.py` (**nunca** `--force`).
 
-### A lateral (reorganizada 29/11)
+### A lateral (reorganizada 29/11, nomes curtos em 30/11)
 
 `Música` (Todas · Favoritas · Vistas · Rádio) · `Estudo` (Trilhas de estudo) ·
 `Fé` (Terço do dia) · `Conta` (Conectar Spotify · Ajustes). As 14 trilhas
-**não** ficam na lista lateral — a view de estudo **agrupa as 30 aulas por
-trilha, na ordem do ciclo** (IA → Tributário → Empreendedorismo → Dia a dia).
+**não** ficam na lista lateral — a view de estudo agrupa as 30 aulas em
+**2 níveis: assunto > trilha** (IA → Tributário → Empreendedorismo → Dia a dia).
 A lateral lista só as playlists do Matheus (hoje: TERÇO DIÁRIO).
+
+**Nome curto:** o `manifesto_meta.py` gera `nome_curto` (tira o prefixo do
+assunto: “Empreendedorismo — Gestao de Loja” → “Gestao de Loja”). O app usa
+`nome_curto` na lateral, nos grupos e na coluna “pasta”. O `nome` completo
+continua no manifesto (e no backup).
+
+### O terço (30/11) — os 4 mistérios, não só o do dia
+
+`dados/terco.json`:
+- `conjuntos`: os **4** (Gozosos · Dolorosos · Luminosos · Gloriosos) com as
+  5 dezenas de cada.
+- `semana`: dia → `{misterio, decena}` — **tradição católica**:
+  Gloriosos = domingo · Gozosos = segunda e sábado · Dolorosos = terça e sexta ·
+  Luminosos = quarta e quinta.
+- O card mostra **4 pílulas** (`#tercoMisterios`); a do dia tem a classe `hoje`
+  e a escolhida `sel`. Trocar de conjunto troca as 5 dezenas e o **áudio**
+  (`audioDoTerco(misterio)` acha a faixa pelo nome).
+- As marcas ficam em `TERCO.feitas[dia][misterio]` (o formato antigo, lista
+  solta, é migrado na leitura).
 
 ### 🩺 Diagnóstico (29/11) — pra diagnosticar iPhone sem o aparelho
 
