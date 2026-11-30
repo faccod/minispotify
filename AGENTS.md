@@ -126,6 +126,35 @@ não expõe formato de vídeo) — use a storyboard.
 - As marcas ficam em `TERCO.feitas[dia][misterio]` (o formato antigo, lista
   solta, é migrado na leitura).
 
+#### De onde vem o áudio do terço (30/11) — e por que ele é mais longo
+
+O **Spotify não entrega áudio**: a Web API só devolve metadados do episódio
+(`GET /episodes/{id}`) e, no máximo, uma prévia de 30 s — que nem aparece na
+página de embed. Não há endpoint de download.
+
+Então o áudio vem da **origem pública do podcast** (canal da *Comunidade
+Católica VIDA NOVA* no YouTube), pelo `scripts/baixar_terco.py`. O ID do
+Spotify é a **âncora**: é o mesmo episódio, reeditado pela Spotify.
+
+| Mistério | ID (Spotify = YouTube no app) | Spotify | Arquivo no app |
+|---|---|---|---|
+| Gozosos | `40C4mdMyDVINKK9UsEj53E` | 19:06 | **21:21** |
+| Dolorosos | `0l8aI9AUHqqMyQirmjD1t9` | 19:00 | **23:29** |
+| Gloriosos | `7tLB6nDKAUvdeO49VUIYws` | 18:58 | **23:47** |
+| Luminosos | `2eXumY32jtqsMFR4zgwasK` | 19:00 | **23:47** |
+
+**A diferença é a abertura e o encerramento** (confirmado nos quadros do
+vídeo): o YouTube abre com o cartaz "Mistérios Gozosos" + a oração de
+introdução e fecha com o aviso defamilia + o créditos; a Spotify corta
+isso. O miolo — a reza — é o mesmo.
+
+⚠️ **Por isso a duração do catálogo tem que ser a do ARQUIVO, não a do
+Spotify.** `scripts/duracao_real.py` lê a duração real com `ffprobe` em
+`audio/<id>.mp3`, e `sincronizar.py` usa essa valor no lugar do que veio da
+API (vale para o CI também — `audio/` está no repo). O relógio do card do
+terço (`tercoTotal()`) segue a duração do áudio em vez do fixo de 22 min, e o
+botão "Ouvir" toca o conjunto **escolhido** na pílula (antes tocava o do dia).
+
 ### 🩺 Diagnóstico (29/11) — pra diagnosticar iPhone sem o aparelho
 
 **Ajustes → "Rodar diagnóstico"** (`rodarDiagnostico()` em `app.js`) imprime:
