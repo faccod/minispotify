@@ -53,6 +53,61 @@ assunto: “Empreendedorismo — Gestao de Loja” → “Gestao de Loja”). O 
 `nome_curto` na lateral, nos grupos e na coluna “pasta”. O `nome` completo
 continua no manifesto (e no backup).
 
+### ⚠️ Regra de curadoria (30/11, pedido do Matheus)
+
+**NÃO** pegar vídeo de YouTube **onde o conteúdo está na imagem** (slide, tela
+gravada, quadro, screencast de sistema, curso). **SIM**: **podcast/conversa** —
+o conteúdo está na fala.
+
+> Motivo dito por ele: *"teve algumas coisas que como estavam na imagem não se
+> capta"*.
+
+Como reconhecer **sem abrir o vídeo** (heurística de curadoria):
+- título/canal com cara de **episódio de conversa**: “podcast”, “cast”,
+  “entrevista”, “episódio”, “conversa”, “#NN”, “com fulano”;
+- **2+ interlocutores** e o assunto não depende de tela;
+- **evitar**: “tutorial”, “passo a passo”, “como configurar”, “how to file”,
+  “how to use”, canal de curso, screencast de sistema.
+
+O acervo antigo (30 aulas de 29/11) era quase todo **slide/tela** (ex.: “File
+the Annual Declaration for MEI”, “Yasmin K. B. S. | Gestão & Produtividade”).
+**Em 30/11 foram trocadas** (ok do Matheus) por **45 episódios de podcast**,
+em `dados/trilhas-origem-podcast.json` — 9 trilhas, 14 h.
+
+#### Como conferir se o conteúdo está na fala (sem abrir o vídeo)
+
+O truque é a **storyboard**: o YouTube monta uma grade de quadros do próprio
+vídeo e o yt-dlp baixa só ela (~600 KB, sem baixar o vídeo).
+
+```python
+yt-dlp -f sb0 --no-playlist -o sb_<id>.%(ext)s <url>   # -> .mhtml
+```
+
+As URLs dos quadros estão em `Content-location:` dentro do `.mhtml` (são
+`image/webp`). Baixá-las e abrir os quadros mostra a cena: **slide/tabela/
+tela** = fora; **pessoa falando / mesa de podcast** = dentro.
+
+Foi assim que 5 caíram na curadoria de 30/11: Prof. Quintino (tabela de
+tributos desenhada), Samuel M. Basso (tela com nota fiscal), Caue Oliveira
+(passo a passo), TEDx Daniela Brandi e Cortella (palco com slide).
+⚠️ O `--download-sections` **não** funciona nesses vídeos (o cliente padrão
+não expõe formato de vídeo) — use a storyboard.
+
+#### Ferramentas da curadoria
+
+- `scripts/trilhas.py --origem <arquivo>` — baixa a curadoria de um arquivo
+  **diferente** do oficial (`dados/trilhas-origem.json`), sem sobrescrever
+  nenhum dos dois. Com `videos: [ids]` escolhe o **episódio exato**.
+- `scripts/otimizar_audio.py` — gera `audio/<id>.mp3` a 96 kbps a partir dos
+  MP3 de 192 kbps em `trilhas/` (é o passo que o Pages precisa: o Release
+  serve `application/octet-stream` e o iPhone recusa). `--bitrate 64 --mono`
+  para voz; `--so <id>` para uma faixa só. **Não apaga o original.**
+- `scripts/capas_trilhas.py` — põe a capa (`i.ytimg.com/vi/<id>/hqdefault.jpg`)
+  em cada faixa dos catálogos.
+- Os catálogos das 30 aulas antigas foram para **`dados/trilhas-antigas/`**
+  (continuam no repo) e os MP3 de 96 kbps delas para
+  `Minispotify-reserva\audio-aulas-antigas\` (fora do repo, fora do Pages).
+
 ### O terço (30/11) — os 4 mistérios, não só o do dia
 
 `dados/terco.json`:

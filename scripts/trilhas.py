@@ -63,10 +63,17 @@ def caminho_ffmpeg():
     return shutil.which("ffmpeg") or str(FFMPEG_BIN)
 
 
-def carregar_origem():
-    if not ORIGEM.exists():
-        raise SystemExit("sem %s (a curadoria das trilhas)" % ORIGEM)
-    doc = json.loads(ORIGEM.read_text(encoding="utf-8"))
+def carregar_origem(caminho=None):
+    """Le a curadoria das trilhas.
+
+    `caminho` permite usar OUTRA curadoria sem mexer na oficial (ex.:
+    `dados/trilhas-origem-podcast.json`, a curadoria de podcast/conversa)
+    — as duas podem conviver, e a oficial nunca e sobrescrita por accident.
+    """
+    arq = Path(caminho) if caminho else ORIGEM
+    if not arq.exists():
+        raise SystemExit("sem %s (a curadoria das trilhas)" % arq)
+    doc = json.loads(arq.read_text(encoding="utf-8"))
     return doc.get("trilhas") or []
 
 
@@ -90,6 +97,41 @@ def listar(url, ytdlp, maximo=30):
             dur = 0
         itens.append({
             "id": vid,
+            "titulo": partes[1].strip(),
+            "duracao_ms": int(dur * 1000) if dur else 0,
+            "canal": partes[3].strip() if len(partes) > 3 else "",
+        })
+    return itens
+
+
+def listar_videos(ids, ytdlp):
+    """Metadados reais de videos ESPECIFICOS (curadoria por episodio).
+
+    A curadoria de podcast escolhe o episodio exato (conversa com fulano,
+    episodio #12) — nao da para pegar pelo canal, que tem 200 videos.
+    """
+    itens = []
+    for vid in ids:
+        cmd = [ytdlp, "--skip-download", "--no-warnings",
+               "--print", "%(id)s\t%(title)s\t%(duration)s\t%(uploader)s",
+               "https://www.youtube.com/watch?v=%s" % vid]
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True,
+                               encoding="utf-8", errors="replace", timeout=150)
+        except Exception:
+            continue
+        if r.returncode != 0 or not (r.stdout or "").strip():
+            print("   [nao achou] %s" % vid)
+            continue
+        partes = (r.stdout or "").strip().split("\t")
+        if len(partes) < 2:
+            continue
+        try:
+            dur = float(partes[2]) if len(partes) > 2 and partes[2] not in ("", "NA") else 0
+        except ValueError:
+            dur = 0
+        itens.append({
+            "id": partes[0].strip(),
             "titulo": partes[1].strip(),
             "duracao_ms": int(dur * 1000) if dur else 0,
             "canal": partes[3].strip() if len(partes) > 3 else "",
@@ -130,8 +172,12 @@ def main():
     for i, a in enumerate(args):
         if a == "--trilha" and i + 1 < len(args):
             alvo = args[i + 1]
+    origem = None
+    for i, a in enumerate(args):
+        if a == "--origem" and i + 1 < len(args):
+            origem = args[i + 1]
 
-    trilhas = carregar_origem()
+    trilhas = carregar_origem(origem)
     if alvo:
         trilhas = [t for t in trilhas if t.get("slug") == alvo]
     if not trilhas:
@@ -157,7 +203,10 @@ def main():
         print("== %s (%s) · %s" % (nome, assunto, t.get("url")))
 
         try:
-            itens = listar(t["url"], ytdlp, maximo=t.get("varrer", 30))
+            if t.get("videos"):
+                itens = listar_videos(t["videos"], ytdlp)
+            else:
+                itens = listar(t["url"], ytdlp, maximo=t.get("varrer", 30))
         except Exception as e:
             print("   [erro ao listar] %s" % e)
             continue
@@ -172,13 +221,21 @@ def main():
 
         # filtro de duracao: o bloco do dia e de 40 min. Short (abaixo de 2 min)
         # nao serve, e aula de 60+ min nao cabe no bloco.
-        antes = len(itens)
-        itens = [it for it in itens
-                 if not it.get("duracao_ms") or (MIN_SEG * 1000 <= it["duracao_ms"] <= MAX_SEG * 1000)]
-        pulados = antes - len(itens)
-        if pulados:
-            print("   %d item(ns) fora da faixa %d-%d min (curto ou longo demais)"
-                  % (pulados, MIN_SEG, MAX_SEG))
+        # Na curadoria por EPISODIO o filtro so avisa (a escolha foi manual).
+        if t.get("videos"):
+            for it in itens:
+                d = (it.get("duracao_ms") or 0) / 60000.0
+                if d and not (MIN_SEG / 60.0 <= d <= MAX_SEG / 60.0):
+                    print("   [aviso] %s tem %.1f min (fora do bloco de 40)"
+                          % (it["titulo"][:40], d))
+        else:
+            antes = len(itens)
+            itens = [it for it in itens
+                     if not it.get("duracao_ms") or (MIN_SEG * 1000 <= it["duracao_ms"] <= MAX_SEG * 1000)]
+            pulados = antes - len(itens)
+            if pulados:
+                print("   %d item(ns) fora da faixa %d-%d min (curto ou longo demais)"
+                      % (pulados, MIN_SEG, MAX_SEG))
 
         quantos = t.get("itens", 3) if limite is None else limite
         escolhidos = itens[:quantos]

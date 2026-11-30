@@ -1,0 +1,57 @@
+{
+ "id": "trilha:emp-loja-online",
+ "nome": "Empreendedorismo — Loja online e operacao",
+ "assunto": "Empreendedorismo",
+ "canal": "varios canais",
+ "url": "https://www.youtube.com/results?search_query=podcast+empreendedorismo",
+ "capa": "https://i.ytimg.com/vi/fSmGvYy3sS0/hqdefault.jpg",
+ "total": 4,
+ "duracao_total_ms": 5579000,
+ "atualizado_em": "2026-11-30 10:42",
+ "faixas": [
+  {
+   "id": "fSmGvYy3sS0",
+   "titulo": "como eu começaria a minha loja online em 2026",
+   "artista": "LVTALKS | Letícia Vaz",
+   "duracao_ms": 1618000,
+   "assunto": "Empreendedorismo",
+   "trilha": "Empreendedorismo — Loja online e operacao",
+   "pasta": "Empreendedorismo — Loja online e operacao",
+   "arquivo": "fSmGvYy3sS0 - LVTALKS Letícia Vaz - como eu começaria a minha loja online em 2026.mp3",
+   "capa": "https://i.ytimg.com/vi/fSmGvYy3sS0/hqdefault.jpg"
+  },
+  {
+   "id": "m2yKUKSsmac",
+   "titulo": "TERCEIRO EPISÓDIO entrevista com o empreendedor VIRGILIO - TIO MELANCIA",
+   "artista": "O Final de Uma Grande Ideia",
+   "duracao_ms": 1866000,
+   "assunto": "Empreendedorismo",
+   "trilha": "Empreendedorismo — Loja online e operacao",
+   "pasta": "Empreendedorismo — Loja online e operacao",
+   "arquivo": "m2yKUKSsmac - O Final de Uma Grande Ideia - TERCEIRO EPISÓDIO entrevista com o empreendedor VIRGILIO - T.mp3",
+   "capa": "https://i.ytimg.com/vi/m2yKUKSsmac/hqdefault.jpg"
+  },
+  {
+   "id": "gwc-m_q1R5g",
+   "titulo": "Melhor Vendedor do Brasil ensina o segredo para VENDER MUITO (ALFREDO SOARES) | PVCAST",
+   "artista": "Paulo Vieira",
+   "duracao_ms": 1128000,
+   "assunto": "Empreendedorismo",
+   "trilha": "Empreendedorismo — Loja online e operacao",
+   "pasta": "Empreendedorismo — Loja online e operacao",
+   "arquivo": "gwc-m_q1R5g - Paulo Vieira - Melhor Vendedor do Brasil ensina o segredo para VENDER MUITO.mp3",
+   "capa": "https://i.ytimg.com/vi/gwc-m_q1R5g/hqdefault.jpg"
+  },
+  {
+   "id": "KTpKUstuX2w",
+   "titulo": "COMECE Seu Negócio na Internet Desse Jeito (JOEL JOTA) | JOTA JOTA PODCAST #279",
+   "artista": "Joel Jota",
+   "duracao_ms": 967000,
+   "assunto": "Empreendedorismo",
+   "trilha": "Empreendedorismo — Loja online e operacao",
+   "pasta": "Empreendedorismo — Loja online e operacao",
+   "arquivo": "KTpKUstuX2w - Joel Jota - COMECE Seu Negócio na Internet Desse Jeito (JOEL JOTA) JOTA .mp3",
+   "capa": "https://i.ytimg.com/vi/KTpKUstuX2w/hqdefault.jpg"
+  }
+ ]
+}

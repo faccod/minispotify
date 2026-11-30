@@ -1,0 +1,68 @@
+{
+ "id": "trilha:dia-rotina-organizacao",
+ "nome": "Dia a dia — Rotina e organizacao",
+ "assunto": "Dia a dia",
+ "canal": "varios canais",
+ "url": "https://www.youtube.com/results?search_query=podcast+dia a dia",
+ "capa": "https://i.ytimg.com/vi/L9hyfmOG4RE/hqdefault.jpg",
+ "total": 5,
+ "duracao_total_ms": 4672000,
+ "atualizado_em": "2026-11-30 10:36",
+ "faixas": [
+  {
+   "id": "L9hyfmOG4RE",
+   "titulo": "Como ter uma ROTINA PRODUTIVA e PARAR de PROCRASTINAR | Eslen Delanogare + Mateus Paderes",
+   "artista": "Motivadores de Sucesso",
+   "duracao_ms": 1440000,
+   "assunto": "Dia a dia",
+   "trilha": "Dia a dia — Rotina e organizacao",
+   "pasta": "Dia a dia — Rotina e organizacao",
+   "arquivo": "L9hyfmOG4RE - Motivadores de Sucesso - Como ter uma ROTINA PRODUTIVA e PARAR de PROCRASTINAR Eslen .mp3",
+   "capa": "https://i.ytimg.com/vi/L9hyfmOG4RE/hqdefault.jpg"
+  },
+  {
+   "id": "sNgdhGoBinY",
+   "titulo": "Como Construir as BASES de uma ROTINA PRODUTIVA (Neurocientista ensina)",
+   "artista": "Motivadores de Sucesso",
+   "duracao_ms": 680000,
+   "assunto": "Dia a dia",
+   "trilha": "Dia a dia — Rotina e organizacao",
+   "pasta": "Dia a dia — Rotina e organizacao",
+   "arquivo": "sNgdhGoBinY - Motivadores de Sucesso - Como Construir as BASES de uma ROTINA PRODUTIVA (Neurocienti.mp3",
+   "capa": "https://i.ytimg.com/vi/sNgdhGoBinY/hqdefault.jpg"
+  },
+  {
+   "id": "rfU9WW2d0Lc",
+   "titulo": "SE ORGANIZE EM SILÊNCIO: 13 hábitos de ORGANIZAÇÃO que funcionam de verdade",
+   "artista": "Desfrutando a Vida",
+   "duracao_ms": 916000,
+   "assunto": "Dia a dia",
+   "trilha": "Dia a dia — Rotina e organizacao",
+   "pasta": "Dia a dia — Rotina e organizacao",
+   "arquivo": "rfU9WW2d0Lc - Desfrutando a Vida - SE ORGANIZE EM SILÊNCIO 13 hábitos de ORGANIZAÇÃO que func.mp3",
+   "capa": "https://i.ytimg.com/vi/rfU9WW2d0Lc/hqdefault.jpg"
+  },
+  {
+   "id": "v36ugYYYzh0",
+   "titulo": "PARE DE SER PREGUIÇOSA!! Hábitos que me fizeram parar de me sentir *cansada e cumprir minhas *metas",
+   "artista": "nicolecarolinn",
+   "duracao_ms": 826000,
+   "assunto": "Dia a dia",
+   "trilha": "Dia a dia — Rotina e organizacao",
+   "pasta": "Dia a dia — Rotina e organizacao",
+   "arquivo": "v36ugYYYzh0 - nicolecarolinn - PARE DE SER PREGUIÇOSA!! Hábitos que me fizeram parar de me .mp3",
+   "capa": "https://i.ytimg.com/vi/v36ugYYYzh0/hqdefault.jpg"
+  },
+  {
+   "id": "PzUZsoyMXuY",
+   "titulo": "Gestão de tempo e planejamento",
+   "artista": "Gabriela Affonso",
+   "duracao_ms": 810000,
+   "assunto": "Dia a dia",
+   "trilha": "Dia a dia — Rotina e organizacao",
+   "pasta": "Dia a dia — Rotina e organizacao",
+   "arquivo": "PzUZsoyMXuY - Gabriela Affonso - Gestão de tempo e planejamento.mp3",
+   "capa": "https://i.ytimg.com/vi/PzUZsoyMXuY/hqdefault.jpg"
+  }
+ ]
+}

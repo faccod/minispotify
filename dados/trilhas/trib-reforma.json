@@ -1,0 +1,68 @@
+{
+ "id": "trilha:trib-reforma",
+ "nome": "Tributario — Reforma tributaria (CBS/IBS)",
+ "assunto": "Tributario",
+ "canal": "varios canais",
+ "url": "https://www.youtube.com/results?search_query=podcast+tributario",
+ "capa": "https://i.ytimg.com/vi/B-H1226gWhg/hqdefault.jpg",
+ "total": 5,
+ "duracao_total_ms": 4601000,
+ "atualizado_em": "2026-11-30 10:29",
+ "faixas": [
+  {
+   "id": "B-H1226gWhg",
+   "titulo": "Reforma tributária: o que muda no seu bolso? Entenda o IBS, a CBS e o Imposto Seletivo",
+   "artista": "Ubaldo Explica!",
+   "duracao_ms": 219000,
+   "assunto": "Tributario",
+   "trilha": "Tributario — Reforma tributaria (CBS/IBS)",
+   "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+   "arquivo": "B-H1226gWhg - Ubaldo Explica! - Reforma tributária o que muda no seu bolso Entenda o IBS, a .mp3",
+   "capa": "https://i.ytimg.com/vi/B-H1226gWhg/hqdefault.jpg"
+  },
+  {
+   "id": "4Ty4SkvDRp8",
+   "titulo": "Reforma Tributária no Agro: O que muda para o Produtor Rural com CBS e IBS | André Passos na CNN",
+   "artista": "Passos e Sticca Advogados Associados",
+   "duracao_ms": 538000,
+   "assunto": "Tributario",
+   "trilha": "Tributario — Reforma tributaria (CBS/IBS)",
+   "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+   "arquivo": "4Ty4SkvDRp8 - Passos e Sticca Advogados Associados - Reforma Tributária no Agro O que muda para o Produtor Rural .mp3",
+   "capa": "https://i.ytimg.com/vi/4Ty4SkvDRp8/hqdefault.jpg"
+  },
+  {
+   "id": "ZbHBR1oDByc",
+   "titulo": "PME NEWS Podcast #98 - A Reforma Tributária e os Desafios Contábeis para as Empresas",
+   "artista": "PME NEWS",
+   "duracao_ms": 613000,
+   "assunto": "Tributario",
+   "trilha": "Tributario — Reforma tributaria (CBS/IBS)",
+   "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+   "arquivo": "ZbHBR1oDByc - PME NEWS - PME NEWS Podcast #98 - A Reforma Tributária e os Desafios Co.mp3",
+   "capa": "https://i.ytimg.com/vi/ZbHBR1oDByc/hqdefault.jpg"
+  },
+  {
+   "id": "rYjnoIqHYwM",
+   "titulo": "#106. O papel do contador na Reforma Tributária - Ativa Day",
+   "artista": "Tributário ao pé do ouvido",
+   "duracao_ms": 1075000,
+   "assunto": "Tributario",
+   "trilha": "Tributario — Reforma tributaria (CBS/IBS)",
+   "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+   "arquivo": "rYjnoIqHYwM - Tributário ao pé do ouvido - #106. O papel do contador na Reforma Tributária - Ativa Day.mp3",
+   "capa": "https://i.ytimg.com/vi/rYjnoIqHYwM/hqdefault.jpg"
+  },
+  {
+   "id": "_NEmKUBQIVc",
+   "titulo": "SCI TALKS - EP.177: FISCAL - Perguntas e Respostas Reforma Tributária",
+   "artista": "SCI Sistemas",
+   "duracao_ms": 2156000,
+   "assunto": "Tributario",
+   "trilha": "Tributario — Reforma tributaria (CBS/IBS)",
+   "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+   "arquivo": "_NEmKUBQIVc - SCI Sistemas - SCI TALKS - EP.177 FISCAL - Perguntas e Respostas Reforma Tr.mp3",
+   "capa": "https://i.ytimg.com/vi/_NEmKUBQIVc/hqdefault.jpg"
+  }
+ ]
+}

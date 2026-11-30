@@ -1,0 +1,68 @@
+{
+ "id": "trilha:trib-negocios",
+ "nome": "Tributario — Negocios, MEI e pro-labore",
+ "assunto": "Tributario",
+ "canal": "varios canais",
+ "url": "https://www.youtube.com/results?search_query=podcast+tributario",
+ "capa": "https://i.ytimg.com/vi/wWhxxKlZ3qU/hqdefault.jpg",
+ "total": 5,
+ "duracao_total_ms": 5406000,
+ "atualizado_em": "2026-11-30 10:31",
+ "faixas": [
+  {
+   "id": "wWhxxKlZ3qU",
+   "titulo": "ENTREVISTA | MEI, impostos e escala 6x1: contadora explica os desafios dos empresários",
+   "artista": "Portal PaNoRaMa",
+   "duracao_ms": 1860000,
+   "assunto": "Tributario",
+   "trilha": "Tributario — Negocios, MEI e pro-labore",
+   "pasta": "Tributario — Negocios, MEI e pro-labore",
+   "arquivo": "wWhxxKlZ3qU - Portal PaNoRaMa - ENTREVISTA MEI, impostos e escala 6x1 contadora explica os d.mp3",
+   "capa": "https://i.ytimg.com/vi/wWhxxKlZ3qU/hqdefault.jpg"
+  },
+  {
+   "id": "e28L4gzBBcw",
+   "titulo": "🚨A sonegação no Brasil acaba em 2027",
+   "artista": "Investidor Sardinha l Raul Sena",
+   "duracao_ms": 1443000,
+   "assunto": "Tributario",
+   "trilha": "Tributario — Negocios, MEI e pro-labore",
+   "pasta": "Tributario — Negocios, MEI e pro-labore",
+   "arquivo": "e28L4gzBBcw - Investidor Sardinha l Raul Sena - 🚨A sonegação no Brasil acaba em 2027.mp3",
+   "capa": "https://i.ytimg.com/vi/e28L4gzBBcw/hqdefault.jpg"
+  },
+  {
+   "id": "MoW8zCgjBws",
+   "titulo": "Não contrate um contador ou software! | Tributação na Bolsa de Valores",
+   "artista": "Contadora da Bolsa",
+   "duracao_ms": 553000,
+   "assunto": "Tributario",
+   "trilha": "Tributario — Negocios, MEI e pro-labore",
+   "pasta": "Tributario — Negocios, MEI e pro-labore",
+   "arquivo": "MoW8zCgjBws - Contadora da Bolsa - Não contrate um contador ou software! Tributação na Bolsa de.mp3",
+   "capa": "https://i.ytimg.com/vi/MoW8zCgjBws/hqdefault.jpg"
+  },
+  {
+   "id": "fVWVYzJhvBk",
+   "titulo": "Me Conta Já! #06 — Pró-labore: o que é, quanto pagar e como afeta seus impostos | Podcast",
+   "artista": "Contajá",
+   "duracao_ms": 690000,
+   "assunto": "Tributario",
+   "trilha": "Tributario — Negocios, MEI e pro-labore",
+   "pasta": "Tributario — Negocios, MEI e pro-labore",
+   "arquivo": "fVWVYzJhvBk - Contajá - Me Conta Já! #06 — Pró-labore o que é, quanto pagar e como a.mp3",
+   "capa": "https://i.ytimg.com/vi/fVWVYzJhvBk/hqdefault.jpg"
+  },
+  {
+   "id": "ioTpp96wU8E",
+   "titulo": "Público Alvo - Podcast do Mei #3",
+   "artista": "Fórmula do MEI",
+   "duracao_ms": 860000,
+   "assunto": "Tributario",
+   "trilha": "Tributario — Negocios, MEI e pro-labore",
+   "pasta": "Tributario — Negocios, MEI e pro-labore",
+   "arquivo": "ioTpp96wU8E - Fórmula do MEI - Público Alvo - Podcast do Mei #3.mp3",
+   "capa": "https://i.ytimg.com/vi/ioTpp96wU8E/hqdefault.jpg"
+  }
+ ]
+}

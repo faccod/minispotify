@@ -41,8 +41,13 @@ Na lateral → **"Trilhas de estudo"**. O card **FOCO DE HOJE** traz:
 - 🔥 **sequência de dias seguidos**
 - botão **"✔ Concluí"** → marca o dia e sobe a sequência
 
-Cada bloco: 1 aula principal (25–30 min) + 1 aula curta (10–15 min).
+Cada bloco: 1 episódio principal (25–35 min) + 1 mais curto (10–15 min).
 Quase tudo está em português.
+
+> **O conteúdo é podcast de conversa** (entrevista, P&R, mesa de podcast) —
+> escolhido pra você **ouvir**, não pra assistir: nada de aula com slide ou
+> tela gravada. São **45 episódios em 9 trilhas** (30/11), do jeito que a
+> regra do conteúdo na fala manda.
 
 ---
 

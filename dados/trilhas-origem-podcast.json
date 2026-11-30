@@ -1,0 +1,150 @@
+{
+ "_nota": "Curadoria de ESTUDO em PODCAST/CONVERSA (Matheus, 30/11/2026): nada de aula com slide ou tela — o conteudo precisa estar na fala. Escolha do episodio exato (campo 'videos'), 5 a 40 min. O campo 'assunto' precisa bater EXATO com CICLO_ASSUNTOS do app.js: IA | Tributario | Empreendedorismo | Dia a dia.",
+ "_fonte": "Validado com yt-dlp em 30/11/2026 (metadados reais de cada episodio).",
+ "trilhas": [
+  {
+   "slug": "ia-conversas",
+   "nome": "IA — Conversas e entrevistas",
+   "assunto": "IA",
+   "canal": "varios canais",
+   "url": "https://www.youtube.com/results?search_query=podcast+ia",
+   "videos": [
+    "vO9Z5zXSnhk",
+    "GnO0d6vlE_U",
+    "ICPDe0uAYiM",
+    "PVrpk9eAqQs",
+    "I0j09uxxQcg"
+   ],
+   "itens": 5,
+   "por_que": "Conversa de verdade (podcast/entrevista): o assunto esta na fala, nao na imagem."
+  },
+  {
+   "slug": "ia-trabalho-negocios",
+   "nome": "IA — Impacto no trabalho e nos negocios",
+   "assunto": "IA",
+   "canal": "varios canais",
+   "url": "https://www.youtube.com/results?search_query=podcast+ia",
+   "videos": [
+    "IsoMGkR0pJU",
+    "LHBde3Xi3pE",
+    "kFAzB0pTf10",
+    "hAM7SF-sE_4"
+   ],
+   "itens": 4,
+   "por_que": "IA aplicada: profissoes, advocacia e devs — o impacto pratico no dia a dia."
+  },
+  {
+   "slug": "trib-declarar-ir",
+   "nome": "Tributario — Declarar IR (com contadores)",
+   "assunto": "Tributario",
+   "canal": "varios canais",
+   "url": "https://www.youtube.com/results?search_query=podcast+tributario",
+   "videos": [
+    "vH5bKn0aVFs",
+    "D4vyB5XynZ0",
+    "sAfkeV94Bkk",
+    "CRxhsvuS3Hw",
+    "WqoRJyq_aeQ",
+    "BGabvARDZ_w",
+    "7ivh2rnRRdo",
+    "RT6P8T_OQO4",
+    "Z6LLTG9Jfjc"
+   ],
+   "itens": 9,
+   "por_que": "Entrevistas e perguntas e respostas com contadores de verdade."
+  },
+  {
+   "slug": "trib-reforma",
+   "nome": "Tributario — Reforma tributaria (CBS/IBS)",
+   "assunto": "Tributario",
+   "canal": "varios canais",
+   "url": "https://www.youtube.com/results?search_query=podcast+tributario",
+   "videos": [
+    "B-H1226gWhg",
+    "4Ty4SkvDRp8",
+    "ZbHBR1oDByc",
+    "rYjnoIqHYwM",
+    "_NEmKUBQIVc"
+   ],
+   "itens": 5,
+   "por_que": "O que muda com a reforma: IBS, CBS, IVA dual e imposto seletivo."
+  },
+  {
+   "slug": "trib-negocios",
+   "nome": "Tributario — Negocios, MEI e pro-labore",
+   "assunto": "Tributario",
+   "canal": "varios canais",
+   "url": "https://www.youtube.com/results?search_query=podcast+tributario",
+   "videos": [
+    "wWhxxKlZ3qU",
+    "e28L4gzBBcw",
+    "MoW8zCgjBws",
+    "fVWVYzJhvBk",
+    "ioTpp96wU8E"
+   ],
+   "itens": 5,
+   "por_que": "Imposto para quem tem negocio: MEI, marketplace, nota e pro-labore."
+  },
+  {
+   "slug": "emp-vendas-shopee",
+   "nome": "Empreendedorismo — Vendas e Shopee",
+   "assunto": "Empreendedorismo",
+   "canal": "varios canais",
+   "url": "https://www.youtube.com/results?search_query=podcast+empreendedorismo",
+   "videos": [
+    "7lJwhX4tdlA",
+    "B-yK-6oCriQ",
+    "1M5UgO7-ets",
+    "9s_AjDNs7ME"
+   ],
+   "itens": 4,
+   "por_que": "Podcasts de quem vende: Shopee, Mercado Livre e objecao."
+  },
+  {
+   "slug": "emp-loja-online",
+   "nome": "Empreendedorismo — Loja online e operacao",
+   "assunto": "Empreendedorismo",
+   "canal": "varios canais",
+   "url": "https://www.youtube.com/results?search_query=podcast+empreendedorismo",
+   "videos": [
+    "fSmGvYy3sS0",
+    "m2yKUKSsmac",
+    "gwc-m_q1R5g",
+    "KTpKUstuX2w"
+   ],
+   "itens": 4,
+   "por_que": "Como montar e rodar uma loja online, do zero."
+  },
+  {
+   "slug": "dia-rotina-organizacao",
+   "nome": "Dia a dia — Rotina e organizacao",
+   "assunto": "Dia a dia",
+   "canal": "varios canais",
+   "url": "https://www.youtube.com/results?search_query=podcast+dia a dia",
+   "videos": [
+    "L9hyfmOG4RE",
+    "sNgdhGoBinY",
+    "rfU9WW2d0Lc",
+    "v36ugYYYzh0",
+    "PzUZsoyMXuY"
+   ],
+   "itens": 5,
+   "por_que": "Habitos e rotina: como nao se perder no dia a dia."
+  },
+  {
+   "slug": "dia-tempo-mentalidade",
+   "nome": "Dia a dia — Tempo, foco e dinheiro",
+   "assunto": "Dia a dia",
+   "canal": "varios canais",
+   "url": "https://www.youtube.com/results?search_query=podcast+dia a dia",
+   "videos": [
+    "2mLUahgS3Ds",
+    "bJ2gMq-HzZY",
+    "f9lGKKj-My8",
+    "hGzUz6cv6CU"
+   ],
+   "itens": 4,
+   "por_que": "Tempo, produtividade e a mentalidade do dinheiro."
+  }
+ ]
+}

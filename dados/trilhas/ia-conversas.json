@@ -1,0 +1,68 @@
+{
+ "id": "trilha:ia-conversas",
+ "nome": "IA — Conversas e entrevistas",
+ "assunto": "IA",
+ "canal": "varios canais",
+ "url": "https://www.youtube.com/results?search_query=podcast+ia",
+ "capa": "https://i.ytimg.com/vi/vO9Z5zXSnhk/hqdefault.jpg",
+ "total": 5,
+ "duracao_total_ms": 6892000,
+ "atualizado_em": "2026-11-30 10:40",
+ "faixas": [
+  {
+   "id": "vO9Z5zXSnhk",
+   "titulo": "VOCÊ USOU O CHATGPT ERRADO ESSE TEMPO TODO... [com SERGIO SACANI E BRENO MASI]",
+   "artista": "Talk Flow",
+   "duracao_ms": 997000,
+   "assunto": "IA",
+   "trilha": "IA — Conversas e entrevistas",
+   "pasta": "IA — Conversas e entrevistas",
+   "arquivo": "vO9Z5zXSnhk - Talk Flow - VOCÊ USOU O CHATGPT ERRADO ESSE TEMPO TODO... [com SERGIO SA.mp3",
+   "capa": "https://i.ytimg.com/vi/vO9Z5zXSnhk/hqdefault.jpg"
+  },
+  {
+   "id": "GnO0d6vlE_U",
+   "titulo": "A IA vai mesmo roubar nossos empregos? | Podcast",
+   "artista": "DW Brasil",
+   "duracao_ms": 1102000,
+   "assunto": "IA",
+   "trilha": "IA — Conversas e entrevistas",
+   "pasta": "IA — Conversas e entrevistas",
+   "arquivo": "GnO0d6vlE_U - DW Brasil - A IA vai mesmo roubar nossos empregos Podcast.mp3",
+   "capa": "https://i.ytimg.com/vi/GnO0d6vlE_U/hqdefault.jpg"
+  },
+  {
+   "id": "ICPDe0uAYiM",
+   "titulo": "Brasileiro que ajudou a criar o ChatGPT; quanto ganham os CEOs das big techs | BUSINESS - 20/05/2023",
+   "artista": "Jovem Pan News",
+   "duracao_ms": 1858000,
+   "assunto": "IA",
+   "trilha": "IA — Conversas e entrevistas",
+   "pasta": "IA — Conversas e entrevistas",
+   "arquivo": "ICPDe0uAYiM - Jovem Pan News - Brasileiro que ajudou a criar o ChatGPT; quanto ganham os CE.mp3",
+   "capa": "https://i.ytimg.com/vi/ICPDe0uAYiM/hqdefault.jpg"
+  },
+  {
+   "id": "PVrpk9eAqQs",
+   "titulo": "Hipster Talks #2: Por que a maioria dos projetos de IA fracassa? | Oracle & Alura",
+   "artista": "Alura",
+   "duracao_ms": 1965000,
+   "assunto": "IA",
+   "trilha": "IA — Conversas e entrevistas",
+   "pasta": "IA — Conversas e entrevistas",
+   "arquivo": "PVrpk9eAqQs - Alura - Hipster Talks #2 Por que a maioria dos projetos de IA fracas.mp3",
+   "capa": "https://i.ytimg.com/vi/PVrpk9eAqQs/hqdefault.jpg"
+  },
+  {
+   "id": "I0j09uxxQcg",
+   "titulo": "Como a IA Pode Eliminar Suas Tarefas Repetitivas (e Aumentar sua Produtividade!)",
+   "artista": "Cortes do Play Up Podcast",
+   "duracao_ms": 970000,
+   "assunto": "IA",
+   "trilha": "IA — Conversas e entrevistas",
+   "pasta": "IA — Conversas e entrevistas",
+   "arquivo": "I0j09uxxQcg - Cortes do Play Up Podcast - Como a IA Pode Eliminar Suas Tarefas Repetitivas (e Aumentar.mp3",
+   "capa": "https://i.ytimg.com/vi/I0j09uxxQcg/hqdefault.jpg"
+  }
+ ]
+}

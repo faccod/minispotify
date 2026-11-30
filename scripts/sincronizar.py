@@ -343,6 +343,16 @@ def mesclar_trilhas(meta):
             nome_arq = f.get("arquivo") or ("%s - %s - %s.mp3" % (
                 f["id"], bs.sanejar(f.get("artista", ""), 45), bs.sanejar(f.get("titulo", ""), 60)))
             local = RAIZ / "trilhas" / pasta / nome_arq
+            # o que o app BAIXA e o do Pages (audio/, 96 kbps) — o original de
+            # 192 kbps fica so no disco. O "bytes" do catalogo tem que ser o do
+            # arquivo servido, senao o app anuncia um tamanho que nao e o real.
+            servido = RAIZ / "audio" / ("%s.mp3" % f["id"])
+            if servido.exists():
+                tamanho = servido.stat().st_size
+                bitrate = 96
+            else:
+                tamanho = local.stat().st_size if local.exists() else 0
+                bitrate = 192
             mm.upsert(meta, {
                 "id": f["id"],
                 "spotify_id": None,
@@ -353,8 +363,8 @@ def mesclar_trilhas(meta):
                 "titulo": f.get("titulo", ""),
                 "artista": f.get("artista", ""),
                 "duracao": round((f.get("duracao_ms") or 0) / 1000, 1),
-                "codec": "mp3", "canais": 2, "bitrate": 192,
-                "bytes": local.stat().st_size if local.exists() else 0,
+                "codec": "mp3", "canais": 2, "bitrate": bitrate,
+                "bytes": tamanho,
                 "arquivo_origem": "%s/%s" % (pasta, nome_arq),
                 "playlist": "trilha:%s" % pasta,
                 "playlist_nome": pasta,

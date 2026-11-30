@@ -1,0 +1,57 @@
+{
+ "id": "trilha:emp-vendas-shopee",
+ "nome": "Empreendedorismo — Vendas e Shopee",
+ "assunto": "Empreendedorismo",
+ "canal": "varios canais",
+ "url": "https://www.youtube.com/results?search_query=podcast+empreendedorismo",
+ "capa": "https://i.ytimg.com/vi/7lJwhX4tdlA/hqdefault.jpg",
+ "total": 4,
+ "duracao_total_ms": 3746000,
+ "atualizado_em": "2026-11-30 10:32",
+ "faixas": [
+  {
+   "id": "7lJwhX4tdlA",
+   "titulo": "#PodCast - Venda+Cast - Ep06 - O que Esperar da Shopee no Brasil? Vale a pena entrar no Shopee?",
+   "artista": "Thiago Sarraf - Especialista em E-commerce",
+   "duracao_ms": 979000,
+   "assunto": "Empreendedorismo",
+   "trilha": "Empreendedorismo — Vendas e Shopee",
+   "pasta": "Empreendedorismo — Vendas e Shopee",
+   "arquivo": "7lJwhX4tdlA - Thiago Sarraf - Especialista em E-commerce - #PodCast - Venda+Cast - Ep06 - O que Esperar da Shopee no Br.mp3",
+   "capa": "https://i.ytimg.com/vi/7lJwhX4tdlA/hqdefault.jpg"
+  },
+  {
+   "id": "B-yK-6oCriQ",
+   "titulo": "VENDER NA SHOPEE E MERCADO LIVRE VALE A PENA?!",
+   "artista": "Gêmeos Investem Podcast",
+   "duracao_ms": 1091000,
+   "assunto": "Empreendedorismo",
+   "trilha": "Empreendedorismo — Vendas e Shopee",
+   "pasta": "Empreendedorismo — Vendas e Shopee",
+   "arquivo": "B-yK-6oCriQ - Gêmeos Investem Podcast - VENDER NA SHOPEE E MERCADO LIVRE VALE A PENA!.mp3",
+   "capa": "https://i.ytimg.com/vi/B-yK-6oCriQ/hqdefault.jpg"
+  },
+  {
+   "id": "1M5UgO7-ets",
+   "titulo": "PODSHIPPING | A VERDADE POR TRÁS DO SUCESSO NA SHOPEE | GUILHERME CIRILO #EP001",
+   "artista": "3 Cliques",
+   "duracao_ms": 707000,
+   "assunto": "Empreendedorismo",
+   "trilha": "Empreendedorismo — Vendas e Shopee",
+   "pasta": "Empreendedorismo — Vendas e Shopee",
+   "arquivo": "1M5UgO7-ets - 3 Cliques - PODSHIPPING A VERDADE POR TRÁS DO SUCESSO NA SHOPEE GUILHERM.mp3",
+   "capa": "https://i.ytimg.com/vi/1M5UgO7-ets/hqdefault.jpg"
+  },
+  {
+   "id": "9s_AjDNs7ME",
+   "titulo": "5 Dicas de Como FATUREI Meus PRIMEIROS 10 MIL NA SHOPEE /Começando do ZERO",
+   "artista": "Tainara Rita",
+   "duracao_ms": 969000,
+   "assunto": "Empreendedorismo",
+   "trilha": "Empreendedorismo — Vendas e Shopee",
+   "pasta": "Empreendedorismo — Vendas e Shopee",
+   "arquivo": "9s_AjDNs7ME - Tainara Rita - 5 Dicas de Como FATUREI Meus PRIMEIROS 10 MIL NA SHOPEE Come.mp3",
+   "capa": "https://i.ytimg.com/vi/9s_AjDNs7ME/hqdefault.jpg"
+  }
+ ]
+}

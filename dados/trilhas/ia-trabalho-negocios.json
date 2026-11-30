@@ -1,0 +1,57 @@
+{
+ "id": "trilha:ia-trabalho-negocios",
+ "nome": "IA — Impacto no trabalho e nos negocios",
+ "assunto": "IA",
+ "canal": "varios canais",
+ "url": "https://www.youtube.com/results?search_query=podcast+ia",
+ "capa": "https://i.ytimg.com/vi/IsoMGkR0pJU/hqdefault.jpg",
+ "total": 4,
+ "duracao_total_ms": 4458000,
+ "atualizado_em": "2026-11-30 10:41",
+ "faixas": [
+  {
+   "id": "IsoMGkR0pJU",
+   "titulo": "Microsoft: IA pode eliminar profissões, mas criar novas oportunidades, diz CEO | É NEGÓCIO",
+   "artista": "CNN Brasil",
+   "duracao_ms": 500000,
+   "assunto": "IA",
+   "trilha": "IA — Impacto no trabalho e nos negocios",
+   "pasta": "IA — Impacto no trabalho e nos negocios",
+   "arquivo": "IsoMGkR0pJU - CNN Brasil - Microsoft IA pode eliminar profissões, mas criar novas oport.mp3",
+   "capa": "https://i.ytimg.com/vi/IsoMGkR0pJU/hqdefault.jpg"
+  },
+  {
+   "id": "LHBde3Xi3pE",
+   "titulo": "O futuro dos advogados na era da inteligência artificial, segundo o CEO da Enter",
+   "artista": "InvestNews BR",
+   "duracao_ms": 1302000,
+   "assunto": "IA",
+   "trilha": "IA — Impacto no trabalho e nos negocios",
+   "pasta": "IA — Impacto no trabalho e nos negocios",
+   "arquivo": "LHBde3Xi3pE - InvestNews BR - O futuro dos advogados na era da inteligência artificial, se.mp3",
+   "capa": "https://i.ytimg.com/vi/LHBde3Xi3pE/hqdefault.jpg"
+  },
+  {
+   "id": "kFAzB0pTf10",
+   "titulo": "IA para devs: O que aprender em 2026 sem cair no hype",
+   "artista": "Diolinux Labs",
+   "duracao_ms": 938000,
+   "assunto": "IA",
+   "trilha": "IA — Impacto no trabalho e nos negocios",
+   "pasta": "IA — Impacto no trabalho e nos negocios",
+   "arquivo": "kFAzB0pTf10 - Diolinux Labs - IA para devs O que aprender em 2026 sem cair no hype.mp3",
+   "capa": "https://i.ytimg.com/vi/kFAzB0pTf10/hqdefault.jpg"
+  },
+  {
+   "id": "hAM7SF-sE_4",
+   "titulo": "Especialista em segurança de IA: em 2030 restarão apenas cinco empregos|O Alerta de Roman Yampolskiy",
+   "artista": "Sérgio Sacani Cortes",
+   "duracao_ms": 1718000,
+   "assunto": "IA",
+   "trilha": "IA — Impacto no trabalho e nos negocios",
+   "pasta": "IA — Impacto no trabalho e nos negocios",
+   "arquivo": "hAM7SF-sE_4 - Sérgio Sacani Cortes - Especialista em segurança de IA em 2030 restarão apenas cinc.mp3",
+   "capa": "https://i.ytimg.com/vi/hAM7SF-sE_4/hqdefault.jpg"
+  }
+ ]
+}

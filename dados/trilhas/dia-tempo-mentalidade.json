@@ -1,0 +1,57 @@
+{
+ "id": "trilha:dia-tempo-mentalidade",
+ "nome": "Dia a dia — Tempo, foco e dinheiro",
+ "assunto": "Dia a dia",
+ "canal": "varios canais",
+ "url": "https://www.youtube.com/results?search_query=podcast+dia a dia",
+ "capa": "https://i.ytimg.com/vi/2mLUahgS3Ds/hqdefault.jpg",
+ "total": 4,
+ "duracao_total_ms": 3951000,
+ "atualizado_em": "2026-11-30 10:38",
+ "faixas": [
+  {
+   "id": "2mLUahgS3Ds",
+   "titulo": "PSICÓLOGO: PARE DE DESPERDIÇAR TEMPO | Lutz Podcast",
+   "artista": "Cortes do Lutz [OFICIAL]",
+   "duracao_ms": 561000,
+   "assunto": "Dia a dia",
+   "trilha": "Dia a dia — Tempo, foco e dinheiro",
+   "pasta": "Dia a dia — Tempo, foco e dinheiro",
+   "arquivo": "2mLUahgS3Ds - Cortes do Lutz [OFICIAL] - PSICÓLOGO PARE DE DESPERDIÇAR TEMPO Lutz Podcast.mp3",
+   "capa": "https://i.ytimg.com/vi/2mLUahgS3Ds/hqdefault.jpg"
+  },
+  {
+   "id": "bJ2gMq-HzZY",
+   "titulo": "a DICA INFÁLIVEL para GERENCIAR O  SEU TEMPO (com Paulo Muzy) | PODCAST do MHM",
+   "artista": "Cortes do MHM",
+   "duracao_ms": 423000,
+   "assunto": "Dia a dia",
+   "trilha": "Dia a dia — Tempo, foco e dinheiro",
+   "pasta": "Dia a dia — Tempo, foco e dinheiro",
+   "arquivo": "bJ2gMq-HzZY - Cortes do MHM - a DICA INFÁLIVEL para GERENCIAR O SEU TEMPO (com Paulo Muzy).mp3",
+   "capa": "https://i.ytimg.com/vi/bJ2gMq-HzZY/hqdefault.jpg"
+  },
+  {
+   "id": "f9lGKKj-My8",
+   "titulo": "ORGANIZAÇÃO X PRODUTIVIDADE DO TRABALHO",
+   "artista": "Holiste Psiquiatria",
+   "duracao_ms": 1583000,
+   "assunto": "Dia a dia",
+   "trilha": "Dia a dia — Tempo, foco e dinheiro",
+   "pasta": "Dia a dia — Tempo, foco e dinheiro",
+   "arquivo": "f9lGKKj-My8 - Holiste Psiquiatria - ORGANIZAÇÃO X PRODUTIVIDADE DO TRABALHO.mp3",
+   "capa": "https://i.ytimg.com/vi/f9lGKKj-My8/hqdefault.jpg"
+  },
+  {
+   "id": "hGzUz6cv6CU",
+   "titulo": "3 LIÇÕES SOBRE DINHEIRO | A Psicologia Financeira de Morgan Housel",
+   "artista": "Bruno Perini - Você MAIS Rico",
+   "duracao_ms": 1384000,
+   "assunto": "Dia a dia",
+   "trilha": "Dia a dia — Tempo, foco e dinheiro",
+   "pasta": "Dia a dia — Tempo, foco e dinheiro",
+   "arquivo": "hGzUz6cv6CU - Bruno Perini - Você MAIS Rico - 3 LIÇÕES SOBRE DINHEIRO A Psicologia Financeira de Morgan Ho.mp3",
+   "capa": "https://i.ytimg.com/vi/hGzUz6cv6CU/hqdefault.jpg"
+  }
+ ]
+}
