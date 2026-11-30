@@ -492,6 +492,8 @@
   function tempoTotal(l) {
     var s = l.reduce(function (a, f) { return a + (f.duracao || 0); }, 0);
     var h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60);
+    // 13h 59m59s arredonda pra 60min -> vira 14h (nao "13h 60min")
+    if (m === 60) { h += 1; m = 0; }
     return h ? h + 'h ' + m + 'min' : m + ' min';
   }
 

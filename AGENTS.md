@@ -17,16 +17,20 @@ errado**: ele quer a musica DELE, nao a da loja. A biblioteca agora vem do
 **Spotify dele** (importada sem login). A pasta da loja continua disponivel
 (`--incluir-loja`), mas **nao e o padrao**.
 
-## Estado atual (29/11/2026 07:15)
+## Estado atual (30/11/2026 11:15)
 
 - **PUBLICADO**: repo `faccod/minispotify` (publico) + Pages em
   `https://faccod.github.io/minispotify/` · Release `v1` com **140 arquivos /
-  1,22 GB** de MP3.
-- **Acervo**: **34 faixas / 16 playlists** = **30 aulas de estudo** (14 trilhas,
-  4 assuntos) + **4 áudios do terço**. Todas com capa.
-- **Testes**: `scripts	este_e2e.mjs` (TUDO PASSOU no app publicado) ·
-  `scripts	este_terco.mjs` (100%) · `scripts	este_trilhas.mjs`.
-  O teste de offline faz **poll até 20 s** (antes esperava 3,5 s e dava falso
+  1,22 GB** de MP3 (reserva).
+- **Acervo do app**: **49 faixas / 10 playlists** = **45 episodios de podcast**
+  de estudo (9 trilhas, 4 assuntos, 14 h) + **4 audios do terco**. Todas com capa.
+- **Audio no Pages**: `audio/` com **49 arquivos / 640 MB** (96 kbps) — as 45
+  trilhas novas + os 4 do terco. Os 30 MP3 das aulas antigas sairam do repo
+  (estao na reserva e no Release) para o site nao estourar o limite de ~1 GB.
+- **Testes**: `scripts\teste_e2e.mjs` (TUDO PASSOU no app publicado) ·
+  `scripts\teste_terco.mjs` (100%) · `scripts\teste_trilhas.mjs` (TUDO PASSOU
+  30/11 com as 45 faixas novas).
+  O teste de offline faz **poll ate 20 s** (antes esperava 3,5 s e dava falso
   negativo quando a rede oscilava).
 
 ### O modelo mudou (28/11 23h): música entra POR LINK
@@ -43,8 +47,8 @@ errado**: ele quer a musica DELE, nao a da loja. A biblioteca agora vem do
 ### A lateral (reorganizada 29/11, nomes curtos em 30/11)
 
 `Música` (Todas · Favoritas · Vistas · Rádio) · `Estudo` (Trilhas de estudo) ·
-`Fé` (Terço do dia) · `Conta` (Conectar Spotify · Ajustes). As 14 trilhas
-**não** ficam na lista lateral — a view de estudo agrupa as 30 aulas em
+`Fé` (Terço do dia) · `Conta` (Conectar Spotify · Ajustes). As 9 trilhas
+**não** ficam na lista lateral — a view de estudo agrupa as 45 episodes em
 **2 níveis: assunto > trilha** (IA → Tributário → Empreendedorismo → Dia a dia).
 A lateral lista só as playlists do Matheus (hoje: TERÇO DIÁRIO).
 
