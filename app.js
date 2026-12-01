@@ -41,6 +41,8 @@
     idx: -1,
     radio: [],
     foco: { dias: {}, sequencia: 0, ultimoDia: '', vistos: [], timer: null },
+    // estudo: quais podcasts JA OUVI (id -> data) + o filtro da lista
+    estudo: { vistos: {}, filtro: 'todos' },
     carregando: true,
     erro: '',
     ultimoErro: ''   // ultimo erro de audio (vai no diagnostico)
@@ -127,6 +129,7 @@
 
     carregarConfig();
     carregarFoco();
+    carregarEstudo();
     ligarEventos();
     carregarBiblioteca();
     setInterval(tiqueFoco, 1000);
@@ -153,7 +156,11 @@
   function ligarEventos() {
     el.nav.addEventListener('click', function (ev) {
       var b = ev.target.closest('.nav-item');
-      if (b && b.dataset.view) trocarView(b.dataset.view);
+      if (b && b.dataset.view) {
+        trocarView(b.dataset.view);
+        // no celular o menu lateral cobre a tela: fecha ao navegar
+        if (el.sidebar.classList.contains('aberto')) fecharMenu();
+      }
     });
     el.listaPlaylists.addEventListener('click', function (ev) {
       var b = ev.target.closest('.nav-item');
@@ -225,10 +232,19 @@
     audio.addEventListener('error', function () { falhou(); });
 
     el.lista.addEventListener('click', function (ev) {
+      var filtro = ev.target.closest('[data-filtro]');
+      if (filtro) {
+        E.estudo.filtro = filtro.dataset.filtro || 'todos';
+        gravarEstudo();
+        renderLista();
+        renderHero();
+        return;
+      }
       var acao = ev.target.closest('[data-acao]');
       if (acao) {
         if (acao.dataset.acao === 'fav') alternarFav(acao.dataset.id);
         else if (acao.dataset.acao === 'fila') addFila(acao.dataset.id);
+        else if (acao.dataset.acao === 'ouvido') marcarOuvido(acao.dataset.id);
         else if (acao.dataset.acao === 'offline') baixarOffline(E.faixasPorId[acao.dataset.id]);
         else if (acao.dataset.acao === 'spotify' && window.Spotify) window.Spotify.tocarNaSpotify(acao.dataset.uri);
         return;
@@ -465,10 +481,14 @@
     } else if (E.view === 'trilhas') {
       var ts = faixasTrilha();
       var assuntos = assuntosPresentes(ts);
+      var ouv = quantidadeOuvidos(ts);
+      var peso = ts.reduce(function (a, f) { return a + (f.bytes || 0); }, 0);
       el.heroTipo.textContent = 'ESTUDO';
       el.heroTitulo.textContent = 'Trilhas de estudo';
       el.heroSub.textContent = ts.length
-        ? (ts.length + ' aulas · ' + tempoTotal(ts) + ' · ' + assuntos.length + ' assuntos · 40 min/dia')
+        ? (ts.length + ' podcasts · ' + tempoTotal(ts) + ' · ' + (peso / 1048576).toFixed(0) + ' MB · ' +
+           assuntos.length + ' assuntos · ' +
+           (ouv ? ouv + ' de ' + ts.length + ' já escutados' : 'nenhum escutado ainda') + ' · 40 min/dia')
         : 'Conteudo de estudo (IA, tributacao, empreendedorismo, dia a dia) — ainda nao baixado';
       aplicarCapa(el.heroCapa, '', '#9b7ff0');
     } else {
@@ -491,6 +511,10 @@
 
   function tempoTotal(l) {
     var s = l.reduce(function (a, f) { return a + (f.duracao || 0); }, 0);
+    return tempoTotalDe(s);
+  }
+
+  function tempoTotalDe(s) {
     var h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60);
     // 13h 59m59s arredonda pra 60min -> vira 14h (nao "13h 60min")
     if (m === 60) { h += 1; m = 0; }
@@ -500,7 +524,7 @@
   function renderLista() {
     if (E.view === 'radio') return renderRadio();
     if (E.view === 'spotify') return renderSpotify();
-    var l = listaAtual();
+    var l = filtroEstudo();
     el.vazio.hidden = l.length > 0;
     if (!l.length) {
       el.vazio.querySelector('p').textContent = E.busca ? 'Nada encontrado' : 'Lista vazia';
@@ -509,12 +533,29 @@
       return;
     }
     var html = '';
-    // na view de estudo, agrupa as aulas por playlist (14 trilhas) - senao
-    // vira uma lista solta de 30 itens sem contexto
+    // na view de estudo, agrupa as aulas por playlist (9 trilhas) - senao
+    // vira uma lista solta de 45 itens sem contexto
     var agruparPl = (E.view === 'trilhas');
     var grupoAtual = '';
     var grupoAssunto = '';
     var ordem = [];
+    // dimensao de cada trilha (quantos, quanto tempo, quanto pesa, quantos ouvi)
+    var dim = {};
+    if (agruparPl) {
+      for (var q = 0; q < l.length; q++) {
+        var g = nomePlaylist(l[q]);
+        var d = dim[g] || (dim[g] = { n: 0, dur: 0, bytes: 0, ouvido: 0 });
+        d.n++;
+        d.dur += (l[q].duracao || 0);
+        d.bytes += (l[q].bytes || 0);
+        if (E.estudo.vistos[l[q].id]) d.ouvido++;
+      }
+      html += '<div class="estudo-filtros">' +
+        '<button class="efil' + (E.estudo.filtro === 'todos' ? ' on' : '') + '" data-filtro="todos">Todos</button>' +
+        '<button class="efil' + (E.estudo.filtro === 'falta' ? ' on' : '') + '" data-filtro="falta">Falta ouvir</button>' +
+        '<button class="efil' + (E.estudo.filtro === 'ouvidos' ? ' on' : '') + '" data-filtro="ouvidos">Já ouvi</button>' +
+        '</div>';
+    }
     for (var j = 0; j < l.length; j++) ordem.push(j);
     if (agruparPl) {
       // na ordem do ciclo de estudos (IA, Tributario, Empreendedorismo, Dia a dia)
@@ -544,23 +585,82 @@
         }
         if (nomePl !== grupoAtual) {         // cabecalho da TRILHA
           grupoAtual = nomePl;
-          html += '<div class="l-grupo l-grupo-playlist">' + esc(nomePl) + '</div>';
+          var dd = dim[nomePl] || { n: 0, dur: 0, bytes: 0, ouvido: 0 };
+          var capaPl = (f.capa || '') ? '<img class="l-grupo-capa" src="' + esc(f.capa) + '" alt="" loading="lazy">' : '';
+          html += '<div class="l-grupo l-grupo-playlist">' + capaPl +
+            '<span class="l-grupo-nome">' + esc(nomePl) + '</span> ' +
+            '<span class="l-grupo-dim">' + dd.n + (dd.n === 1 ? ' episódio · ' : ' episódios · ') +
+            tempoTotalDe(dd.dur) + ' · ' + (dd.bytes / 1048576).toFixed(0) + ' MB' +
+            (dd.ouvido ? ' · ✔ ' + dd.ouvido + '/' + dd.n : '') + '</span></div>';
         }
       }
-      html += '<div class="linha' + (at ? ' atual' : '') + '" data-idx="' + i + '" data-id="' + esc(f.id) + '">' +
+      var ouvido = !!E.estudo.vistos[f.id];
+      var capaF = agruparPl
+        ? ('<div class="l-capa-box">' +
+           (f.capa ? '<img class="l-capa" src="' + esc(f.capa) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '<div class="l-capa"></div>') +
+           (ouvido ? '<span class="ouvido-sel" title="Ja ouvido">&#10003;</span>' : '') +
+           '</div>')
+        : '';
+      var dimensao = agruparPl
+        ? (f.bytes ? (f.bytes / 1048576).toFixed(1) + ' MB' : '—')
+        : esc(nomePlaylist(f));
+      html += '<div class="linha' + (at ? ' atual' : '') + (ouvido ? ' ouvido' : '') + (agruparPl ? ' estudo' : '') + '" data-idx="' + i + '" data-id="' + esc(f.id) + '">' +
         '<div class="l-ind">' + (i + 1) + '</div>' +
         '<button class="l-play" title="Tocar">&#9654;</button>' +
+        capaF +
         '<div class="l-main"><div class="l-titulo">' + esc(f.titulo) + '</div>' +
-        '<div class="l-artista">' + esc(f.artista || '—') + '</div></div>' +
-        '<div class="l-pasta">' + esc(nomePlaylist(f)) + '</div>' +
+        '<div class="l-artista">' + esc(f.artista || '—') +
+        (agruparPl && f.bytes ? '<span class="dim-mb"> · ' + (f.bytes / 1048576).toFixed(1) + ' MB</span>' : '') +
+        '</div></div>' +
+        '<div class="l-pasta">' + dimensao + '</div>' +
         '<div class="l-dur">' + (f.duracao ? mmss(f.duracao) : '—') + '</div>' +
         '<div class="l-acoes">' +
+        (agruparPl ? '<button class="l-acao ouv' + (ouvido ? ' on' : '') + '" data-acao="ouvido" data-id="' + esc(f.id) + '" title="' + (ouvido ? 'Marcar como não ouvido' : 'Marcar como ouvido') + '">&#10003;</button>' : '') +
         '<button class="l-acao' + (estaBaixado(f.id) ? ' on' : '') + '" data-acao="offline" data-id="' + esc(f.id) + '" title="Salvar pra ouvir offline">&#11015;</button>' +
         '<button class="l-acao fav' + (E.favoritos[f.id] ? ' ativa' : '') + '" data-acao="fav" data-id="' + esc(f.id) + '" title="Favorito">&#9733;</button>' +
         '<button class="l-acao" data-acao="fila" data-id="' + esc(f.id) + '" title="Tocar depois">&#43;</button>' +
         '</div></div>';
     }
     el.lista.innerHTML = html;
+  }
+
+  // ---------------------------------------------------------------- estudado (ja ouviu)
+  // O dono precisa saber quais podcasts JA OUVIU. O marcador e automatico
+  // quando o episodio termina (e pode ser ligado/desligado na mao).
+  function carregarEstudo() {
+    try {
+      var d = JSON.parse(localStorage.getItem('ms.estudo') || '{}');
+      E.estudo = { vistos: d.vistos || {}, filtro: d.filtro || 'todos' };
+    } catch (e) { E.estudo = { vistos: {}, filtro: 'todos' }; }
+  }
+
+  function gravarEstudo() {
+    try { localStorage.setItem('ms.estudo', JSON.stringify(E.estudo)); } catch (e) { /* cota cheia */ }
+  }
+
+  function marcarOuvido(id, on) {
+    if (!id) return;
+    if (on === undefined) on = !E.estudo.vistos[id];
+    if (on) E.estudo.vistos[id] = hoje(); else delete E.estudo.vistos[id];
+    gravarEstudo();
+    renderLista();
+    renderHero();
+    renderFoco();
+  }
+
+  function quantidadeOuvidos(l) {
+    var n = 0;
+    (l || []).forEach(function (f) { if (E.estudo.vistos[f.id]) n++; });
+    return n;
+  }
+
+  function filtroEstudo() {
+    var l = listaAtual();
+    if (E.view !== 'trilhas' || E.estudo.filtro === 'todos') return l;
+    return l.filter(function (f) {
+      var v = !!E.estudo.vistos[f.id];
+      return E.estudo.filtro === 'falta' ? !v : v;
+    });
   }
 
   // ---------------------------------------------------------------- foco de hoje (estudo)
@@ -613,6 +713,11 @@
     var assunto = assuntos[feitos % assuntos.length];
     var doAssunto = ts.filter(function (f) { return f.assunto === assunto; });
     var vistos = E.foco.vistos || [];
+    // primeiro o que ele ainda NAO ouviu (o foco de hoje nao repete episode)
+    var naoOuvidos = doAssunto.filter(function (f) {
+      return vistos.indexOf(f.id) < 0 && !E.estudo.vistos[f.id];
+    });
+    if (naoOuvidos.length) return naoOuvidos[0];
     var novos = doAssunto.filter(function (f) { return vistos.indexOf(f.id) < 0; });
     return novos[0] || doAssunto[0];
   }
@@ -1194,6 +1299,14 @@
   }
 
   function audioTerminou() {
+    // tocou ate o fim -> ja ouviu (so as trilhas de estudo tem marcador)
+    var t0 = E.tocadas[E.idx];
+    if (t0 && t0.origem === 'trilha' && !E.estudo.vistos[t0.id]) {
+      E.estudo.vistos[t0.id] = hoje();
+      gravarEstudo();
+      renderLista();
+      renderHero();
+    }
     if (E.cfg.repeat === 'one') { audio.currentTime = 0; audio.play(); return; }
     if (E.fila.length) {
       var prox = E.fila.shift();

@@ -264,6 +264,31 @@ input, select { font-family: inherit; }
 .linha.sp .l-ind { display: block; }
 .linha.sp:hover .l-play { display: none; }
 .linha:hover .l-acoes, .linha.atual .l-acoes { opacity: 1; }
+
+/* ===== estudo: capa, dimensao e "ja ouviu" ===== */
+.linha.estudo { grid-template-columns: 34px 44px 1fr 130px 60px 112px; }
+.linha.estudo .l-capa { width: 38px; height: 38px; border-radius: 6px; object-fit: cover; background: var(--bg-4); }
+.l-capa-box { position: relative; width: 38px; height: 38px; }
+.l-capa-box .l-capa { display: block; }
+.ouvido-sel {
+  position: absolute; right: -5px; bottom: -5px; width: 17px; height: 17px;
+  border-radius: 50%; background: var(--verde); color: #06210f;
+  font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 2px var(--bg-2);
+}
+.linha.ouvido .l-titulo { color: var(--txt-3); }
+.linha.ouvido .l-capa { opacity: .40; }
+.l-acao.ouv { opacity: .5; }
+.l-acao.ouv.on { color: var(--verde); opacity: 1; }
+.dim-mb { display: none; }
+.l-grupo-playlist { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.l-grupo-capa { width: 34px; height: 34px; border-radius: 6px; object-fit: cover; background: var(--bg-4); flex: none; }
+.l-grupo-nome { font-size: 13px; }
+.l-grupo-dim { color: var(--txt-3); font-weight: 500; font-size: 12px; }
+.estudo-filtros { display: flex; gap: 6px; margin: 0 8px 10px; flex-wrap: wrap; }
+.efil { padding: 5px 12px; border-radius: 999px; background: var(--bg-3); color: var(--txt-2); font-size: 12px; font-weight: 600; }
+.efil:hover { color: var(--txt); }
+.efil.on { background: rgba(30,215,96,.16); color: var(--verde); }
 .l-acao {
   width: 28px; height: 28px; border-radius: 50%; color: var(--txt-3);
   display: flex; align-items: center; justify-content: center; font-size: 13px;
@@ -417,6 +442,13 @@ input[type=range]::-moz-range-thumb { width: 13px; height: 13px; border-radius: 
   .toolbar { top: 57px; }
   .linha { grid-template-columns: 30px 1fr 56px 66px; }
   .l-pasta { display: none; }
+  .linha.estudo { grid-template-columns: 20px 36px 1fr 44px 96px; }
+  .linha.estudo .l-capa { width: 34px; height: 34px; }
+  .l-capa-box { width: 34px; height: 34px; }
+  .linha.estudo .l-ind { font-size: 11px; }
+  .linha .l-acoes { opacity: 1; }
+  .l-acao { width: 22px; height: 22px; font-size: 12px; }
+  .dim-mb { display: inline; }
   .barra-mobile {
     display: flex; align-items: center; gap: 10px;
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
