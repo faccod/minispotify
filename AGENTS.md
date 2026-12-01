@@ -57,6 +57,28 @@ assunto: “Empreendedorismo — Gestao de Loja” → “Gestao de Loja”). O 
 `nome_curto` na lateral, nos grupos e na coluna “pasta”. O `nome` completo
 continua no manifesto (e no backup).
 
+### A view de estudo (01/12) — capa, dimensão e “já ouviu”
+
+**O que o dono pediu (01/12):** *"preciso ter dimensão e visualização dos
+podcast e saber quais já escutei"*.
+
+| O quê | Como está |
+|---|---|
+| **Capa** | cada podcast mostra a thumbnail (o `capa` do manifesto = `i.ytimg.com/vi/<id>/hqdefault.jpg`) |
+| **Dimensão** | por podcast: **tamanho em MB** + duração · por trilha (cabeçalho): **N episódios · Xh Ymin · Z MB** · no hero: **45 podcasts · 14h 0min · 576 MB** |
+| **Já escutei** | botão ✔ na linha · **marca sozinho quando o episódio termina** (`audioTerminou`) · salvo em `localStorage['ms.estudo']` |
+| **Filtros** | `Todos` · `Falta ouvir` · `Já ouvi` (no topo da lista) |
+| **Selo** | ✔ verde em cima da capa + capa esmaecida + título apagado |
+| **Foco de hoje** | pula o que já foi ouvido (`itemDoDia()`) |
+
+⚠️ O **`bytes` do manifesto tem que ser o do arquivo servido**
+(`audio/<id>.mp3`, 96 kbps) — senão o app anuncia um tamanho que não é o real
+(`mesclar_trilhas` já faz isso; `sincronizar.py` idem para o terço).
+
+Testes: `scripts/teste_estudo.mjs` (novo — capa, dimensão, marcador, filtros,
+foco) · `scripts/capturar_estudo.mjs` (tira print desktop e celular).
+📌 No celular o menu lateral **fecha** ao navegar (era uma correção junto).
+
 ### ⚠️ Regra de curadoria (30/11, pedido do Matheus)
 
 **NÃO** pegar vídeo de YouTube **onde o conteúdo está na imagem** (slide, tela

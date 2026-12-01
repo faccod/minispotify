@@ -49,6 +49,25 @@ Quase tudo está em português.
 > tela gravada. São **45 episódios em 9 trilhas** (30/11), do jeito que a
 > regra do conteúdo na fala manda.
 
+#### 👀 Ver os podcasts e saber o que você já ouviu
+
+Na lista de estudo, cada podcast mostra a **capa**, o **tamanho em MB** e a
+duração. O cabeçalho de cada trilha diz o total: *"5 episódios · 1h 55min ·
+79 MB"*.
+
+**O botão ✔** marca o episódio como ouvido — e ele **marca sozinho quando o
+episódio termina** (você não precisa clicar em nada). O que já ouviu fica com
+o **selo verde na capa** e o título apagado.
+
+Os **3 botões no topo** filtram a lista:
+- **Todos** — tudo
+- **Falta ouvir** — só o que você ainda não ouviu
+- **Já ouvi** — só o que você já ouviu
+
+O card **FOCO DE HOJE** também **pula** o que você já ouviu, e o hero mostra o
+placar: *"45 podcasts · 14h 0min · 576 MB · 4 assuntos · 12 de 45 já
+escutados"*.
+
 ---
 
 ## 🙏 Terço do dia
