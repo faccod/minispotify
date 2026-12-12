@@ -487,6 +487,10 @@ input[type=range]::-moz-range-thumb { width: 13px; height: 13px; border-radius: 
 .lote-meta { font-size: 11px; color: #9a9aab; margin-top: 2px; overflow: hidden; }
 .lote-ok { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%; border: 1px solid #2a2a35; background: #23232d; color: #6e6e7c; font-size: 13px; cursor: pointer; }
 .lote-ok.on { background: var(--verde); color: #06240f; border-color: var(--verde); }
+/* o que ja foi ouvido muda de lugar: sai da lista e fica nesta secao */
+.lote-ouvidos { margin-top: 6px; padding-top: 12px; border-top: 1px dashed #2a2a35; }
+.lote-ouvidos-topo { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.lote-ouvidos-nome { font-size: 13px; font-weight: 800; color: #7f9d8c; }
 
 /* ---- terco do dia ---- */
 .terco { margin: 14px 0 6px; padding: 16px; border-radius: 14px; background: #14141a; border: 1px solid #26262f; }

@@ -688,20 +688,24 @@
     sec.hidden = !visivel || !itens.length;
     if (sec.hidden) return;
 
-    var ouvidos = 0;
+    // ⚠️ O QUE JA FOI OUVIDO MUDA DE LUGAR (12/12/2026): sai da lista e vai
+    // para a secao "ja escutei" no fim do card. A lista fica so com o que
+    // falta — e o que ja ouviu continua identificavel (verde, na secao).
+    var pendentes = [], jaOuvidos = [];
     for (var i = 0; i < itens.length; i++) {
-      if (E.estudo.vistos[itens[i].id]) ouvidos++;
+      if (E.estudo.vistos[itens[i].id]) jaOuvidos.push(itens[i]);
+      else pendentes.push(itens[i]);
     }
     var prog = $('loteProgresso');
     if (prog) {
-      prog.textContent = (ouvidos >= itens.length)
-        ? ('✔ ' + ouvidos + ' de ' + itens.length + ' — semana concluída')
-        : (ouvidos + ' de ' + itens.length + ' já escutei');
+      prog.textContent = (jaOuvidos.length >= itens.length)
+        ? ('✔ ' + jaOuvidos.length + ' de ' + itens.length + ' — semana concluída')
+        : (jaOuvidos.length + ' de ' + itens.length + ' já escutei');
     }
 
     // agrupa por tema (o tema que ele mandou; se nao vier, a trilha)
     var grupos = [], porTema = {};
-    itens.forEach(function (f) {
+    pendentes.forEach(function (f) {
       var tema = f.tema || nomePlaylist(f) || 'Estudos';
       if (!porTema[tema]) {
         porTema[tema] = { tema: tema, itens: [], dur: 0 };
@@ -713,39 +717,53 @@
 
     var html = '';
     grupos.forEach(function (g) {
-      var ouv = 0;
-      g.itens.forEach(function (f) { if (E.estudo.vistos[f.id]) ouv++; });
       html += '<div class="lote-tema">' +
         '<div class="lote-tema-topo">' +
           '<div class="lote-tema-nome">' + esc(g.tema) + '</div>' +
           '<div class="lote-tema-dim">' + g.itens.length + (g.itens.length === 1 ? ' episódio · ' : ' episódios · ') +
-            tempoTotalDe(g.dur) + (ouv ? ' · ✔ ' + ouv + '/' + g.itens.length : '') + '</div>' +
+            tempoTotalDe(g.dur) + '</div>' +
         '</div>' +
         '<div class="lote-itens">';
-      g.itens.forEach(function (f) {
-        var ok = !!E.estudo.vistos[f.id];
-        var vel = f.velocidade || 1;
-        var meta = [f.artista || '', f.duracao ? mmss(f.duracao) : ''].filter(Boolean).join(' · ');
-        // a velocidade economiza tempo: mostra o tempo real e o tempo com 1,25x
-        if (vel !== 1 && f.duracao) {
-          meta += ' · ⚡' + String(vel).replace('.', ',') + '× (' + mmss(f.duracao / vel) + ')';
-        }
-        html += '<div class="lote-item' + (ok ? ' ouvido' : '') + '" data-lote-id="' + esc(f.id) + '">' +
-          '<div class="lote-capa">' +
-            (f.capa ? '<img src="' + esc(f.capa) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '') +
-          '</div>' +
-          '<div class="lote-info">' +
-            '<div class="lote-titulo">' + esc(f.titulo) + '</div>' +
-            '<div class="lote-meta">' + esc(meta) + '</div>' +
-          '</div>' +
-          '<button class="lote-ok' + (ok ? ' on' : '') + '" data-lote-ouvido="' + esc(f.id) + '" title="' +
-            (ok ? 'Marcar como não ouvido' : 'Marcar como ouvido') + '">&#10003;</button>' +
-          '</div>';
-      });
+      g.itens.forEach(function (f) { html += itemLoteHtml(f, false); });
       html += '</div></div>';
     });
+
+    // a secao "ja escutei" — o que saiu da lista. O ✔ ainda funciona (clica
+    // para voltar pra lista, caso ele se tenha enganado).
+    if (jaOuvidos.length) {
+      html += '<div class="lote-ouvidos">' +
+        '<div class="lote-ouvidos-topo">' +
+          '<div class="lote-ouvidos-nome">✔ Já escutei nesta semana</div>' +
+          '<div class="lote-tema-dim">' + jaOuvidos.length +
+            (jaOuvidos.length === 1 ? ' episódio' : ' episódios') +
+            ' · clique no ✔ para voltar pra lista</div>' +
+        '</div><div class="lote-itens">';
+      jaOuvidos.forEach(function (f) { html += itemLoteHtml(f, true); });
+      html += '</div></div>';
+    }
     var cx = $('loteTemas');
     if (cx) cx.innerHTML = html;
+  }
+
+  // uma linha do card da semana (pendente ou ja ouvido)
+  function itemLoteHtml(f, ok) {
+    var vel = f.velocidade || 1;
+    var meta = [f.artista || '', f.duracao ? mmss(f.duracao) : ''].filter(Boolean).join(' · ');
+    // a velocidade economiza tempo: mostra o tempo real e o tempo com 1,25x
+    if (vel !== 1 && f.duracao) {
+      meta += ' · ⚡' + String(vel).replace('.', ',') + '× (' + mmss(f.duracao / vel) + ')';
+    }
+    return '<div class="lote-item' + (ok ? ' ouvido' : '') + '" data-lote-id="' + esc(f.id) + '">' +
+      '<div class="lote-capa">' +
+        (f.capa ? '<img src="' + esc(f.capa) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '') +
+      '</div>' +
+      '<div class="lote-info">' +
+        '<div class="lote-titulo">' + esc(f.titulo) + '</div>' +
+        '<div class="lote-meta">' + esc(meta) + '</div>' +
+      '</div>' +
+      '<button class="lote-ok' + (ok ? ' on' : '') + '" data-lote-ouvido="' + esc(f.id) + '" title="' +
+        (ok ? 'Voltar pra lista (não ouvi)' : 'Marcar como ouvido') + '">&#10003;</button>' +
+      '</div>';
   }
 
   // ---------------------------------------------------------------- estudado (ja ouviu)

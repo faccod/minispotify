@@ -46,8 +46,8 @@ Quase tudo está em português.
 
 > **O conteúdo é podcast de conversa** (entrevista, P&R, mesa de podcast) —
 > escolhido pra você **ouvir**, não pra assistir: nada de aula com slide ou
-> tela gravada. São **57 episódios em 10 trilhas** (12/12), do jeito que a
-> regra do conteúdo na fala manda.
+> tela gravada. E o app mostra **só a lista da semana** (12/12: 12 episódios em
+> 4 trilhas) — o acervo antigo fica guardado, fora do app.
 
 #### 👀 Ver os podcasts e saber o que você já ouviu
 
@@ -65,7 +65,7 @@ Os **3 botões no topo** filtram a lista:
 - **Já ouvi** — só o que você já ouviu
 
 O card **FOCO DE HOJE** também **pula** o que você já ouviu, e o hero mostra o
-placar: *"57 podcasts · 30h 25min · 460 MB · 4 assuntos · 12 de 57 já
+placar: *"12 podcasts · 10h 18min · 212 MB · 2 assuntos · 3 de 12 já
 escutados"*.
 
 ### 🗓️ A LISTA DA SEMANA (no topo da tela de estudo)
@@ -73,6 +73,11 @@ escutados"*.
 O card **LISTA DA SEMANA** é o que **você mandou pra essa semana**: separado por
 **tema**, com o **✔ de "já escutei"** em cada episódio e o progresso no cabeçalho
 (*"3 de 12 já escutei"*). Clicar no episódio toca; clicar no ✔ marca ou desmarca.
+
+**O que você já ouviu muda de lugar**: quando o episódio termina (ou você clica no
+✔), ele **sai da lista** e vai para a seção **"✔ Já escutei nesta semana"**, no
+fim do card — verde, com o ✔ ligado. Clicar no ✔ de lá traz ele de volta. Assim
+a lista mostra **só o que falta**.
 
 Os itens **longos tocam a 1,25×** (o app aplica sozinho, e mostra o tempo real
 *e* o tempo acelerado: *"1:43:57 · ⚡1,25× (1:23:10)"*). Se quiser mudar na hora,
@@ -171,8 +176,10 @@ offline e sem cota**. A sync só para de acompanhar (ela não traz de volta).
 
 - 9 faixas do acervo antigo ainda não acharam áudio equivalente no YouTube
   (2 da *Reggae* + 7 episódios de podcast da *MENTE EMPREENDEDORA*) — saíram
-  do escopo no reset de 28/11. O acervo atual tem **34 faixas** (30 aulas de
-  estudo + 4 áudios do terço) e **todas** tocam normalmente.
+  do escopo no reset de 28/11. Hoje o app mostra **só a lista da semana**
+  (12 episódios em 4 trilhas) + os **4 áudios do terço**, e **todos** tocam
+  normalmente. O acervo antigo (45 estudos) continua guardado na pasta de
+  reserva do projeto — nada foi apagado.
 - O app é **leitor**: ele não toca sua conta do Spotify dentro do app (o Web
   Playback SDK do Spotify está quebrado em Development Mode desde fev/2026).
   Por isso a música entra por download.

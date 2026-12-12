@@ -348,12 +348,32 @@ def mesclar_trilhas(meta):
 
     Sem isso, o manifesto gerado no CI (que sai do catalogo, nao da pasta)
     apagaria as trilhas da view "Trilhas de estudo".
+
+    ⚠️ 12/12/2026 — o dono: *"todos estudos antigos retirar, so deixar os que
+    mandei hoje"*. Entao o app mostra **SO o LOTE ATUAL** (dados/lote-semana.json):
+    o que nao esta no lote sai do catalogo (o audio continua no Release e na
+    reserva — nada e apagado). A curadoria completa continua em
+    dados/trilhas/*.json, entao da para trazer qualquer episode de volta
+    colocando o id no lote.
+
+    Se o lote NAO existir (ou vier vazio), o app nao fica sem nada: nesse caso
+    entra tudo (comportamento antigo).
     """
     dir_trilhas = RAIZ / "dados" / "trilhas"
     n = 0
     if not dir_trilhas.exists():
         return 0
     lote = lote_carregar()
+    itens_lote = lote["itens"] or {}
+
+    # tira do catalogo os estudos que NAO estao no lote (so a trilha e da
+    # semana que fica no app). O terco (origem "minha") nunca e tocado aqui.
+    if itens_lote:
+        for fid in list((meta.get("faixas") or {}).keys()):
+            f = meta["faixas"].get(fid) or {}
+            if f.get("origem") == "trilha" and fid not in itens_lote:
+                meta["faixas"].pop(fid, None)
+
     for arq in sorted(dir_trilhas.glob("*.json")):
         try:
             pl = json.loads(arq.read_text(encoding="utf-8"))
@@ -361,6 +381,10 @@ def mesclar_trilhas(meta):
             continue
         pasta = pl.get("nome") or arq.stem
         for f in pl.get("faixas", []):
+            # so o que esta no lote entra no app
+            extra = itens_lote.get(f["id"])
+            if itens_lote and not extra:
+                continue
             nome_arq = f.get("arquivo") or ("%s - %s - %s.mp3" % (
                 f["id"], bs.sanejar(f.get("artista", ""), 45), bs.sanejar(f.get("titulo", ""), 60)))
             local = RAIZ / "trilhas" / pasta / nome_arq
@@ -397,7 +421,6 @@ def mesclar_trilhas(meta):
                 "playlist_capa": pl.get("capa", ""),
             }
             # LOTE DA SEMANA: velocidade pedida + tema + a marca da semana
-            extra = lote["itens"].get(f["id"])
             if extra:
                 entrada["semana"] = lote["semana"]
                 if extra.get("velocidade"):

@@ -22,12 +22,14 @@ errado**: ele quer a musica DELE, nao a da loja. A biblioteca agora vem do
 - **PUBLICADO**: repo `faccod/minispotify` (publico) + Pages em
   `https://faccod.github.io/minispotify/` · Release `v1` com **140 arquivos /
   1,22 GB** de MP3 (reserva).
-- **Acervo do app**: **61 faixas / 11 playlists** = **57 episodios de podcast**
-  de estudo (10 trilhas, 4 assuntos, 30 h) + **4 audios do terco**. Todas com capa.
-- **Audio no Pages**: `audio/` com **61 arquivos / 546 MiB (573 MB)** — o **estudo a
-  48 kbps mono** (compactado em 12/12, ver "O LIMITE DE 1 GB" abaixo) + o **terço a 96
-  kbps stereo** (45 MB). Os 30 MP3 das aulas antigas sairam do repo (estao na reserva e
-  no Release) e os 96 kbps do acervo foram pra `Minispotify-reserva\audio-96k-2026-12-12\`.
+- **Acervo do app**: **16 faixas / 5 playlists** = **12 episódios do LOTE DA
+  SEMANA** (2026-W50: Reforma tributária 5 + Sobre IA 7 · 4 trilhas) + **4 audios
+  do terço**. Todas com capa.
+- **Audio no Pages**: `audio/` com **16 arquivos / 257 MiB** — o **lote da semana
+  a 48 kbps mono** (compactado em 12/12, ver "O LIMITE DE 1 GB" abaixo) + o **terço
+  a 96 kbps stereo** (45 MB). Os estudos que **não** estão no lote foram para
+  `Minispotify-reserva\audio-48k-estudos-antigos-2026-12-12\` (288 MB) — o app
+  mostra **só o lote da semana** (ver "O APP SÓ MOSTRA O LOTE ATUAL").
 - **LISTA DA SEMANA**: `dados/lote-semana.json` = **2026-W50** com **12 itens** em
   **2 temas** (Reforma tributária 5 · Sobre IA 7) — 6 com velocidade 1,25×.
 - **Testes**: `scripts\teste_lote.mjs` (card, temas, velocidades, marcador, playbackRate) ·
@@ -205,6 +207,36 @@ código”). 📌 **12/12/2026 ainda é a semana ISO 2026-W50** → os 7 entrara
 lote (o app mostra o lote mais novo) → o card ficou com **2 temas** (Reforma 5 · IA 7)
 e **12 itens**. 🐛 O `yD7ObudOHwg` deu 403 do YouTube na 1ª tentativa → **refeito** na 2ª
 (o `trilhas.py` já tenta 3 clients: padrão, `tv`, `web_safari`; se falhar, rodar de novo).
+
+### 📦 O APP SÓ MOSTRA O LOTE ATUAL (12/12/2026) — e o ouvido muda de lugar
+
+O dono: *"todos estudos antigos retirar, só deixar os que mandei hoje"* + *"depois de
+escutado mudar ele de lugar, aí não aparece aí e fica nos ouvidos"*.
+
+**1) Só o lote atual no app.** `sincronizar.py::mescar_trilhas` agora entra no
+catálogo **só o que está no lote** (`dados/lote-semana.json`); o que não está sai
+do manifesto (o app não mostra). A curadoria completa continua em
+`dados/trilhas/*.json` → **qualquer episódio volta** é só colocar o id no lote.
+- ⚠️ **Fail-open:** se o lote não existir (ou vier vazio), entra tudo — o app
+  nunca fica sem conteúdo por causa de um arquivo faltando.
+- É o **mesmo caminho do CI das 5h** → o manifesto regenerado lá fica igual.
+- O áudio dos estudos que saíram foi para
+  `Minispotify-reserva\audio-48k-estudos-antigos-2026-12-12\` (288 MB) — **nada
+  apagado**. O site caiu de 573 MB → **~258 MB** (o lote da semana + o terço).
+
+**2) O que já ouviu muda de lugar.** No card da semana (`renderLote`), o item
+ouvido **sai da lista** e vai para a seção **"✔ Já escutei nesta semana"** no fim
+do card (verde, com o ✔ ligado). O clique no ✔ traz ele de volta para a lista.
+Assim a lista mostra **só o que falta** e o que já ouviu continua identificável.
+- `renderLote` separa em `pendentes` / `jaOuvidos`; a linha virou a função
+  `itemLoteHtml(f, ok)` (usada nas duas seções).
+- O item marcado **automaticamente** (`audioTerminou` → `E.estudo.vistos`) também
+  muda de lugar — é o fluxo que ele pediu ("depois de escutado").
+- CSS: `.lote-ouvidos` / `.lote-ouvidos-topo` / `.lote-ouvidos-nome`.
+
+**Truque do manifesto:** o app só mostra faixas que **existem de verdade**
+(`disponiveis` = local ∪ `audio/` ∪ Release) — por isso o filtro do lote tem que
+vir ANTES do manifesto, e não no app.
 
 ### 🚨 O LIMITE DE 1 GB DO GITHUB PAGES (12/12/2026) — o acervo estava estourando
 

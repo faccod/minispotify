@@ -89,22 +89,30 @@ async function main() {
     if (vel.Sho2hvTQxKE === '1') ok('normal no de 11,2 min (Como uma IA funciona? - sem velocidade)');
     else fail('velocidade do Sho2hvTQxKE: ' + vel.Sho2hvTQxKE);
 
-    // marcar como ouvido
+    // marcar como ouvido -> o item MUDA DE LUGAR (sai da lista e vai para
+    // a secao "Ja escutei" no fim do card)
     const marcou = await cdp.avaliar(`
       const alvo = document.querySelector('#loteTemas .lote-item:not(.ouvido) [data-lote-ouvido]');
       const id = alvo.getAttribute('data-lote-ouvido');
       alvo.click();
       await new Promise(r => setTimeout(r, 500));
       const f = JSON.parse(localStorage.getItem('ms.estudo') || '{}');
+      const linha = document.querySelector('#loteTemas .lote-item[data-lote-id="' + id + '"]');
       return {
         id: id,
-        classe: document.querySelector('#loteTemas .lote-item[data-lote-id="' + id + '"]').className,
+        classe: linha ? linha.className : '',
+        nosOuvidos: !!(linha && linha.closest('.lote-ouvidos')),
+        secao: (document.querySelector('#loteTemas .lote-ouvidos-nome') || {}).textContent || '',
+        itensNaSecao: document.querySelectorAll('#loteTemas .lote-ouvidos .lote-item').length,
         salvo: !!(f.vistos && f.vistos[id]),
         progresso: document.getElementById('loteProgresso').textContent,
       };`);
     console.log('  -> ' + JSON.stringify(marcou));
     if (marcou.salvo) ok('marcador gravado no aparelho'); else fail('nao gravou');
     if (/ouvido/.test(marcou.classe)) ok('item fica marcado (verde)'); else fail('classe: ' + marcou.classe);
+    if (marcou.nosOuvidos) ok('item mudou de lugar: foi para "Ja escutei"'); else fail('nao mudou de lugar');
+    if (/J[aá] escutei/i.test(marcou.secao)) ok('secao "Ja escutei nesta semana" apareceu'); else fail('secao ausente: ' + marcou.secao);
+    if (marcou.itensNaSecao === 1) ok('1 item na secao de ja escutei'); else fail('itens na secao: ' + marcou.itensNaSecao);
     if (/1 de 12/.test(marcou.progresso)) ok('progresso atualizou: ' + marcou.progresso);
     else fail('progresso: ' + marcou.progresso);
 
@@ -135,17 +143,23 @@ async function main() {
     if (Math.abs(girou.rate - 1.5) < 0.01) ok('botao gira a velocidade (1,25 -> 1,5)');
     else fail('playbackRate depois do botao: ' + girou.rate);
 
-    // desmarca (deve voltar)
+    // desmarca (tem que VOLTAR pra lista)
     const desmarca = await cdp.avaliar(`
-      const alvo = document.querySelector('#loteTemas .lote-item.ouvido [data-lote-ouvido]');
+      const alvo = document.querySelector('#loteTemas .lote-ouvidos .lote-item [data-lote-ouvido]');
       if (!alvo) return { erro: 'nenhum marcado' };
       const id = alvo.getAttribute('data-lote-ouvido');
       alvo.click();
       await new Promise(r => setTimeout(r, 500));
       const f = JSON.parse(localStorage.getItem('ms.estudo') || '{}');
-      return { id: id, salvo: !!(f.vistos && f.vistos[id]), progresso: document.getElementById('loteProgresso').textContent };`);
+      const linha = document.querySelector('#loteTemas .lote-item[data-lote-id="' + id + '"]');
+      return { id: id, salvo: !!(f.vistos && f.vistos[id]),
+               voltou: !!(linha && !linha.closest('.lote-ouvidos')),
+               secaoVazia: document.querySelectorAll('#loteTemas .lote-ouvidos').length,
+               progresso: document.getElementById('loteProgresso').textContent };`);
     console.log('  -> ' + JSON.stringify(desmarca));
-    if (!desmarca.salvo) ok('desmarcou (volta a 0 de 12)'); else fail('nao desmarcou');
+    if (!desmarca.salvo) ok('desmarcou'); else fail('nao desmarcou');
+    if (desmarca.voltou) ok('voltou pra lista (0 de 12)'); else fail('nao voltou pra lista');
+    if (!desmarca.secaoVazia) ok('secao "Ja escutei" some quando nao tem nada'); else fail('secao ficou para tras');
   } finally {
     chrome.kill();
   }
