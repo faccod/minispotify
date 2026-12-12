@@ -1,6 +1,10 @@
 /* Teste do "Terço do dia" (misterio do dia, 5 dezenas, relogio, sequencia).
  *
  *   node scripts/teste_terco.mjs [https://faccod.github.io/minispotify/]
+ *
+ * Desde 12/12/2026 o audio do terco vem do canal do YOUTUBE (Comunidade
+ * Missionaria Emanuel) — um video por misterio, ~16,4 min. Antes eram os
+ * episodios do Spotify (~21 min).
  */
 import { abrirChrome, sleep } from './cdp.mjs';
 
@@ -25,7 +29,15 @@ async function main() {
       if (!b) return { erro: 'botao de menu ausente' };
       b.click();
       await new Promise(r => setTimeout(r, 900));
+      // espera o manifesto chegar: o relogio do terco so fecha quando a duracao
+      // real do audio entra no manifesto (ate la fica o 22:00 de reserva)
+      for (let i = 0; i < 30; i++) {
+        const rel = document.getElementById('tercoRelogio').textContent;
+        if (rel && rel !== '22:00') break;
+        await new Promise(r => setTimeout(r, 200));
+      }
       const card = document.getElementById('terco');
+      const chipHoje = document.querySelector('#tercoMisterios .mchip.hoje');
       return {
         erro: null,
         visivel: !!card && !card.hidden,
@@ -39,6 +51,9 @@ async function main() {
         oracoes: document.querySelectorAll('#tercoOracoes details').length,
         streak: document.getElementById('tercoStreak').textContent,
         toolbarOculto: document.getElementById('toolbar').hidden,
+        legenda: !!document.querySelector('#tercoMisterios .mchip-legenda'),
+        okNoSel: !!document.querySelector('#tercoMisterios .mchip.sel .mchip-ok'),
+        nomeHoje: chipHoje ? chipHoje.textContent.replace('hoje', '').trim() : '',
       };`);
     console.log('  -> ' + JSON.stringify(abriu));
     if (abriu.erro) fail(abriu.erro);
@@ -49,14 +64,86 @@ async function main() {
     if (abriu.chips === 4) ok('4 conjuntos na pilula (Gozosos/Dolorosos/Luminosos/Gloriosos)'); else fail('pilulas: ' + abriu.chips);
     if (abriu.chipHoje === 1) ok('conjunto do dia marcado'); else fail('marcados: ' + abriu.chipHoje);
     if (abriu.chipSel === 1) ok('um conjunto selecionado'); else fail('selecionados: ' + abriu.chipSel);
+    if (abriu.okNoSel) ok('a pílula escolhida tem o ✔ (diz o que vai tocar)'); else fail('sem ✔ na pílula escolhida');
+    if (abriu.legenda) ok('legenda explica verde = o que toca, dourado = o do dia'); else fail('legenda ausente');
     if (abriu.oracoes >= 4) ok(abriu.oracoes + ' oracoes para ler'); else fail('oracoes: ' + abriu.oracoes);
-    // o relogio acompanha o AUDIO do conjunto escolhido (o arquivo completo do
-    // canal dura 21-24 min — o Spotify corta). Antes era um fixo de 22:00.
+
+    // o misterio do dia tem que ser o da tradicao (Vaticano): dom=Gloriosos,
+    // seg=Gozosos, ter=Dolorosos, qua=Gloriosos, qui=Luminosos, sex=Dolorosos,
+    // sab=Gozosos. E o titulo do audio tem que casar com o nome do misterio.
+    const tradicao = await cdp.avaliar(`
+      const HOJE = ['Gloriosos','Gozosos','Dolorosos','Gloriosos','Luminosos','Dolorosos','Gozosos'];
+      const esperado = HOJE[new Date().getDay()];
+      const chipHoje = document.querySelector('#tercoMisterios .mchip.hoje');
+      const IDS = {Gozosos:'y0nohEWE7PI', Dolorosos:'etp-5E9f0lk', Luminosos:'kmHzPZihdvY', Gloriosos:'kcsu2e-0j2I'};
+      const limpo = (el) => el ? el.textContent.replace(/\u2713/g,'').replace('hoje','').trim() : '';
+      return {
+        esperado: esperado,
+        marcado: limpo(chipHoje),
+        id: IDS[esperado],
+      };`);
+    console.log('  -> ' + JSON.stringify(tradicao));
+    if (tradicao.marcado === tradicao.esperado) ok('mistério do dia certo: ' + tradicao.esperado);
+    else fail('dia errado: marquou ' + tradicao.marcado + ', era ' + tradicao.esperado);
+
+    // o relogio acompanha o AUDIO do conjunto escolhido (o canal, ~16,4 min)
     const mm2 = /^(\d+):(\d\d)$/.exec(abriu.relogio);
     const seg = mm2 ? (+mm2[1]) * 60 + (+mm2[2]) : 0;
-    if (seg >= 19 * 60 && seg <= 25 * 60) ok('relogio comeca no tempo do audio: ' + abriu.relogio);
+    if (seg >= 15 * 60 && seg <= 18 * 60) ok('relogio comeca no tempo do audio: ' + abriu.relogio);
     else fail('relogio: ' + abriu.relogio);
     if (abriu.toolbarOculto) ok('toolbar de musicas escondida na view do terco'); else fail('toolbar nao escondeu');
+
+    // escolher OUTRO misterio tem que ficar claro: ✔ na pílula + aviso no texto
+    const outro = await cdp.avaliar(`
+      const chips = Array.from(document.querySelectorAll('#tercoMisterios .mchip'));
+      const hoje = document.querySelector('#tercoMisterios .mchip.hoje');
+      const outro = chips.find(c => c !== hoje);
+      const limpo = (el) => el ? el.textContent.replace(/\u2713/g,'').replace('hoje','').trim() : '';
+      const nome = limpo(outro);
+      outro.click();
+      await new Promise(r => setTimeout(r, 500));
+      const sel = document.querySelector('#tercoMisterios .mchip.sel');
+      return {
+        nome: nome,
+        selecionado: limpo(sel),
+        ok: !!document.querySelector('#tercoMisterios .mchip.sel .mchip-ok'),
+        tema: document.getElementById('tercoTema').textContent,
+        titulo: document.getElementById('tercoMisterio').textContent,
+        aviso: /não é o de hoje/i.test(document.getElementById('tercoTema').textContent),
+      };`);
+    console.log('  -> ' + JSON.stringify(outro));
+    if (outro.selecionado === outro.nome) ok('ao escolher, a pílula escolhida marca (verde + ✔)');
+    else fail('selecao: ' + outro.selecionado + ' != ' + outro.nome);
+    if (outro.aviso) ok('avisa que não é o de hoje: "' + outro.tema + '"'); else fail('sem aviso: ' + outro.tema);
+    if (outro.titulo.indexOf(outro.nome) >= 0) ok('título mostra o escolhido: ' + outro.titulo); else fail('titulo: ' + outro.titulo);
+
+    // o botao "Ouvir" tem que tocar o audio do escolhido (id do YouTube)
+    const IDS2 = {Gozosos:'y0nohEWE7PI', Dolorosos:'etp-5E9f0lk', Luminosos:'kmHzPZihdvY', Gloriosos:'kcsu2e-0j2I'};
+    const tocando = await cdp.avaliar(`
+      const b = document.getElementById('btnTercoComecar');
+      const rotulo = b.textContent;
+      b.click();
+      await new Promise(r => setTimeout(r, 2500));
+      const a = document.querySelector('audio') || (window.__audio || null);
+      return {
+        rotulo: rotulo,
+        src: a ? (a.currentSrc || a.src || '') : '(sem elemento audio)',
+        relogio: document.getElementById('tercoRelogio').textContent,
+      };`);
+    console.log('  -> ' + JSON.stringify(tocando));
+    if (/Ouvir/i.test(tocando.rotulo)) ok('botão diz o que vai tocar: ' + tocando.rotulo.trim());
+    else fail('rotulo: ' + tocando.rotulo);
+    const idEsperado = IDS2[outro.nome];
+    if (idEsperado && tocando.src.indexOf(idEsperado) >= 0) ok('tocando o audio certo (' + idEsperado + ')');
+    else fail('audio: ' + tocando.src + ' (esperava ' + idEsperado + ')');
+    if (tocando.relogio !== abriu.relogio) ok('relogio contando: ' + tocando.relogio); else fail('relogio parado');
+
+    // volta para o do dia (nao deixa escolha salva no aparelho)
+    await cdp.avaliar(`
+      const hoje = document.querySelector('#tercoMisterios .mchip.hoje');
+      if (hoje) hoje.click();
+      await new Promise(r => setTimeout(r, 400));
+      return 1;`);
 
     // marca a 1a dezena
     const marcada = await cdp.avaliar(`
@@ -73,16 +160,6 @@ async function main() {
       };`);
     console.log('  -> ' + JSON.stringify(marcada));
     if (marcada.feita && (marcada.salvas || 0) === 1) ok('dezena marcada e guardada no aparelho'); else fail('dezena nao marcou: ' + JSON.stringify(marcada));
-
-    // comeca o cronometro
-    const comecou = await cdp.avaliar(`
-      document.getElementById('btnTercoComecar').click();
-      await new Promise(r => setTimeout(r, 2200));
-      const f = JSON.parse(localStorage.getItem('ms.terco') || '{}');
-      return { relogio: document.getElementById('tercoRelogio').textContent, timer: f.timer };`);
-    console.log('  -> ' + JSON.stringify(comecou));
-    if (comecou.timer && comecou.timer.alvo) ok('cronometro rodando (guardado no aparelho)'); else fail('cronometro nao ligou');
-    if (comecou.relogio !== abriu.relogio) ok('relogio contando: ' + comecou.relogio); else fail('relogio parado');
 
     // conclui o dia
     const concluiu = await cdp.avaliar(`

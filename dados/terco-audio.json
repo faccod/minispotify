@@ -1,0 +1,10 @@
+{
+ "_nota": "Audio do TERCO: um video do YouTube por mistério. Escolhido pelo dono em 12/12/2026 (canal Comunidade Missionária Emanuel). O app casa o audio pelo NOME DO MISTÉRIO no titulo (app.js::audioDoTerco) — por isso o titulo segue o padrao 'Mistérios <nome> - <quando>'. Baixar/atualizar: python scripts/terco_audio.py",
+ "artista": "Comunidade Missionária Emanuel",
+ "videos": {
+  "Gozosos": {"youtube": "y0nohEWE7PI", "titulo": "Terço | Mistérios Gozosos | Segundas-feiras e sábados"},
+  "Dolorosos": {"youtube": "etp-5E9f0lk", "titulo": "Terço | Mistérios Dolorosos | Terças e sextas-feiras"},
+  "Luminosos": {"youtube": "kmHzPZihdvY", "titulo": "Terço | Mistérios Luminosos | Quintas-feiras"},
+  "Gloriosos": {"youtube": "kcsu2e-0j2I", "titulo": "Terço | Mistérios Gloriosos | Quartas-feiras e domingos"}
+ }
+}

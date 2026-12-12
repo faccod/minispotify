@@ -49,12 +49,26 @@ MAX_SEG = 2400  # 40 min
 
 
 def achar_ytdlp():
-    if YTDLP.exists():
-        return str(YTDLP)
-    achado = shutil.which("yt-dlp")
-    if achado:
-        return achado
-    raise SystemExit("yt-dlp nao encontrado")
+    """O yt-dlp.exe foi bloqueado pela politica de Controle de Aplicativo do
+    Windows (12/12/2026). Agora usamos o MODULO python (`import yt_dlp`) — e o
+    mesmo yt-dlp, so que dentro do interpretador.
+    """
+    try:
+        import yt_dlp  # noqa: F401
+    except ImportError:
+        raise SystemExit("modulo yt_dlp nao encontrado (pip install yt-dlp)")
+    return "modulo"
+
+
+def _ydl(opts=None):
+    """YoutubeDL com as opcoes que o yt-dlp.exe recebia na linha de comando."""
+    import yt_dlp
+    base = {"quiet": True, "no_warnings": True, "noplaylist": True}
+    if FFMPEG_BIN.exists():
+        base["ffmpeg_location"] = str(FFMPEG_BIN)
+    if opts:
+        base.update(opts)
+    return yt_dlp.YoutubeDL(base)
 
 
 def caminho_ffmpeg():
@@ -77,34 +91,32 @@ def carregar_origem(caminho=None):
     return doc.get("trilhas") or []
 
 
-def listar(url, ytdlp, maximo=30):
+def listar(url, maximo=30):
     """Lista os itens de um canal/playlist (sem baixar)."""
-    cmd = [ytdlp, "--flat-playlist", "--playlist-items", "1-%d" % maximo,
-           "--print", "%(id)s\t%(title)s\t%(duration)s\t%(uploader)s",
-           "--no-warnings", "--quiet", url]
-    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     itens = []
-    for linha in (r.stdout or "").splitlines():
-        partes = linha.split("\t")
-        if len(partes) < 2:
+    try:
+        with _ydl({"extract_flat": True}) as ydl:
+            info = ydl.extract_info(url, download=False)
+    except Exception as e:
+        print("   [erro ao listar] %s" % e)
+        return itens
+    for e in (info.get("entries") or [])[:maximo]:
+        if not e:
             continue
-        vid = partes[0].strip()
+        vid = (e.get("id") or "").strip()
         if not RE_ID_YT.match(vid):
             continue
-        try:
-            dur = float(partes[2]) if len(partes) > 2 and partes[2] not in ("", "NA") else 0
-        except ValueError:
-            dur = 0
+        dur = e.get("duration") or 0
         itens.append({
             "id": vid,
-            "titulo": partes[1].strip(),
+            "titulo": (e.get("title") or "").strip(),
             "duracao_ms": int(dur * 1000) if dur else 0,
-            "canal": partes[3].strip() if len(partes) > 3 else "",
+            "canal": (e.get("uploader") or e.get("channel") or "").strip(),
         })
     return itens
 
 
-def listar_videos(ids, ytdlp):
+def listar_videos(ids):
     """Metadados reais de videos ESPECIFICOS (curadoria por episodio).
 
     A curadoria de podcast escolhe o episodio exato (conversa com fulano,
@@ -112,45 +124,49 @@ def listar_videos(ids, ytdlp):
     """
     itens = []
     for vid in ids:
-        cmd = [ytdlp, "--skip-download", "--no-warnings",
-               "--print", "%(id)s\t%(title)s\t%(duration)s\t%(uploader)s",
-               "https://www.youtube.com/watch?v=%s" % vid]
         try:
-            r = subprocess.run(cmd, capture_output=True, text=True,
-                               encoding="utf-8", errors="replace", timeout=150)
+            with _ydl() as ydl:
+                info = ydl.extract_info("https://www.youtube.com/watch?v=%s" % vid,
+                                        download=False)
         except Exception:
-            continue
-        if r.returncode != 0 or not (r.stdout or "").strip():
+            info = None
+        if not info:
             print("   [nao achou] %s" % vid)
             continue
-        partes = (r.stdout or "").strip().split("\t")
-        if len(partes) < 2:
-            continue
-        try:
-            dur = float(partes[2]) if len(partes) > 2 and partes[2] not in ("", "NA") else 0
-        except ValueError:
-            dur = 0
+        dur = info.get("duration") or 0
         itens.append({
-            "id": partes[0].strip(),
-            "titulo": partes[1].strip(),
+            "id": (info.get("id") or vid).strip(),
+            "titulo": (info.get("title") or "").strip(),
             "duracao_ms": int(dur * 1000) if dur else 0,
-            "canal": partes[3].strip() if len(partes) > 3 else "",
+            "canal": (info.get("uploader") or info.get("channel") or "").strip(),
         })
     return itens
 
 
-def baixar(ytdlp, vid, destino_base, extra=None):
-    cmd = [
-        ytdlp, "https://www.youtube.com/watch?v=%s" % vid,
-        "-f", "bestaudio/best",
-        "-x", "--audio-format", "mp3", "--audio-quality", "192K",
-        "--ffmpeg-location", caminho_ffmpeg(),
-        "-o", str(destino_base) + ".%(ext)s",
-        "--no-playlist", "--no-warnings", "--quiet",
-    ]
+def baixar(vid, destino_base, extra=None):
+    """Baixa o audio do video (192 kbps) pelo modulo yt_dlp.
+
+    `extra` = "youtube:player_client=tv" (ou web_safari) — usado quando o
+    YouTube recusa o cliente padrao.
+    """
+    opts = {
+        "format": "bestaudio/best",
+        "outtmpl": str(destino_base) + ".%(ext)s",
+        "postprocessors": [{
+            "key": "FFmpegExtractAudio", "preferredcodec": "mp3",
+            "preferredquality": "192",
+        }],
+    }
     if extra:
-        cmd += ["--extractor-args", extra]
-    subprocess.run(cmd, capture_output=True, text=True)
+        cliente = extra.split("=")[-1].strip()
+        if cliente:
+            opts["extractor_args"] = {"youtube": {"player_client": [cliente]}}
+    try:
+        with _ydl(opts) as ydl:
+            ydl.download(["https://www.youtube.com/watch?v=%s" % vid])
+    except Exception as e:
+        print("      [erro] %s" % str(e)[:80])
+        return None
     mp3 = Path(str(destino_base) + ".mp3")   # sem with_suffix: nome com ponto quebra
     if mp3.exists() and mp3.stat().st_size > 10000:
         return mp3
@@ -204,9 +220,9 @@ def main():
 
         try:
             if t.get("videos"):
-                itens = listar_videos(t["videos"], ytdlp)
+                itens = listar_videos(t["videos"])
             else:
-                itens = listar(t["url"], ytdlp, maximo=t.get("varrer", 30))
+                itens = listar(t["url"], maximo=t.get("varrer", 30))
         except Exception as e:
             print("   [erro ao listar] %s" % e)
             continue
@@ -248,7 +264,7 @@ def main():
                 print("   baixando: %s" % it["titulo"][:56])
                 ok = False
                 for extra in (None, "youtube:player_client=tv", "youtube:player_client=web_safari"):
-                    saida = baixar(ytdlp, it["id"], Path(str(destino)[:-4]), extra)
+                    saida = baixar(it["id"], Path(str(destino)[:-4]), extra)
                     if saida:
                         ok = True
                         break

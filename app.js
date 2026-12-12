@@ -421,6 +421,9 @@
     renderFoco();
     renderLista();
     renderFila();
+    // o relogio do terco depende do manifesto (a duracao real do audio) — sem
+    // este redesenhe, a tela ficava mostrando 22:00 ate o manifesto chegar
+    renderTerco();
   }
 
   function listaAtual() {
@@ -851,9 +854,29 @@
     } catch (e) { /* cota cheia */ }
   }
 
+  // quantas semanas de rodizio do terco ja passaram. A dezena de cada misterio
+  // avanca a cada semana (tradição: quem reza o terço inteiro durante a semana
+  // percorre as 5 dezenas do conjunto, uma por semana).
+  function semanasDoTerco() {
+    var hj = new Date(); hj.setHours(0, 0, 0, 0);
+    var seg = new Date(hj);
+    seg.setDate(seg.getDate() - ((seg.getDay() + 6) % 7));   // segunda desta semana
+    var jan = new Date(seg.getFullYear(), 0, 1);
+    var inicio = new Date(jan);
+    inicio.setDate(jan.getDate() - ((jan.getDay() + 6) % 7)); // segunda da 1a semana do ano
+    return Math.round((seg.getTime() - inicio.getTime()) / 86400000 / 7);
+  }
+
   function tercoDeHoje() {
     if (!TERCO.dados || !TERCO.dados.semana) return null;
-    return TERCO.dados.semana[DIAS_SEMANA[new Date().getDay()]] || null;
+    var d = TERCO.dados.semana[DIAS_SEMANA[new Date().getDay()]];
+    if (!d) return null;
+    // decena = base + (semanas x quantas vezes reza por semana) + (vez-1)
+    var w = semanasDoTerco();
+    var vs = d.vez_semana || 1;
+    var vez = d.vez || 1;
+    var dez = ((d.decena || 0) + w * vs + (vez - 1)) % 5;
+    return { misterio: d.misterio, decena: dez };
   }
 
   function renderTerco() {
@@ -881,20 +904,31 @@
     // o misterio selecionado: o do dia, ou outro que ele chose
     var sel = (TERCO.sel && conjuntos[TERCO.sel]) ? TERCO.sel : d.misterio;
     var c = conjuntos[sel] || { dezenas: [] };
-    // chips: os 4 conjuntos, marcando o do dia
+    // chips: os 4 conjuntos. VERDE = o que vai tocar; dourado = o do dia.
+    // (antes o dourado parecia mais "selecionado" que a selecao — confuso)
     var chips = '';
+    chips += '<div class="mchip-legenda">' +
+      '<span class="ml-titulo">Escolha o mistério</span>' +
+      '<span class="ml-dica"><b class="dot-verde"></b> este é o que vai tocar ' +
+      '<b class="dot-hoje"></b> HOJE = o do dia</span></div>';
     Object.keys(conjuntos).forEach(function (nome) {
       var doDia = (d.misterio === nome);
       chips += '<button class="mchip' + (doDia ? ' hoje' : '') + (nome === sel ? ' sel' : '') +
-        '" data-mist="' + esc(nome) + '">' + esc(nome) +
+        '" data-mist="' + esc(nome) + '">' +
+        (nome === sel ? '<span class="mchip-ok">&#10003;</span>' : '') +
+        esc(nome) +
         (doDia ? '<span class="mchip-hoje">hoje</span>' : '') + '</button>';
     });
     var cx = $('tercoMisterios');
     if (cx) cx.innerHTML = chips;
     $('tercoMisterio').textContent = 'Mistérios ' + sel;
-    $('tercoTema').textContent = (d.misterio === sel)
-      ? ('Hoje: ' + ((c.dezenas || [])[d.decena || 0] || ''))
-      : (c.quando || '');
+    var quando = c.quando || '';
+    if (d.misterio === sel) {
+      $('tercoTema').textContent = 'O de hoje (' + quando + ') · ' +
+        ((c.dezenas || [])[d.decena || 0] || '');
+    } else {
+      $('tercoTema').textContent = quando + ' · este não é o de hoje (' + d.misterio + ')';
+    }
     // o relogio acompanha o AUDIO do conjunto escolhido (o arquivo completo
     // dura 21-24 min; o Spotify corta). Antes era um fixo de 22 min e o
     // "tempo concluído" chegava antes da oracao acabar.
@@ -1039,8 +1073,15 @@
     if (ms) ms.onclick = function (ev) {
       var b = ev.target.closest ? ev.target.closest('[data-mist]') : null;
       if (!b) return;
-      TERCO.sel = b.getAttribute('data-mist') || '';
+      var escolhido = b.getAttribute('data-mist') || '';
+      if (escolhido === (TERCO.sel || '')) { renderTerco(); return; }
+      TERCO.sel = escolhido;
+      // se ja estava tocando, o relogio passa a contar o audio NOVO
+      if (TERCO.timer && TERCO.timer.alvo) {
+        TERCO.timer.alvo = Date.now() + tercoTotal(audioDoTerco(escolhido)) * 1000;
+      }
       gravarTerco(); renderTerco();
+      toast('🎧 Agora vai tocar: Mistérios ' + escolhido, 2500);
     };
     // o app troca de view por conta propria: redesenha o terco depois da troca
     var nav = $('nav');

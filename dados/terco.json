@@ -1,5 +1,5 @@
 {
-  "_nota": "Terço diário. Os 4 conjuntos de mistérios com suas 5 dezenas. A semana diz qual conjunto e qual dezena se reza no dia (tradição católica): Gloriosos = domingo, Gozosos = segunda e sábado, Dolorosos = terça e sexta, Luminosos = quarta e quinta.",
+  "_nota": "Terço diário. Os 4 conjuntos de mistérios com suas 5 dezenas. A semana diz qual conjunto e qual dezena se reza no dia (tradição católica, confirmada pelo Vaticano e pelos títulos dos vídeos do canal Comunidade Missionária Emanuel): Gozosos = segunda e sábado, Dolorosos = terça e sexta, Luminosos = quinta, Gloriosos = quarta e domingo. A dezena avanca a cada semana de rodizio (ver app.js::tercoDeHoje): `decena` aqui e a base, `vez` e a 1a/2a vez do misterio na semana e `vez_semana` e quantas vezes ele se reza por semana.",
   "minutos": 22,
   "oracoes": [
    {
@@ -50,7 +50,7 @@
     ]
    },
    "Luminosos": {
-    "quando": "quarta-feira e quinta-feira",
+    "quando": "quinta-feira",
     "dezenas": [
      "O Batismo de Jesus",
      "As Bodas de Cana",
@@ -60,7 +60,7 @@
     ]
    },
    "Gloriosos": {
-    "quando": "domingo",
+    "quando": "quarta-feira e domingo",
     "dezenas": [
      "A Ressurreicao do Senhor",
      "A Ascension do Senhor",
@@ -71,12 +71,12 @@
    }
   },
   "semana": {
-   "domingo": { "misterio": "Gloriosos", "decena": 0 },
-   "segunda": { "misterio": "Gozosos", "decena": 0 },
-   "terca": { "misterio": "Dolorosos", "decena": 0 },
-   "quarta": { "misterio": "Luminosos", "decena": 0 },
-   "quinta": { "misterio": "Luminosos", "decena": 3 },
-   "sexta": { "misterio": "Dolorosos", "decena": 4 },
-   "sabado": { "misterio": "Gozosos", "decena": 2 }
+   "domingo": { "misterio": "Gloriosos", "decena": 0, "vez": 2, "vez_semana": 2 },
+   "segunda": { "misterio": "Gozosos", "decena": 0, "vez": 1, "vez_semana": 2 },
+   "terca": { "misterio": "Dolorosos", "decena": 0, "vez": 1, "vez_semana": 2 },
+   "quarta": { "misterio": "Gloriosos", "decena": 0, "vez": 1, "vez_semana": 2 },
+   "quinta": { "misterio": "Luminosos", "decena": 0, "vez": 1, "vez_semana": 1 },
+   "sexta": { "misterio": "Dolorosos", "decena": 0, "vez": 2, "vez_semana": 2 },
+   "sabado": { "misterio": "Gozosos", "decena": 0, "vez": 2, "vez_semana": 2 }
   }
 }

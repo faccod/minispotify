@@ -1,4 +1,10 @@
 {
  "_nota": "Playlists ARQUIVADAS. Chave = nome EXATO da playlist no Spotify. Ao listar aqui, a playlist para de sincronizar (o audio ja esta baixado no Release), continua tocando no Mini Spotify e nao ocupa mais cota do Spotify. Para arquivar: apague a playlist no Spotify e adicione aqui o nome exato.",
- "playlists": {}
+ "playlists": {
+  "TERÇO DIÁRIO": {
+   "id": "5oFB7Xprvm7Be1LDE1KAxJ",
+   "motivo": "O audio do terco passou a vir do canal publico do YOUTUBE (Comunidade Missionaria Emanuel), nao do Spotify. A playlist do Spotify guardava os 4 episodios antigos (cortados, 19-21 min) e a sync das 5h sobrescreveria o catalogo novo. Arquivada em 12/12/2026.",
+   "em": "2026-12-12"
+  }
+ }
 }
