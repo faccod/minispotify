@@ -331,6 +331,9 @@ input, select { font-family: inherit; }
 .ctrl { position: relative; }
 .ctrl.on { position: relative; }
 .ctrl.on span { display: none; }
+/* botao de velocidade: "1x" / "1,25x" */
+#btnVel { font-size: 12px; font-weight: 800; width: 44px; border-radius: 999px; letter-spacing: -.2px; }
+#btnVel.lento { color: var(--verde); }
 
 .np-barra { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--txt-3); font-variant-numeric: tabular-nums; }
 .np-barra input, .np-volume input { flex: 1; }
@@ -464,6 +467,26 @@ input[type=range]::-moz-range-thumb { width: 13px; height: 13px; border-radius: 
   .painel { width: 100%; }
   .np-capa { max-width: 260px; margin: 0 auto; }
 }
+
+/* ---- lista da semana (os estudos que ele mandou pra consumir agora) ---- */
+.lote { margin: 14px 0 6px; padding: 16px; border-radius: 14px; background: #14141a; border: 1px solid #26262f; }
+.lote .foco-tag { color: #7fd4ff; }
+.lote-temas { display: flex; flex-direction: column; gap: 14px; }
+.lote-tema-topo { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.lote-tema-nome { font-size: 14px; font-weight: 800; color: #e9e9f2; }
+.lote-tema-dim { font-size: 11px; color: #9a9aab; }
+.lote-itens { display: flex; flex-direction: column; gap: 6px; }
+.lote-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: #1b1b23; border: 1px solid #26262f; cursor: pointer; }
+.lote-item:hover { border-color: #3a3a48; }
+.lote-item.ouvido { background: #16241c; border-color: #2f6f4a; }
+.lote-item.ouvido .lote-titulo { color: #7f9d8c; text-decoration: line-through; }
+.lote-capa { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 8px; overflow: hidden; background: #23232d; }
+.lote-capa img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lote-info { flex: 1; min-width: 0; }
+.lote-titulo { font-size: 13px; font-weight: 700; color: #e9e9f2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lote-meta { font-size: 11px; color: #9a9aab; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lote-ok { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%; border: 1px solid #2a2a35; background: #23232d; color: #6e6e7c; font-size: 13px; cursor: pointer; }
+.lote-ok.on { background: var(--verde); color: #06240f; border-color: var(--verde); }
 
 /* ---- terco do dia ---- */
 .terco { margin: 14px 0 6px; padding: 16px; border-radius: 14px; background: #14141a; border: 1px solid #26262f; }

@@ -1,0 +1,134 @@
+/* Teste da LISTA DA SEMANA (lote de estudos) + da VELOCIDADE do audio.
+ *
+ *   node scripts/teste_lote.mjs [https://faccod.github.io/minispotify/]
+ */
+import { abrirChrome, sleep } from './cdp.mjs';
+
+const URL_APP = process.argv[2] || 'https://faccod.github.io/minispotify/';
+const PORTA = 9231;
+
+const ok = (m) => console.log('  [OK] ' + m);
+const fail = (m) => { console.log('  [FALHOU] ' + m); process.exitCode = 1; };
+
+async function main() {
+  const { cdp, chrome } = await abrirChrome(URL_APP, PORTA);
+  try {
+    await cdp.avaliar(`
+      for (let i = 0; i < 40; i++) {
+        if (document.getElementById('terco')) return 1;
+        await new Promise(r => setTimeout(r, 250));
+      }
+      return -1;`);
+
+    const abriu = await cdp.avaliar(`
+      const b = document.querySelector('#nav [data-view="trilhas"]');
+      if (!b) return { erro: 'botao de menu ausente' };
+      b.click();
+      await new Promise(r => setTimeout(r, 1200));
+      const card = document.getElementById('lote');
+      const itens = Array.from(document.querySelectorAll('#loteTemas .lote-item'));
+      return {
+        erro: null,
+        visivel: !!card && !card.hidden,
+        tag: (document.querySelector('#lote .foco-tag') || {}).textContent || '',
+        progresso: (document.getElementById('loteProgresso') || {}).textContent || '',
+        temas: Array.from(document.querySelectorAll('#loteTemas .lote-tema-nome')).map(e => e.textContent),
+        dim: (document.querySelector('#loteTemas .lote-tema-dim') || {}).textContent || '',
+        itens: itens.length,
+        metas: itens.map(e => (e.querySelector('.lote-meta') || {}).textContent || ''),
+        ids: itens.map(e => e.getAttribute('data-lote-id')),
+      };`);
+    console.log('  -> ' + JSON.stringify(abriu));
+    if (abriu.erro) fail(abriu.erro);
+    if (abriu.visivel) ok('card "lista da semana" aparece'); else fail('card nao apareceu');
+    if (/LISTA DA SEMANA/i.test(abriu.tag)) ok('rotulo: ' + abriu.tag);
+    if (abriu.itens === 5) ok('5 itens do lote'); else fail('itens: ' + abriu.itens);
+    if (abriu.temas.length === 1 && /Reforma/i.test(abriu.temas[0])) ok('separado por tema: ' + abriu.temas[0]);
+    else fail('temas: ' + JSON.stringify(abriu.temas));
+    if (/5 episódios/i.test(abriu.dim)) ok('dimensao do tema: ' + abriu.dim); else fail('dim: ' + abriu.dim);
+    if (/0 de 5/.test(abriu.progresso)) ok('progresso: ' + abriu.progresso); else fail('progresso: ' + abriu.progresso);
+
+    // a velocidade de 1,25x tem que aparecer SÓ nos 3 longos
+    const vel = await cdp.avaliar(`
+      const itens = Array.from(document.querySelectorAll('#loteTemas .lote-item'));
+      const out = {};
+      itens.forEach(e => {
+        const m = (e.querySelector('.lote-meta') || {}).textContent || '';
+        out[e.getAttribute('data-lote-id')] = /1,25×/.test(m) ? '1.25' : '1';
+      });
+      return out;`);
+    console.log('  -> ' + JSON.stringify(vel));
+    if (vel.vgLk0WmKeIE === '1.25') ok('1,25x no podcast de 1h59 (Os Socios)');
+    else fail('velocidade do Os Socios: ' + vel.vgLk0WmKeIE);
+    if (vel['KoVE4c--tnU'] === '1.25') ok('1,25x no podcast de 50 min (ProdutivaMente)');
+    else fail('velocidade do ProdutivaMente: ' + vel['KoVE4c--tnU']);
+    if (vel.hwGC8HiID5k === '1.25') ok('1,25x no podcast de 61 min (Kinea)');
+    else fail('velocidade do Kinea: ' + vel.hwGC8HiID5k);
+    if (vel['q6KQefu-d04'] === '1') ok('normal no de 12,7 min (Simples Nacional)');
+    else fail('velocidade do Simples Nacional: ' + vel['q6KQefu-d04']);
+    if (vel['9aOGa3BKqik'] === '1') ok('normal no de 6,7 min (medicos)');
+    else fail('velocidade do medicos: ' + vel['9aOGa3BKqik']);
+
+    // marcar como ouvido
+    const marcou = await cdp.avaliar(`
+      const alvo = document.querySelector('#loteTemas .lote-item:not(.ouvido) [data-lote-ouvido]');
+      const id = alvo.getAttribute('data-lote-ouvido');
+      alvo.click();
+      await new Promise(r => setTimeout(r, 500));
+      const f = JSON.parse(localStorage.getItem('ms.estudo') || '{}');
+      return {
+        id: id,
+        classe: document.querySelector('#loteTemas .lote-item[data-lote-id="' + id + '"]').className,
+        salvo: !!(f.vistos && f.vistos[id]),
+        progresso: document.getElementById('loteProgresso').textContent,
+      };`);
+    console.log('  -> ' + JSON.stringify(marcou));
+    if (marcou.salvo) ok('marcador gravado no aparelho'); else fail('nao gravou');
+    if (/ouvido/.test(marcou.classe)) ok('item fica marcado (verde)'); else fail('classe: ' + marcou.classe);
+    if (/1 de 5/.test(marcou.progresso)) ok('progresso atualizou: ' + marcou.progresso);
+    else fail('progresso: ' + marcou.progresso);
+
+    // tocar um item de 1,25x -> o player tem que tocar nessa velocidade
+    const tocou = await cdp.avaliar(`
+      const item = document.querySelector('#loteTemas .lote-item[data-lote-id="vgLk0WmKeIE"]');
+      item.click();
+      await new Promise(r => setTimeout(r, 2500));
+      const a = document.querySelector('audio');
+      return {
+        src: a ? (a.currentSrc || a.src || '') : '',
+        rate: a ? a.playbackRate : 0,
+        botao: (document.getElementById('btnVel') || {}).textContent || '',
+      };`);
+    console.log('  -> ' + JSON.stringify(tocou));
+    if (tocou.src.indexOf('vgLk0WmKeIE') >= 0) ok('tocando o audio do lote: ' + tocou.src.split('/').pop());
+    else fail('src: ' + tocou.src);
+    if (Math.abs(tocou.rate - 1.25) < 0.01) ok('playbackRate = 1,25'); else fail('playbackRate: ' + tocou.rate);
+    if (/1,25/.test(tocou.botao)) ok('botao de velocidade mostra 1,25×'); else fail('botao: ' + tocou.botao);
+
+    // o botao gira a velocidade
+    const girou = await cdp.avaliar(`
+      document.getElementById('btnVel').click();
+      await new Promise(r => setTimeout(r, 400));
+      const a = document.querySelector('audio');
+      return { rate: a ? a.playbackRate : 0, botao: document.getElementById('btnVel').textContent };`);
+    console.log('  -> ' + JSON.stringify(girou));
+    if (Math.abs(girou.rate - 1.5) < 0.01) ok('botao gira a velocidade (1,25 -> 1,5)');
+    else fail('playbackRate depois do botao: ' + girou.rate);
+
+    // desmarca (deve voltar)
+    const desmarca = await cdp.avaliar(`
+      const alvo = document.querySelector('#loteTemas .lote-item.ouvido [data-lote-ouvido]');
+      if (!alvo) return { erro: 'nenhum marcado' };
+      const id = alvo.getAttribute('data-lote-ouvido');
+      alvo.click();
+      await new Promise(r => setTimeout(r, 500));
+      const f = JSON.parse(localStorage.getItem('ms.estudo') || '{}');
+      return { id: id, salvo: !!(f.vistos && f.vistos[id]), progresso: document.getElementById('loteProgresso').textContent };`);
+    console.log('  -> ' + JSON.stringify(desmarca));
+    if (!desmarca.salvo) ok('desmarcou (volta a 0 de 5)'); else fail('nao desmarcou');
+  } finally {
+    chrome.kill();
+  }
+}
+
+main().catch((e) => { console.error('FALHOU: ' + e.message); process.exit(1); });

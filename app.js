@@ -192,6 +192,8 @@
     el.btnNext.addEventListener('click', proxima);
     el.btnNextM.addEventListener('click', proxima);
     el.btnPrev.addEventListener('click', anterior);
+    var btnVel = $('btnVel');
+    if (btnVel) btnVel.addEventListener('click', girarVelocidade);
     el.btnShuf.addEventListener('click', function () { E.cfg.shuffle = !E.cfg.shuffle; atualizarBotoesModo(); gravar(); });
     el.btnRep.addEventListener('click', function () {
       E.cfg.repeat = E.cfg.repeat === 'off' ? 'all' : (E.cfg.repeat === 'all' ? 'one' : 'off');
@@ -220,6 +222,10 @@
       if (audio.duration && isFinite(audio.duration)) {
         var t = E.tocadas[E.idx];
         if (t) { t.duracao = Math.round(audio.duration * 10) / 10; }
+      }
+      // alguns navegadores resetam a velocidade quando carrega a fonte
+      if (E._atual) {
+        try { audio.playbackRate = velocidadeDaFaixa(E._atual); } catch (e) { /* ignora */ }
       }
     });
     audio.addEventListener('play', function () {
@@ -257,6 +263,22 @@
       if (idx >= 0) {
         var l = listaAtual();
         tocarLista(l, idx);
+      }
+    });
+
+    // ---- LISTA DA SEMANA: tocar o item ou marcar ja ouvido ----
+    var loteEl = $('lote');
+    if (loteEl) loteEl.addEventListener('click', function (ev) {
+      var ok = ev.target.closest('[data-lote-ouvido]');
+      if (ok) {
+        marcarOuvido(ok.dataset.loteOuvido);
+        renderLote();
+        return;
+      }
+      var it = ev.target.closest('[data-lote-id]');
+      if (it) {
+        var f = E.faixasPorId[it.dataset.loteId];
+        if (f) tocarLista([f], 0);
       }
     });
 
@@ -421,6 +443,7 @@
     renderFoco();
     renderLista();
     renderFila();
+    renderLote();
     // o relogio do terco depende do manifesto (a duracao real do audio) — sem
     // este redesenhe, a tela ficava mostrando 22:00 ate o manifesto chegar
     renderTerco();
@@ -627,6 +650,98 @@
     el.lista.innerHTML = html;
   }
 
+  // ---------------------------------------------------------------- LOTE DA SEMANA
+  // Os estudos que o dono manda para consumir na semana. Vem do manifesto:
+  // cada faixa do lote carrega `semana` (a semana do lote), `tema` (o tema
+  // que ele mandou) e `velocidade` (1.25 = tocar a 1,25x).
+  //
+  // O card fica no TOPO da view Estudo: separado por tema, com o marcador de
+  // "ja escutei" (o mesmo do estudo) e o progresso da semana. O ponto era
+  // nao perder tempo procurando "qual eu ja ouvi".
+  function semanaDoLote() {
+    var ts = faixasTrilha();
+    var maior = '';
+    for (var i = 0; i < ts.length; i++) {
+      var s = ts[i].semana || '';
+      if (s > maior) maior = s;
+    }
+    return maior;
+  }
+
+  function itensDoLote() {
+    var sem = semanaDoLote();
+    if (!sem) return [];
+    return faixasTrilha().filter(function (f) { return f.semana === sem; });
+  }
+
+  function renderLote() {
+    var sec = $('lote');
+    if (!sec) return;
+    var visivel = E.view === 'trilhas';
+    var itens = itensDoLote();
+    sec.hidden = !visivel || !itens.length;
+    if (sec.hidden) return;
+
+    var ouvidos = 0;
+    for (var i = 0; i < itens.length; i++) {
+      if (E.estudo.vistos[itens[i].id]) ouvidos++;
+    }
+    var prog = $('loteProgresso');
+    if (prog) {
+      prog.textContent = (ouvidos >= itens.length)
+        ? ('✔ ' + ouvidos + ' de ' + itens.length + ' — semana concluída')
+        : (ouvidos + ' de ' + itens.length + ' já escutei');
+    }
+
+    // agrupa por tema (o tema que ele mandou; se nao vier, a trilha)
+    var grupos = [], porTema = {};
+    itens.forEach(function (f) {
+      var tema = f.tema || nomePlaylist(f) || 'Estudos';
+      if (!porTema[tema]) {
+        porTema[tema] = { tema: tema, itens: [], dur: 0 };
+        grupos.push(porTema[tema]);
+      }
+      porTema[tema].itens.push(f);
+      porTema[tema].dur += (f.duracao || 0);
+    });
+
+    var html = '';
+    grupos.forEach(function (g) {
+      var ouv = 0;
+      g.itens.forEach(function (f) { if (E.estudo.vistos[f.id]) ouv++; });
+      html += '<div class="lote-tema">' +
+        '<div class="lote-tema-topo">' +
+          '<div class="lote-tema-nome">' + esc(g.tema) + '</div>' +
+          '<div class="lote-tema-dim">' + g.itens.length + (g.itens.length === 1 ? ' episódio · ' : ' episódios · ') +
+            tempoTotalDe(g.dur) + (ouv ? ' · ✔ ' + ouv + '/' + g.itens.length : '') + '</div>' +
+        '</div>' +
+        '<div class="lote-itens">';
+      g.itens.forEach(function (f) {
+        var ok = !!E.estudo.vistos[f.id];
+        var vel = f.velocidade || 1;
+        var meta = [f.artista || '', f.duracao ? mmss(f.duracao) : ''].filter(Boolean).join(' · ');
+        // a velocidade economiza tempo: mostra o tempo real e o tempo com 1,25x
+        if (vel !== 1 && f.duracao) {
+          meta += ' · ⚡' + String(vel).replace('.', ',') + '× (' + mmss(f.duracao / vel) + ')';
+        }
+        html += '<div class="lote-item' + (ok ? ' ouvido' : '') + '" data-lote-id="' + esc(f.id) + '">' +
+          '<div class="lote-capa">' +
+            (f.capa ? '<img src="' + esc(f.capa) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '') +
+          '</div>' +
+          '<div class="lote-info">' +
+            '<div class="lote-titulo">' + esc(f.titulo) + '</div>' +
+            '<div class="lote-meta">' + esc(meta) + '</div>' +
+          '</div>' +
+          '<button class="lote-ok' + (ok ? ' on' : '') + '" data-lote-ouvido="' + esc(f.id) + '" title="' +
+            (ok ? 'Marcar como não ouvido' : 'Marcar como ouvido') + '">&#10003;</button>' +
+          '</div>';
+      });
+      html += '</div></div>';
+    });
+    var cx = $('loteTemas');
+    if (cx) cx.innerHTML = html;
+  }
+
   // ---------------------------------------------------------------- estudado (ja ouviu)
   // O dono precisa saber quais podcasts JA OUVIU. O marcador e automatico
   // quando o episodio termina (e pode ser ligado/desligado na mao).
@@ -649,6 +764,7 @@
     renderLista();
     renderHero();
     renderFoco();
+    renderLote();
   }
 
   function quantidadeOuvidos(l) {
@@ -720,7 +836,20 @@
     var naoOuvidos = doAssunto.filter(function (f) {
       return vistos.indexOf(f.id) < 0 && !E.estudo.vistos[f.id];
     });
-    if (naoOuvidos.length) return naoOuvidos[0];
+    // o bloco do dia e de 40 min: primeiro o que CABE no bloco. O lote da
+    // semana tem podcast de 2 h — esse fica na LISTA DA SEMANA (ele escolhe
+    // quando), e o foco do dia nao quebra por causa dele.
+    var cabem = naoOuvidos.filter(function (f) {
+      return !f.duracao || f.duracao <= (FOCO_MIN * 60 + 60);
+    });
+    if (cabem.length) return cabem[0];
+    if (naoOuvidos.length) {
+      // nenhum cabe no bloco: pega o mais curto (o menos longo de ouvir)
+      var copia = naoOuvidos.slice().sort(function (a, b) {
+        return (a.duracao || 0) - (b.duracao || 0);
+      });
+      return copia[0];
+    }
     var novos = doAssunto.filter(function (f) { return vistos.indexOf(f.id) < 0; });
     return novos[0] || doAssunto[0];
   }
@@ -1149,6 +1278,40 @@
   function s2(st) { return st.state || ''; }
 
   // ---------------------------------------------------------------- player
+  // ---------------------------------------------------------------- velocidade
+  // O dono pediu 1,25x nos episodios longos do lote da semana. A velocidade
+  // vem no manifesto (`velocidade`) e o botao do player deixa mudar na hora.
+  var VELOCIDADES = [1, 1.25, 1.5, 1.75, 0.75];
+
+  function velocidadeDaFaixa(f) {
+    var v = f && f.velocidade ? parseFloat(f.velocidade) : 1;
+    return (v > 0 && v <= 3) ? v : 1;
+  }
+
+  function pintarVelocidade(v) {
+    var b = $('btnVel');
+    if (!b) return;
+    b.innerHTML = (v === 1 ? '1&times;' : String(v).replace('.', ',') + '&times;');
+    if (b.classList) b.classList.toggle('lento', v > 1);
+  }
+
+  function aplicarVelocidade(f) {
+    if (!audio) return;
+    var v = velocidadeDaFaixa(f);
+    try { audio.playbackRate = v; } catch (e) { /* ignora */ }
+    pintarVelocidade(v);
+  }
+
+  function girarVelocidade() {
+    if (!audio) return;
+    var v = audio.playbackRate || 1;
+    var i = VELOCIDADES.indexOf(v);
+    var nova = VELOCIDADES[(i + 1) % VELOCIDADES.length];
+    try { audio.playbackRate = nova; } catch (e) { return; }
+    pintarVelocidade(nova);
+    toast('Velocidade: ' + String(nova).replace('.', ',') + '×', 2000);
+  }
+
   function origemDe(track) {
     var asset = track.id + '.mp3';
     // 1) MESMA ORIGEM (Pages -> /audio/<id>.mp3): o Pages serve .mp3 como
@@ -1186,6 +1349,7 @@
     E._atual = f;
     E._indiceTentativa = 0;
     pintarAgoraTocando(f);
+    aplicarVelocidade(f);
     el.npOrigem.textContent = 'carregando…';
 
     // iPhone/Safari: o play() so vale DENTRO do gesto do usuario. Se a gente
@@ -1347,6 +1511,7 @@
       gravarEstudo();
       renderLista();
       renderHero();
+      renderLote();
     }
     if (E.cfg.repeat === 'one') { audio.currentTime = 0; audio.play(); return; }
     if (E.fila.length) {

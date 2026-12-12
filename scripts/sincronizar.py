@@ -49,6 +49,7 @@ BIBLIOTECA = RAIZ / "biblioteca"
 LOG = RAIZ / "dados" / "download-spotify.json"
 ARQUIVO = RAIZ / "dados" / "arquivo.json"   # playlists arquivadas (fora da sync)
 MINHAS = RAIZ / "dados" / "minhas-playlists.json"   # o que ele QUER (por link)
+LOTE = RAIZ / "dados" / "lote-semana.json"   # os estudos da semana (velocidade + tema)
 
 
 def playlists_sincronizaveis(token, incluir_todas=False):
@@ -111,6 +112,24 @@ def log_carregar():
         except Exception:
             return {}
     return {}
+
+
+def lote_carregar():
+    """O LOTE DA SEMANA: os estudos que ele mandou pra consumir na semana.
+
+    `dados/lote-semana.json` = {semana, itens:[{id, trilha, tema, velocidade}]}.
+    A velocidade (1.25 = 1,25x) e o tema vao para o manifesto -> o app mostra
+    a "LISTA DA SEMANA" no topo da view Estudo e toca na velocidade pedida.
+    """
+    try:
+        doc = json.loads(LOTE.read_text(encoding="utf-8"))
+    except Exception:
+        return {"semana": "", "itens": {}}
+    itens = {}
+    for it in doc.get("itens") or []:
+        if isinstance(it, dict) and it.get("id"):
+            itens[it["id"]] = it
+    return {"semana": doc.get("semana") or "", "itens": itens}
 
 
 def log_salvar(log):
@@ -334,6 +353,7 @@ def mesclar_trilhas(meta):
     n = 0
     if not dir_trilhas.exists():
         return 0
+    lote = lote_carregar()
     for arq in sorted(dir_trilhas.glob("*.json")):
         try:
             pl = json.loads(arq.read_text(encoding="utf-8"))
@@ -354,7 +374,7 @@ def mesclar_trilhas(meta):
             else:
                 tamanho = local.stat().st_size if local.exists() else 0
                 bitrate = 192
-            mm.upsert(meta, {
+            entrada = {
                 "id": f["id"],
                 "spotify_id": None,
                 "assunto": f.get("assunto", "") or pl.get("assunto", ""),
@@ -371,7 +391,16 @@ def mesclar_trilhas(meta):
                 "playlist_nome": pasta,
                 "capa": f.get("capa", ""),
                 "playlist_capa": pl.get("capa", ""),
-            })
+            }
+            # LOTE DA SEMANA: velocidade pedida + tema + a marca da semana
+            extra = lote["itens"].get(f["id"])
+            if extra:
+                entrada["semana"] = lote["semana"]
+                if extra.get("velocidade"):
+                    entrada["velocidade"] = float(extra["velocidade"])
+                if extra.get("tema"):
+                    entrada["tema"] = extra["tema"]
+            mm.upsert(meta, entrada)
             n += 1
     return n
 

@@ -1,0 +1,41 @@
+{
+ "_nota": "LOTE DA SEMANA — os estudos que o Matheus manda para consumir na semana. O app mostra a 'LISTA DA SEMANA' no topo da view Estudo: separada por TEMA, com o marcador de ja escutei (o mesmo do estudo) e a velocidade de audio. 'velocidade': 1.25 = toca a 1,25x (1 = normal). 'semana' (no topo) e a semana do lote — quando vier um lote novo, cria-se um arquivo novo em dados/lotes-anteriores/ e o app passa a mostrar o mais novo. Para aplicar: python scripts/lote_semana.py (escreve nos catalogos) e depois refaz o manifesto.",
+ "semana": "2026-W50",
+ "itens": [
+  {
+   "id": "vgLk0WmKeIE",
+   "trilha": "trib-reforma",
+   "tema": "Reforma tributária",
+   "velocidade": 1.25,
+   "nota": "1,59:12 — Os Sócios #326 (Pedro Henrique e Piraci Oliveira)"
+  },
+  {
+   "id": "q6KQefu-d04",
+   "trilha": "trib-reforma",
+   "tema": "Reforma tributária",
+   "velocidade": 1,
+   "nota": "12,7 min — Simples Nacional em 2027"
+  },
+  {
+   "id": "KoVE4c--tnU",
+   "trilha": "trib-reforma",
+   "tema": "Reforma tributária",
+   "velocidade": 1.25,
+   "nota": "49,9 min — ProdutivaMente #16"
+  },
+  {
+   "id": "9aOGa3BKqik",
+   "trilha": "trib-reforma",
+   "tema": "Reforma tributária",
+   "velocidade": 1,
+   "nota": "6,7 min — Reforma para médicos"
+  },
+  {
+   "id": "hwGC8HiID5k",
+   "trilha": "trib-reforma",
+   "tema": "Reforma tributária",
+   "velocidade": 1.25,
+   "nota": "1,01:00 — Kinéa #57"
+  }
+ ]
+}

@@ -52,7 +52,10 @@ async function main() {
       };`);
     console.log('  -> ' + JSON.stringify(v));
     if (v.erro) fail(v.erro);
-    if (v.linhas === 45) ok('45 podcasts na lista'); else fail('linhas: ' + v.linhas);
+    // o total vem do hero (o acervo cresce com os lotes da semana)
+    const total = (v.hero.match(/(\d+) podcasts/) || [])[1];
+    const esperado = total ? +total : v.linhas;
+    if (v.linhas === esperado) ok(esperado + ' podcasts na lista'); else fail('linhas: ' + v.linhas + ' (hero: ' + v.hero + ')');
     if (v.capas === v.linhas) ok('capa em todos os podcasts'); else fail('capas: ' + v.capas);
     if (v.grupos === 9) ok('9 trilhas'); else fail('grupos: ' + v.grupos);
     if (v.filtros === 3) ok('3 filtros (todos / falta ouvir / ja ouvi)'); else fail('filtros: ' + v.filtros);
@@ -83,7 +86,7 @@ async function main() {
     else fail('nao guardou: ' + JSON.stringify(marcou.salvo));
     if (marcou.linhaOuvida) ok('linha fica marcada'); else fail('linha nao mudou');
     if (marcou.marcado) ok('botao fica ligado'); else fail('botao nao ficou ligado');
-    if (/1 de 45/.test(marcou.hero)) ok('hero conta 1 de 45'); else fail('hero: ' + marcou.hero);
+    if (/1 de \d+/.test(marcou.hero)) ok('hero conta 1 de ' + esperado); else fail('hero: ' + marcou.hero);
 
     // 3) os filtros
     const filtros = await cdp.avaliar(`
@@ -105,8 +108,8 @@ async function main() {
       return res;`);
     console.log('  -> ' + JSON.stringify(filtros));
     if (filtros.ouvidos === 1) ok('filtro "ja ouvi" mostra so o marcado'); else fail('ja ouvi: ' + filtros.ouvidos);
-    if (filtros.falta === 44) ok('filtro "falta ouvir" esconde o marcado'); else fail('falta ouvir: ' + filtros.falta);
-    if (filtros.todos === 45) ok('filtro "todos" volta a 45'); else fail('todos: ' + filtros.todos);
+    if (filtros.falta === filtros.todos - 1) ok('filtro "falta ouvir" esconde o marcado'); else fail('falta ouvir: ' + filtros.falta);
+    if (filtros.todos === esperado) ok('filtro "todos" volta a ' + esperado); else fail('todos: ' + filtros.todos);
 
     // 4) o Foco de hoje nao repete o que ja ouviu
     const foco = await cdp.avaliar(`

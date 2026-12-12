@@ -134,6 +134,52 @@ não expõe formato de vídeo) — use a storyboard.
   (continuam no repo) e os MP3 de 96 kbps delas para
   `Minispotify-reserva\audio-aulas-antigas\` (fora do repo, fora do Pages).
 
+### 🗓️ LISTA DA SEMANA — os estudos que ele manda pra consumir (12/12/2026)
+
+O dono passou a mandar **os estudos da semana** (links do YouTube + a velocidade
+que ele quer) e pediu: *"preciso ter uma noção de qual já assistir, senão perco
+muito tempo procurando qual escutei"*.
+
+**A fonte é `dados/lote-semana.json`:**
+
+```json
+{ "semana": "2026-W50",
+  "itens": [ { "id": "vgLk0WmKeIE", "trilha": "trib-reforma",
+               "tema": "Reforma tributária", "velocidade": 1.25 } ] }
+```
+
+- `semana` = o lote (o app mostra **o lote mais novo** — `semanaDoLote()`).
+- `tema` = o nome que aparece no card (separado por tema, como ele pediu).
+- `velocidade` = 1.25 = toca a 1,25× (1 = normal).
+
+**O caminho do dado:** `sincronizar.py::mesclar_trilhas` lê o lote e joga
+`semana` / `tema` / `velocidade` no catálogo → `manifesto_meta.py` leva para o
+manifesto (`CAMPOS` tem os 3 campos) → o app lê do manifesto.
+⚠️ Para um lote novo: cria o arquivo com a semana nova, roda
+`python scripts/trilhas.py --origem dados/trilhas-origem-podcast.json --trilha <slug>`
+(os ids novos vão no `videos` da curadoria, **os novos primeiro**), depois
+`capas_trilhas.py` → `otimizar_audio.py` → refaz o manifesto.
+
+**No app:**
+
+- Card **“LISTA DA SEMANA”** no TOPO da view Estudo (`#lote`): itens agrupados
+  por tema, **cada um com o ✔ de “já escutei”** (o mesmo marcador do estudo) e o
+  progresso no cabeçalho (*"3 de 5 já escutei"*). Clicar no item toca; clicar
+  no ✔ marca/desmarca.
+- **Velocidade:** `carregarFaixa` aplica `audio.playbackRate` da faixa
+  (`aplicarVelocidade`) e o botão **“1×”** no player (`#btnVel`) gira
+  1 → 1,25 → 1,5 → 1,75 → 0,75. O item mostra o tempo real **e** o tempo com a
+  velocidade (*"1:59:13 · ⚡1,25× (1:35:22)"*).
+- 🐛 **O “Foco de hoje” (bloco de 40 min) agora prefere o que CABE no bloco**
+  (`itemDoDia`): o lote tem podcast de 2 h — esse fica na lista da semana (ele
+  escolhe quando) e o foco do dia não quebra por causa dele.
+
+**Primeiro lote (2026-W50, tema “Reforma tributária”, 5 episódios · 4h10):**
+`vgLk0WmKeIE` (Os Sócios, 1h59, 1,25×) · `q6KQefu-d04` (Simples Nacional, 12,7 min, normal) ·
+`KoVE4c--tnU` (ProdutivaMente, 50 min, 1,25×) · `9aOGa3BKqik` (médicos, 6,7 min, normal) ·
+`hwGC8HiID5k` (Kinéa, 61 min, 1,25×).
+Teste: `scripts/teste_lote.mjs` (card, temas, velocidades, marcador, playbackRate).
+
 ### O terço (30/11) — os 4 mistérios, não só o do dia
 
 `dados/terco.json`:
