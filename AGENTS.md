@@ -233,6 +233,12 @@ morar no repo** (Pages) e o repo tem que caber em 1 GB.
 - O acervo cresce ~130 MB por lote semanal (6 h a 48 kbps mono) → o teto chega.
   A saída é **decisão do dono** (ver quadro): hospedar o áudio fora do Pages
   (Supabase Storage — ele já tem conta — ou Cloudflare R2) ou arquivar lotes antigos.
+- ⚠️ **O `.git` do repo já está em 1,54 GiB** (1,65 GB) — o histórico guarda os
+  96 kbps antigos (1,05 GB) **e** os 48 kbps novos (573 MB), porque o git não
+  apaga blob velho. O repo tem limite recomendado de 1 GB (e hard de 5 GB).
+  **Limpar o histórico** (`git filter-repo`, removendo `audio/` dos commits
+  antigos e readicionando só o atual) exige **force-push** → **decisão do dono**,
+  não se faz sozinho.
 
 
 ⚠️ **REGRA DE TESTE (12/12):** os testes que clicam no **menu lateral** têm de
