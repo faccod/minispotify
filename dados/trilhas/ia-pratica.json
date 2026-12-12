@@ -1,0 +1,57 @@
+{
+ "id": "trilha:ia-pratica",
+ "nome": "IA — Prática: agentes, prompt e código",
+ "assunto": "IA",
+ "canal": "varios canais",
+ "url": "https://www.youtube.com/results?search_query=podcast+ia",
+ "capa": "https://i.ytimg.com/vi/cWY7iBafw7I/hqdefault.jpg",
+ "total": 4,
+ "duracao_total_ms": 9717000,
+ "atualizado_em": "2026-12-12 13:32",
+ "faixas": [
+  {
+   "id": "cWY7iBafw7I",
+   "titulo": "O Método Fábio Akita para programar com IA",
+   "artista": "mano deyvin",
+   "duracao_ms": 2710000,
+   "assunto": "IA",
+   "trilha": "IA — Prática: agentes, prompt e código",
+   "pasta": "IA — Prática agentes, prompt e código",
+   "arquivo": "cWY7iBafw7I - mano deyvin - O Método Fábio Akita para programar com IA.mp3",
+   "capa": "https://i.ytimg.com/vi/cWY7iBafw7I/hqdefault.jpg"
+  },
+  {
+   "id": "wxD8MaD0xXk",
+   "titulo": "Agentes de IA (O que são e como trabalhar com eles) // Dicionário do Programador",
+   "artista": "Código Fonte TV",
+   "duracao_ms": 1119000,
+   "assunto": "IA",
+   "trilha": "IA — Prática: agentes, prompt e código",
+   "pasta": "IA — Prática agentes, prompt e código",
+   "arquivo": "wxD8MaD0xXk - Código Fonte TV - Agentes de IA (O que são e como trabalhar com eles) Dicionár.mp3",
+   "capa": "https://i.ytimg.com/vi/wxD8MaD0xXk/hqdefault.jpg"
+  },
+  {
+   "id": "1VDcke66TRE",
+   "titulo": "Engenharia de Prompt: O Guia Definitivo",
+   "artista": "Bruno Picinini",
+   "duracao_ms": 5216000,
+   "assunto": "IA",
+   "trilha": "IA — Prática: agentes, prompt e código",
+   "pasta": "IA — Prática agentes, prompt e código",
+   "arquivo": "1VDcke66TRE - Bruno Picinini - Engenharia de Prompt O Guia Definitivo.mp3",
+   "capa": "https://i.ytimg.com/vi/1VDcke66TRE/hqdefault.jpg"
+  },
+  {
+   "id": "Sho2hvTQxKE",
+   "titulo": "Como uma IA funciona? - @CursoemVideo Inteligência Artificial",
+   "artista": "Curso em Vídeo",
+   "duracao_ms": 672000,
+   "assunto": "IA",
+   "trilha": "IA — Prática: agentes, prompt e código",
+   "pasta": "IA — Prática agentes, prompt e código",
+   "arquivo": "Sho2hvTQxKE - Curso em Vídeo - Como uma IA funciona - @CursoemVideo Inteligência Artificial.mp3",
+   "capa": "https://i.ytimg.com/vi/Sho2hvTQxKE/hqdefault.jpg"
+  }
+ ]
+}

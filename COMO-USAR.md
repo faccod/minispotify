@@ -46,7 +46,7 @@ Quase tudo está em português.
 
 > **O conteúdo é podcast de conversa** (entrevista, P&R, mesa de podcast) —
 > escolhido pra você **ouvir**, não pra assistir: nada de aula com slide ou
-> tela gravada. São **45 episódios em 9 trilhas** (30/11), do jeito que a
+> tela gravada. São **57 episódios em 10 trilhas** (12/12), do jeito que a
 > regra do conteúdo na fala manda.
 
 #### 👀 Ver os podcasts e saber o que você já ouviu
@@ -65,8 +65,18 @@ Os **3 botões no topo** filtram a lista:
 - **Já ouvi** — só o que você já ouviu
 
 O card **FOCO DE HOJE** também **pula** o que você já ouviu, e o hero mostra o
-placar: *"45 podcasts · 14h 0min · 576 MB · 4 assuntos · 12 de 45 já
+placar: *"57 podcasts · 30h 25min · 460 MB · 4 assuntos · 12 de 57 já
 escutados"*.
+
+### 🗓️ A LISTA DA SEMANA (no topo da tela de estudo)
+
+O card **LISTA DA SEMANA** é o que **você mandou pra essa semana**: separado por
+**tema**, com o **✔ de "já escutei"** em cada episódio e o progresso no cabeçalho
+(*"3 de 12 já escutei"*). Clicar no episódio toca; clicar no ✔ marca ou desmarca.
+
+Os itens **longos tocam a 1,25×** (o app aplica sozinho, e mostra o tempo real
+*e* o tempo acelerado: *"1:43:57 · ⚡1,25× (1:23:10)"*). Se quiser mudar na hora,
+o botão **"1×"** no player gira a velocidade.
 
 ---
 
@@ -148,7 +158,8 @@ offline e sem cota**. A sync só para de acompanhar (ela não traz de volta).
 
 - **Antes de sair de casa / pegar o carro:** baixe (⬇) as faixas do dia. Depois
   toca **sem gastar internet** do celular.
-- Cada MP3 tem ~5–8 MB (192k). Baixar 20 faixas ≈ 150 MB no aparelho.
+- Cada MP3 tem ~3–8 MB (o estudo foi compactado pra 48 kbps mono em 12/12, pra o
+  site caber no limite do GitHub Pages). Baixar 20 faixas ≈ 80 MB no aparelho.
 - **Buscar** (lupa) funciona em nome de faixa e de artista.
 - **Favoritar** (❤) para achar rápido o que você mais ouve.
 - **"Abrir no Spotify"** leva a faixa lá — mas o app do Spotify **não** é

@@ -4,11 +4,33 @@
  "assunto": "IA",
  "canal": "varios canais",
  "url": "https://www.youtube.com/results?search_query=podcast+ia",
- "capa": "https://i.ytimg.com/vi/vO9Z5zXSnhk/hqdefault.jpg",
- "total": 5,
- "duracao_total_ms": 6892000,
- "atualizado_em": "2026-11-30 10:40",
+ "capa": "https://i.ytimg.com/vi/yD7ObudOHwg/hqdefault.jpg",
+ "total": 7,
+ "duracao_total_ms": 17027000,
+ "atualizado_em": "2026-12-12 13:33",
  "faixas": [
+  {
+   "id": "yD7ObudOHwg",
+   "titulo": "SACANI RESPONDE: A HISTÓRIA DA INTELIGÊNCIA ARTIFICIAL | Além da Ciência #20",
+   "artista": "Além da Ciência - Sérgio Sacani",
+   "duracao_ms": 3898000,
+   "assunto": "IA",
+   "trilha": "IA — Conversas e entrevistas",
+   "pasta": "IA — Conversas e entrevistas",
+   "arquivo": "yD7ObudOHwg - Além da Ciência - Sérgio Sacani - SACANI RESPONDE A HISTÓRIA DA INTELIGÊNCIA ARTIFICIAL Além d.mp3",
+   "capa": "https://i.ytimg.com/vi/yD7ObudOHwg/hqdefault.jpg"
+  },
+  {
+   "id": "ec6Z2r0i8oo",
+   "titulo": "Embaixador do N8N, especialista em criação de agentes de IA  – Experience Podcast #46 – Luiz Eduardo",
+   "artista": "Curso em Vídeo",
+   "duracao_ms": 6237000,
+   "assunto": "IA",
+   "trilha": "IA — Conversas e entrevistas",
+   "pasta": "IA — Conversas e entrevistas",
+   "arquivo": "ec6Z2r0i8oo - Curso em Vídeo - Embaixador do N8N, especialista em criação de agentes de IA .mp3",
+   "capa": "https://i.ytimg.com/vi/ec6Z2r0i8oo/hqdefault.jpg"
+  },
   {
    "id": "vO9Z5zXSnhk",
    "titulo": "VOCÊ USOU O CHATGPT ERRADO ESSE TEMPO TODO... [com SERGIO SACANI E BRENO MASI]",

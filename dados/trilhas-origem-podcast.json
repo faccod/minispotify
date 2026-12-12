@@ -9,13 +9,15 @@
    "canal": "varios canais",
    "url": "https://www.youtube.com/results?search_query=podcast+ia",
    "videos": [
+    "yD7ObudOHwg",
+    "ec6Z2r0i8oo",
     "vO9Z5zXSnhk",
     "GnO0d6vlE_U",
     "ICPDe0uAYiM",
     "PVrpk9eAqQs",
     "I0j09uxxQcg"
    ],
-   "itens": 5,
+   "itens": 7,
    "por_que": "Conversa de verdade (podcast/entrevista): o assunto esta na fala, nao na imagem."
   },
   {
@@ -25,13 +27,29 @@
    "canal": "varios canais",
    "url": "https://www.youtube.com/results?search_query=podcast+ia",
    "videos": [
+    "jmwLQ17hcbw",
     "IsoMGkR0pJU",
     "LHBde3Xi3pE",
     "kFAzB0pTf10",
     "hAM7SF-sE_4"
    ],
-   "itens": 4,
+   "itens": 5,
    "por_que": "IA aplicada: profissoes, advocacia e devs — o impacto pratico no dia a dia."
+  },
+  {
+   "slug": "ia-pratica",
+   "nome": "IA — Prática: agentes, prompt e código",
+   "assunto": "IA",
+   "canal": "varios canais",
+   "url": "https://www.youtube.com/results?search_query=podcast+ia",
+   "videos": [
+    "cWY7iBafw7I",
+    "wxD8MaD0xXk",
+    "1VDcke66TRE",
+    "Sho2hvTQxKE"
+   ],
+   "itens": 4,
+   "por_que": "Como USAR a IA na pratica: prompt engineering, agentes de IA, programar com IA e o basico de como ela funciona."
   },
   {
    "slug": "trib-declarar-ir",

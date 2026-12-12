@@ -33,6 +33,7 @@ async function main() {
         tag: (document.querySelector('#lote .foco-tag') || {}).textContent || '',
         progresso: (document.getElementById('loteProgresso') || {}).textContent || '',
         temas: Array.from(document.querySelectorAll('#loteTemas .lote-tema-nome')).map(e => e.textContent),
+        dims: Array.from(document.querySelectorAll('#loteTemas .lote-tema-dim')).map(e => e.textContent),
         dim: (document.querySelector('#loteTemas .lote-tema-dim') || {}).textContent || '',
         itens: itens.length,
         metas: itens.map(e => (e.querySelector('.lote-meta') || {}).textContent || ''),
@@ -42,11 +43,21 @@ async function main() {
     if (abriu.erro) fail(abriu.erro);
     if (abriu.visivel) ok('card "lista da semana" aparece'); else fail('card nao apareceu');
     if (/LISTA DA SEMANA/i.test(abriu.tag)) ok('rotulo: ' + abriu.tag);
-    if (abriu.itens === 5) ok('5 itens do lote'); else fail('itens: ' + abriu.itens);
-    if (abriu.temas.length === 1 && /Reforma/i.test(abriu.temas[0])) ok('separado por tema: ' + abriu.temas[0]);
+    if (abriu.itens === 12) ok('12 itens do lote (5 da reforma + 7 sobre IA)');
+    else fail('itens: ' + abriu.itens);
+    // dois temas no mesmo lote: o da reforma e o de IA
+    if (abriu.temas.length === 2) ok('separado por tema: ' + abriu.temas.join(' / '));
     else fail('temas: ' + JSON.stringify(abriu.temas));
-    if (/5 episódios/i.test(abriu.dim)) ok('dimensao do tema: ' + abriu.dim); else fail('dim: ' + abriu.dim);
-    if (/0 de 5/.test(abriu.progresso)) ok('progresso: ' + abriu.progresso); else fail('progresso: ' + abriu.progresso);
+    if (abriu.temas.some(t => /Reforma/i.test(t))) ok('tema "Reforma tributária" no lote');
+    else fail('tema da reforma ausente: ' + JSON.stringify(abriu.temas));
+    if (abriu.temas.some(t => /IA/i.test(t))) ok('tema "Sobre IA" no lote');
+    else fail('tema de IA ausente: ' + JSON.stringify(abriu.temas));
+    // a dimensao de cada tema bate com a quantidade de itens do tema
+    // (a ORDEM dos temas nao importa: o app lista na ordem do manifesto)
+    if (abriu.dims.length === 2 && abriu.dims.some(d => /5 episódios/.test(d)) && abriu.dims.some(d => /7 episódios/.test(d)))
+      ok('dimensao por tema: ' + abriu.dims.join(' | '));
+    else fail('dims: ' + JSON.stringify(abriu.dims));
+    if (/0 de 12/.test(abriu.progresso)) ok('progresso: ' + abriu.progresso); else fail('progresso: ' + abriu.progresso);
 
     // a velocidade de 1,25x tem que aparecer SÓ nos 3 longos
     const vel = await cdp.avaliar(`
@@ -68,6 +79,15 @@ async function main() {
     else fail('velocidade do Simples Nacional: ' + vel['q6KQefu-d04']);
     if (vel['9aOGa3BKqik'] === '1') ok('normal no de 6,7 min (medicos)');
     else fail('velocidade do medicos: ' + vel['9aOGa3BKqik']);
+    // o lote de IA: 6 a 1,25x e o de 11 min (sem velocidade) normal
+    const IA_125 = ['yD7ObudOHwg', 'jmwLQ17hcbw', 'ec6Z2r0i8oo', 'cWY7iBafw7I',
+                     'wxD8MaD0xXk', '1VDcke66TRE'];
+    IA_125.forEach((id) => {
+      if (vel[id] === '1.25') ok('1,25x no de IA ' + id);
+      else fail('velocidade de ' + id + ': ' + vel[id]);
+    });
+    if (vel.Sho2hvTQxKE === '1') ok('normal no de 11,2 min (Como uma IA funciona? - sem velocidade)');
+    else fail('velocidade do Sho2hvTQxKE: ' + vel.Sho2hvTQxKE);
 
     // marcar como ouvido
     const marcou = await cdp.avaliar(`
@@ -85,7 +105,7 @@ async function main() {
     console.log('  -> ' + JSON.stringify(marcou));
     if (marcou.salvo) ok('marcador gravado no aparelho'); else fail('nao gravou');
     if (/ouvido/.test(marcou.classe)) ok('item fica marcado (verde)'); else fail('classe: ' + marcou.classe);
-    if (/1 de 5/.test(marcou.progresso)) ok('progresso atualizou: ' + marcou.progresso);
+    if (/1 de 12/.test(marcou.progresso)) ok('progresso atualizou: ' + marcou.progresso);
     else fail('progresso: ' + marcou.progresso);
 
     // tocar um item de 1,25x -> o player tem que tocar nessa velocidade
@@ -125,7 +145,7 @@ async function main() {
       const f = JSON.parse(localStorage.getItem('ms.estudo') || '{}');
       return { id: id, salvo: !!(f.vistos && f.vistos[id]), progresso: document.getElementById('loteProgresso').textContent };`);
     console.log('  -> ' + JSON.stringify(desmarca));
-    if (!desmarca.salvo) ok('desmarcou (volta a 0 de 5)'); else fail('nao desmarcou');
+    if (!desmarca.salvo) ok('desmarcou (volta a 0 de 12)'); else fail('nao desmarcou');
   } finally {
     chrome.kill();
   }

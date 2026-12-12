@@ -364,13 +364,17 @@ def mesclar_trilhas(meta):
             nome_arq = f.get("arquivo") or ("%s - %s - %s.mp3" % (
                 f["id"], bs.sanejar(f.get("artista", ""), 45), bs.sanejar(f.get("titulo", ""), 60)))
             local = RAIZ / "trilhas" / pasta / nome_arq
-            # o que o app BAIXA e o do Pages (audio/, 96 kbps) — o original de
+            # o que o app BAIXA e o do Pages (audio/) — o original de
             # 192 kbps fica so no disco. O "bytes" do catalogo tem que ser o do
             # arquivo servido, senao o app anuncia um tamanho que nao e o real.
             servido = RAIZ / "audio" / ("%s.mp3" % f["id"])
+            dur_ms = f.get("duracao_ms") or 0
             if servido.exists():
                 tamanho = servido.stat().st_size
-                bitrate = 96
+                # o bitrate REAL do arquivo servido (o app mostra "mp3 48k").
+                # Nao fixar 96: o acervo de estudo foi compactado pra 48 kbps
+                # mono em 12/12/2026 (limite de 1 GB do GitHub Pages).
+                bitrate = int(round(tamanho * 8.0 / dur_ms)) if dur_ms else 96
             else:
                 tamanho = local.stat().st_size if local.exists() else 0
                 bitrate = 192

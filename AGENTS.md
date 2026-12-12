@@ -17,21 +17,25 @@ errado**: ele quer a musica DELE, nao a da loja. A biblioteca agora vem do
 **Spotify dele** (importada sem login). A pasta da loja continua disponivel
 (`--incluir-loja`), mas **nao e o padrao**.
 
-## Estado atual (30/11/2026 11:15)
+## Estado atual (12/12/2026 14:1x)
 
 - **PUBLICADO**: repo `faccod/minispotify` (publico) + Pages em
   `https://faccod.github.io/minispotify/` · Release `v1` com **140 arquivos /
   1,22 GB** de MP3 (reserva).
-- **Acervo do app**: **49 faixas / 10 playlists** = **45 episodios de podcast**
-  de estudo (9 trilhas, 4 assuntos, 14 h) + **4 audios do terco**. Todas com capa.
-- **Audio no Pages**: `audio/` com **49 arquivos / 640 MB** (96 kbps) — as 45
-  trilhas novas + os 4 do terco. Os 30 MP3 das aulas antigas sairam do repo
-  (estao na reserva e no Release) para o site nao estourar o limite de ~1 GB.
-- **Testes**: `scripts\teste_e2e.mjs` (TUDO PASSOU no app publicado) ·
-  `scripts\teste_terco.mjs` (100%) · `scripts\teste_trilhas.mjs` (TUDO PASSOU
-  30/11 com as 45 faixas novas).
+- **Acervo do app**: **61 faixas / 11 playlists** = **57 episodios de podcast**
+  de estudo (10 trilhas, 4 assuntos, 30 h) + **4 audios do terco**. Todas com capa.
+- **Audio no Pages**: `audio/` com **61 arquivos / 546 MiB (573 MB)** — o **estudo a
+  48 kbps mono** (compactado em 12/12, ver "O LIMITE DE 1 GB" abaixo) + o **terço a 96
+  kbps stereo** (45 MB). Os 30 MP3 das aulas antigas sairam do repo (estao na reserva e
+  no Release) e os 96 kbps do acervo foram pra `Minispotify-reserva\audio-96k-2026-12-12\`.
+- **LISTA DA SEMANA**: `dados/lote-semana.json` = **2026-W50** com **12 itens** em
+  **2 temas** (Reforma tributária 5 · Sobre IA 7) — 6 com velocidade 1,25×.
+- **Testes**: `scripts\teste_lote.mjs` (card, temas, velocidades, marcador, playbackRate) ·
+  `teste_e2e.mjs` · `teste_estudo.mjs` · `teste_trilhas.mjs` · `teste_terco.mjs`.
   O teste de offline faz **poll ate 20 s** (antes esperava 3,5 s e dava falso
   negativo quando a rede oscilava).
+  ⚠️ **O E2E tem que rodar contra o SITE publicado**: no servidor local o app usa a
+  **origem LAN** (`trilhas/...`) e o teste espera `audio/...` — falha por construção.
 
 ### O modelo mudou (28/11 23h): música entra POR LINK
 
@@ -187,6 +191,49 @@ manifesto (`CAMPOS` tem os 3 campos) → o app lê do manifesto.
 `hwGC8HiID5k` (Kinéa, 61 min, 1,25×).
 Teste: `scripts/teste_lote.mjs` (card, temas, velocidades, marcador, playbackRate).
 `scripts/capturar_lote.mjs` tira print desktop e celular do card.
+
+**Segundo lote (mesma semana 2026-W50 — 12/12/2026, tema “Sobre IA”, 7 vídeos):**
+`yD7ObudOHwg` (Sacani · Além da Ciência #20, 1h05, 1,25× · trilha `ia-conversas`) ·
+`jmwLQ17hcbw` (Team Structure in the Age of AI · CapTech, 37 min, 1,25× · `ia-trabalho-negocios`) ·
+`ec6Z2r0i8oo` (Embaixador do N8N · Experience Podcast #46, 1h44, 1,25× · `ia-conversas`) ·
+`cWY7iBafw7I` (Método Fábio Akita, 45 min, 1,25× · `ia-pratica`) ·
+`wxD8MaD0xXk` (Agentes de IA · Dicionário do Programador, 18,7 min, 1,25× · `ia-pratica`) ·
+`1VDcke66TRE` (Engenharia de Prompt, 1h27, 1,25× · `ia-pratica`) ·
+`Sho2hvTQxKE` (Como uma IA funciona? · Curso em Vídeo, 11,2 min, **normal** — ele não
+informou velocidade) · trilha nova **`ia-pratica`** (“IA — Prática: agentes, prompt e
+código”). 📌 **12/12/2026 ainda é a semana ISO 2026-W50** → os 7 entraram no **mesmo**
+lote (o app mostra o lote mais novo) → o card ficou com **2 temas** (Reforma 5 · IA 7)
+e **12 itens**. 🐛 O `yD7ObudOHwg` deu 403 do YouTube na 1ª tentativa → **refeito** na 2ª
+(o `trilhas.py` já tenta 3 clients: padrão, `tv`, `web_safari`; se falhar, rodar de novo).
+
+### 🚨 O LIMITE DE 1 GB DO GITHUB PAGES (12/12/2026) — o acervo estava estourando
+
+A doc do GitHub: *"Published GitHub Pages sites may be no larger than 1 GB"*
+(https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
+O `audio/` (o que o Pages serve, e o que o iPhone toca) chegou a **1,10 GB** com o lote
+de IA → o deploy passaria do limite (o site pode simplesmente **não publicar**).
+⚠️ **O Release não resolve**: os assets do Release continuam devolvendo
+`application/octet-stream` → o Safari/iPhone recusa (“mídia não suportada”) — medido de
+novo em 12/12 (`HEAD` no asset → `application/octet-stream`). Então **o áudio tem que
+morar no repo** (Pages) e o repo tem que caber em 1 GB.
+
+✅ **O que foi feito (12/12/2026):** o acervo de **ESTUDO** foi reencodado de
+**96 kbps stereo → 48 kbps mono** (a partir dos originais de 192 kbps em `trilhas/`).
+48 kbps mono é o padrão de podcast de voz — a voz continua limpa e o **site caiu de
+1,10 GB para 573 MB** (546 MiB). O **TERÇO (4 faixas) ficou em 96 kbps stereo**
+(47 MB, é uso diário e tem música; script separado: `terco_audio.py`). Os 96 kbps
+**não foram apagados**: foram movidos para `Minispotify-reserva\audio-96k-2026-12-12\`.
+
+📌 **Regras que saem disso (medir antes de publicar):**
+- `scripts/otimizar_audio.py` agora tem **48 kbps mono como padrão** (o preset “voz”).
+  O `sincronizar.py::mesclar_trilhas` **mede o bitrate real** do arquivo servido (não
+  fixa 96) — o app mostra “mp3 48k” na linha.
+- **Antes de cada publish:** medir o tamanho da árvore publicada
+  (`git ls-files` + tamanho dos arquivos). **Precisa ficar abaixo de ~950 MB.**
+- O acervo cresce ~130 MB por lote semanal (6 h a 48 kbps mono) → o teto chega.
+  A saída é **decisão do dono** (ver quadro): hospedar o áudio fora do Pages
+  (Supabase Storage — ele já tem conta — ou Cloudflare R2) ou arquivar lotes antigos.
+
 
 ⚠️ **REGRA DE TESTE (12/12):** os testes que clicam no **menu lateral** têm de
 esperar a **biblioteca carregar** (`document.querySelectorAll('.linha').length > 0`)

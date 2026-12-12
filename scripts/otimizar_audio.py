@@ -9,9 +9,16 @@ Safari/iPhone recusa ("midia nao suportada"). O Pages serve `.mp3` como
 Este script pega os MP3 baixados em `trilhas/<pasta>/` (192 kbps, fora do
 repo) e grava a versao enxuta em `audio/<id>.mp3`.
 
-    python scripts/otimizar_audio.py                    # 96 kbps (padrao)
-    python scripts/otimizar_audio.py --bitrate 64 --mono   # voz, metade do tamanho
+    python scripts/otimizar_audio.py                    # 48 kbps mono (padrao: voz)
+    python scripts/otimizar_audio.py --bitrate 96        # mais qualidade, mais peso
     python scripts/otimizar_audio.py --so <id>          # so uma faixa
+
+POR QUE 48 kbps MONO (12/12/2026): o acervo de ESTUDO e FALA (podcast),
+e o GitHub Pages tem limite de 1 GB pro site publicado ("Published GitHub
+Pages sites may be no larger than 1 GB"). Com 96 kbps stereo o acervo
+estourou o limite (1,10 GB). 48 kbps mono e o padrao de podcast: a voz
+continua limpa e o site cabe. O TERCO (4 faixas) fica em 96 kbps stereo
+(script separado: terco_audio.py).
 
 NAO apaga nada: o original 192 kbps continua em `trilhas/`.
 """
@@ -66,8 +73,9 @@ def catalogo():
 
 def main():
     args = sys.argv[1:]
-    bitrate = 96
-    mono = False
+    # 48 kbps MONO = o preset "voz" do projeto (fala) e o que cabe no Pages.
+    bitrate = 48
+    mono = True
     for i, a in enumerate(args):
         if a == "--bitrate" and i + 1 < len(args):
             bitrate = int(args[i + 1])

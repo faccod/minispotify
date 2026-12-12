@@ -4,11 +4,22 @@
  "assunto": "IA",
  "canal": "varios canais",
  "url": "https://www.youtube.com/results?search_query=podcast+ia",
- "capa": "https://i.ytimg.com/vi/IsoMGkR0pJU/hqdefault.jpg",
- "total": 4,
- "duracao_total_ms": 4458000,
- "atualizado_em": "2026-11-30 10:41",
+ "capa": "https://i.ytimg.com/vi/jmwLQ17hcbw/hqdefault.jpg",
+ "total": 5,
+ "duracao_total_ms": 6703000,
+ "atualizado_em": "2026-12-12 13:30",
  "faixas": [
+  {
+   "id": "jmwLQ17hcbw",
+   "titulo": "Team Structure in the Age of AI",
+   "artista": "CapTech",
+   "duracao_ms": 2245000,
+   "assunto": "IA",
+   "trilha": "IA — Impacto no trabalho e nos negocios",
+   "pasta": "IA — Impacto no trabalho e nos negocios",
+   "arquivo": "jmwLQ17hcbw - CapTech - Team Structure in the Age of AI.mp3",
+   "capa": "https://i.ytimg.com/vi/jmwLQ17hcbw/hqdefault.jpg"
+  },
   {
    "id": "IsoMGkR0pJU",
    "titulo": "Microsoft: IA pode eliminar profissões, mas criar novas oportunidades, diz CEO | É NEGÓCIO",

@@ -57,7 +57,7 @@ async function main() {
     const esperado = total ? +total : v.linhas;
     if (v.linhas === esperado) ok(esperado + ' podcasts na lista'); else fail('linhas: ' + v.linhas + ' (hero: ' + v.hero + ')');
     if (v.capas === v.linhas) ok('capa em todos os podcasts'); else fail('capas: ' + v.capas);
-    if (v.grupos === 9) ok('9 trilhas'); else fail('grupos: ' + v.grupos);
+    if (v.grupos === 10) ok('10 trilhas'); else fail('grupos: ' + v.grupos);
     if (v.filtros === 3) ok('3 filtros (todos / falta ouvir / ja ouvi)'); else fail('filtros: ' + v.filtros);
     if (/epis[oó]di/.test(v.dim0) && /MB/.test(v.dim0) && /h/.test(v.dim0)) {
       ok('cabecalho com dimensao: ' + v.dim0);

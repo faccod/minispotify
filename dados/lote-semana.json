@@ -1,7 +1,56 @@
 {
- "_nota": "LOTE DA SEMANA — os estudos que o Matheus manda para consumir na semana. O app mostra a 'LISTA DA SEMANA' no topo da view Estudo: separada por TEMA, com o marcador de ja escutei (o mesmo do estudo) e a velocidade de audio. 'velocidade': 1.25 = toca a 1,25x (1 = normal). 'semana' (no topo) e a semana do lote — quando vier um lote novo, cria-se um arquivo novo em dados/lotes-anteriores/ e o app passa a mostrar o mais novo. Para aplicar: python scripts/lote_semana.py (escreve nos catalogos) e depois refaz o manifesto.",
+ "_nota": "LOTE DA SEMANA — os estudos que o Matheus manda para consumir na semana. O app mostra a 'LISTA DA SEMANA' no topo da view Estudo: separada por TEMA, com o marcador de ja escutei (o mesmo do estudo) e a velocidade de audio. 'velocidade': 1.25 = toca a 1,25x (1 = normal). 'semana' (no topo) e a semana do lote — quando vier um lote novo, cria-se um arquivo novo em dados/lotes-anteriores/ e o app passa a mostrar o mais novo. Para aplicar: python scripts/sincronizar.py (mesclar_trilhas) + scripts/manifesto_meta.py (gerar_manifesto) — o lote entra no manifesto pela mescla das trilhas.",
  "semana": "2026-W50",
  "itens": [
+  {
+   "id": "yD7ObudOHwg",
+   "trilha": "ia-conversas",
+   "tema": "Sobre IA",
+   "velocidade": 1.25,
+   "nota": "1,04:58 — SACANI RESPONDE: A HISTÓRIA DA INTELIGÊNCIA ARTIFICIAL | Além da Ciência #20"
+  },
+  {
+   "id": "jmwLQ17hcbw",
+   "trilha": "ia-trabalho-negocios",
+   "tema": "Sobre IA",
+   "velocidade": 1.25,
+   "nota": "37,4 min — Team Structure in the Age of AI (CapTech, em inglês)"
+  },
+  {
+   "id": "ec6Z2r0i8oo",
+   "trilha": "ia-conversas",
+   "tema": "Sobre IA",
+   "velocidade": 1.25,
+   "nota": "1,43:57 — Embaixador do N8N, especialista em criação de agentes de IA | Experience Podcast #46"
+  },
+  {
+   "id": "cWY7iBafw7I",
+   "trilha": "ia-pratica",
+   "tema": "Sobre IA",
+   "velocidade": 1.25,
+   "nota": "45,2 min — O Método Fábio Akita para programar com IA"
+  },
+  {
+   "id": "wxD8MaD0xXk",
+   "trilha": "ia-pratica",
+   "tema": "Sobre IA",
+   "velocidade": 1.25,
+   "nota": "18,7 min — Agentes de IA (O que são e como trabalhar com eles) | Dicionário do Programador"
+  },
+  {
+   "id": "1VDcke66TRE",
+   "trilha": "ia-pratica",
+   "tema": "Sobre IA",
+   "velocidade": 1.25,
+   "nota": "1,26:56 — Engenharia de Prompt: O Guia Definitivo"
+  },
+  {
+   "id": "Sho2hvTQxKE",
+   "trilha": "ia-pratica",
+   "tema": "Sobre IA",
+   "velocidade": 1,
+   "nota": "11,2 min — Como uma IA funciona? (Curso em Vídeo) — sem velocidade: normal"
+  },
   {
    "id": "vgLk0WmKeIE",
    "trilha": "trib-reforma",
