@@ -246,8 +246,31 @@ se fosse escutado hoje"* — eram **marcas antigas** que ficaram no aparelho
   episódio que **não existe mais no app** (os 45 velhos) — tanto do
   `E.estudo.vistos` quanto do `E.foco.vistos` (a sequência 🔥 do foco **não** é
   zerada: é a rotina diária dele).
-- Teste: `scripts/teste_reset.mjs` (3 casos: zera uma vez · marca do lote
-  continua depois de recarregar · poda os velhos).
+- Teste: `scripts/teste_reset.mjs` (5 casos: zera uma vez · marca do lote
+  continua depois de recarregar · poda os velhos · **foco de hoje nunca aponta
+  pra episódio fora do app** · **service worker busca sem cache HTTP**).
+
+**4) 🐛 O CELULAR FICAVA 10 MINUTOS COM A LISTA ANTIGA (12/12/2026).** O dono
+mandou print do app no iPhone: o card **FOCO DE HOJE** mostrava *"Contador Pod –
+Perguntas e respostas IRPF"* (um episódio do acervo **antigo**, que já tinha
+sido removido do app) enquanto a LISTA DA SEMANA embaixo estava certa.
+- **Causa raiz:** o `sw.js` fazia `fetch(req)` **sem opção de cache** → o
+  Pages responde com `Cache-Control: max-age=600` nos arquivos → o navegador
+  servia o **`playlist.json` velho do cache HTTP** (até 10 minutos). Com o
+  manifesto velho, o `itemDoDia()` (que gira pelas trilhas do manifesto) podia
+  escolher um episódio que **já não existe no app** — e o `E.foco.dias[hoje]`
+  guardava esse id.
+- **Correção (3 partes):**
+  1. `sw.js`: `fetch(req, { cache: 'no-cache' })` no ramo do app → **revalida
+     sempre no servidor** (o Cache API segue guardando a cópia offline).
+  2. `sw.js`: cache do app renomeado (`minispotify-v2` → **`minispotify-v3`**) →
+     o SW novo reinstala e guarda o manifesto **novo** (o cache velho é apagado
+     no `activate`).
+  3. `podarEstado()`: apaga os **dias do foco** cujo id não existe mais no app
+     (não só `vistos`) → o card do foco nunca aponta pra episódio fantasma.
+- ⚠️ **Regra:** depois que o **catálogo** do app muda (saiu ou entrou episódio),
+  é preciso **renomear o cache do SW** (`CACHE`) — senão o celular fica servindo
+  o manifesto velho e o app parece "quebrado" (mas está certo).
 
 **Truque do manifesto:** o app só mostra faixas que **existem de verdade**
 (`disponiveis` = local ∪ `audio/` ∪ Release) — por isso o filtro do lote tem que

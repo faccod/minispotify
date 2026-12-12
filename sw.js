@@ -11,7 +11,7 @@
  * O service worker busca em no-cors (resposta opaca) e guarda no cache;
  * o <audio> pede a URL de MESMA ORIGEM e o SW devolve do cache.
  */
-var CACHE = 'minispotify-v2';
+var CACHE = 'minispotify-v3';
 var CACHE_AUDIO = 'minispotify-audio-v1';
 
 var SHELL = [
@@ -105,8 +105,12 @@ self.addEventListener('fetch', function (ev) {
   }
 
   // ---- app: rede primeiro, cache como reserva ----
+  // ⚠️ 12/12/2026: o Pages manda "Cache-Control: max-age=600" pros arquivos,
+  // e o fetch() do SW (sem opcao) pegava o manifesto do CACHE HTTP — no
+  // celular ele ficava vendo a lista ANTIGA (com os estudos que ja sairam)
+  // por ate 10 minutos. `cache: 'no-cache'` = revalida sempre no servidor.
   ev.respondWith(
-    fetch(req).then(function (r) {
+    fetch(req, { cache: 'no-cache' }).then(function (r) {
       if (r && r.ok) {
         var copia = r.clone();
         caches.open(CACHE).then(function (c) { c.put(req, copia); });

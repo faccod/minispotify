@@ -800,9 +800,20 @@
     if (E.foco && E.foco.vistos && E.foco.vistos.length) {
       var antes = E.foco.vistos.length;
       E.foco.vistos = E.foco.vistos.filter(function (i) { return !!E.faixasPorId[i]; });
-      if (E.foco.vistos.length !== antes) { mudou = true; gravarFoco(); }
+      if (E.foco.vistos.length !== antes) { mudou = true; }
     }
-    if (mudou) gravarEstudo();
+    // os dias do FOCO DE HOJE que apontam pra um episodio que saiu do app
+    // (ele aparecia com o podcast velho no card) -> fora
+    if (E.foco && E.foco.dias) {
+      for (var d in E.foco.dias) {
+        var reg = E.foco.dias[d];
+        if (reg && reg.id && !E.faixasPorId[reg.id]) {
+          delete E.foco.dias[d];
+          mudou = true;
+        }
+      }
+    }
+    if (mudou) { gravarEstudo(); gravarFoco(); }
   }
 
   function gravarEstudo() {
