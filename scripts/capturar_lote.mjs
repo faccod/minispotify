@@ -10,6 +10,7 @@ import { abrirChrome, sleep } from './cdp.mjs';
 const URL_APP = process.argv[2] || 'https://faccod.github.io/minispotify/';
 const ARQ_DESKTOP = process.argv[3] || join(tmpdir(), 'lote_desktop.png');
 const ARQ_CELULAR = process.argv[4] || join(tmpdir(), 'lote_celular.png');
+const ARQ_OUVIDOS = process.argv[5] || join(tmpdir(), 'lote_ouvidos.png');
 
 async function preparar(cdp, mobile) {
   await cdp.avaliar(`
@@ -26,7 +27,8 @@ async function preparar(cdp, mobile) {
     }
     document.querySelector('#nav [data-view="trilhas"]').click();
     await new Promise(r => setTimeout(r, 1400));
-    // marca 2 do lote como ja ouvidos pra ver o marcador verde
+    // marca 2 do lote como ja ouvidos: eles SAEM da lista e vao pra
+    // secao "Ja escutei" (12/12/2026)
     const btns = [...document.querySelectorAll('#loteTemas .lote-item:not(.ouvido) [data-lote-ouvido]')].slice(0, 2);
     btns.forEach(b => b.click());
     await new Promise(r => setTimeout(r, 700));
@@ -37,6 +39,16 @@ async function preparar(cdp, mobile) {
     await new Promise(r => setTimeout(r, 400));
     return 1;`);
   await sleep(1000);
+}
+
+// 2a foto: a secao "Ja escutei" (o que ja mudou de lugar)
+async function focarOuvidos(cdp) {
+  await cdp.avaliar(`
+    const s = document.querySelector('#loteTemas .lote-ouvidos');
+    if (s) s.scrollIntoView({block: 'center'});
+    await new Promise(r => setTimeout(r, 500));
+    return 1;`);
+  await sleep(600);
 }
 
 async function main() {
@@ -50,6 +62,10 @@ async function main() {
       const r = await cdp.send('Page.captureScreenshot', { format: 'png' });
       writeFileSync(ARQ_DESKTOP, Buffer.from(r.data, 'base64'));
       console.log('desktop -> ' + ARQ_DESKTOP);
+      await focarOuvidos(cdp);
+      const r2 = await cdp.send('Page.captureScreenshot', { format: 'png' });
+      writeFileSync(ARQ_OUVIDOS, Buffer.from(r2.data, 'base64'));
+      console.log('ouvidos -> ' + ARQ_OUVIDOS);
     } finally { try { chrome.kill(); } catch (e) { /* ok */ } }
   }
   {
