@@ -170,6 +170,13 @@ manifesto (`CAMPOS` tem os 3 campos) → o app lê do manifesto.
   (`aplicarVelocidade`) e o botão **“1×”** no player (`#btnVel`) gira
   1 → 1,25 → 1,5 → 1,75 → 0,75. O item mostra o tempo real **e** o tempo com a
   velocidade (*"1:59:13 · ⚡1,25× (1:35:22)"*).
+  ⚠️ **O NAVEGADOR RESETA A VELOCIDADE quando a fonte troca** (medido no site
+  publicado em 12/12: o mp3 voltava pra 1× mesmo depois do app pedir 1,25 — e
+  no servidor local **não** acontecia, então só apareceu no teste contra o
+  site). Por isso a velocidade é **garantida** em 3 pontos: `play`,
+  `loadedmetadata` e `timeupdate` (`garantirVelocidade()`), que só reescreve
+  se divergir. A escolha manual do botão vive em `E.velManual` (null = a do
+  manifesto) — senão o `timeupdate` desmancharia a escolha do dono.
 - 🐛 **O “Foco de hoje” (bloco de 40 min) agora prefere o que CABE no bloco**
   (`itemDoDia`): o lote tem podcast de 2 h — esse fica na lista da semana (ele
   escolhe quando) e o foco do dia não quebra por causa dele.

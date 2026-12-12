@@ -484,7 +484,7 @@ input[type=range]::-moz-range-thumb { width: 13px; height: 13px; border-radius: 
 .lote-capa img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .lote-info { flex: 1; min-width: 0; }
 .lote-titulo { font-size: 13px; font-weight: 700; color: #e9e9f2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lote-meta { font-size: 11px; color: #9a9aab; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lote-meta { font-size: 11px; color: #9a9aab; margin-top: 2px; overflow: hidden; }
 .lote-ok { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%; border: 1px solid #2a2a35; background: #23232d; color: #6e6e7c; font-size: 13px; cursor: pointer; }
 .lote-ok.on { background: var(--verde); color: #06240f; border-color: var(--verde); }
 

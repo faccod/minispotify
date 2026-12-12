@@ -17,9 +17,12 @@ const fail = (m) => { console.log('  [FALHOU] ' + m); process.exitCode = 1; };
 async function main() {
   const { cdp, chrome } = await abrirChrome(URL_APP, PORTA);
   try {
+    // ⚠️ espera a BIBLIOTECA carregar (o #terco existe no HTML desde o inicio —
+    // esperar por ele nao garante que o app ja ligou os botoes do menu, e o
+    // clique no nav vinha antes -> "card nao apareceu")
     await cdp.avaliar(`
-      for (let i = 0; i < 40; i++) {
-        if (document.getElementById('terco')) return 1;
+      for (let i = 0; i < 60; i++) {
+        if (document.querySelectorAll('.linha').length > 0) return 1;
         await new Promise(r => setTimeout(r, 250));
       }
       return -1;`);

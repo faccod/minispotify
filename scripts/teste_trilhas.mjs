@@ -20,10 +20,11 @@ const fail = (m) => { console.log('  [FALHOU] ' + m); process.exitCode = 1; };
 async function main() {
   const { cdp, chrome } = await abrirChrome(URL_APP, PORTA);
   try {
-    // espera a biblioteca carregar
+    // espera a biblioteca carregar (o #foco existe no HTML desde o inicio —
+    // esperar por ele nao garante que o app ja ligou os botoes)
     await cdp.avaliar(`
-      for (let i = 0; i < 40; i++) {
-        if (document.querySelectorAll('.linha').length > 0 || document.getElementById('foco')) return 1;
+      for (let i = 0; i < 60; i++) {
+        if (document.querySelectorAll('.linha').length > 0) return 1;
         await new Promise(r => setTimeout(r, 250));
       }
       return -1;`);
