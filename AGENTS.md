@@ -186,6 +186,15 @@ manifesto (`CAMPOS` tem os 3 campos) → o app lê do manifesto.
 `KoVE4c--tnU` (ProdutivaMente, 50 min, 1,25×) · `9aOGa3BKqik` (médicos, 6,7 min, normal) ·
 `hwGC8HiID5k` (Kinéa, 61 min, 1,25×).
 Teste: `scripts/teste_lote.mjs` (card, temas, velocidades, marcador, playbackRate).
+`scripts/capturar_lote.mjs` tira print desktop e celular do card.
+
+⚠️ **REGRA DE TESTE (12/12):** os testes que clicam no **menu lateral** têm de
+esperar a **biblioteca carregar** (`document.querySelectorAll('.linha').length > 0`)
+antes do clique — esperar por `#terco`/`#foco` **não serve**, porque esses
+elementos já existem no HTML e o clique caía antes do app ligar os botões
+(aparentava "card não apareceu" no site). E o player tem que ser testado **contra
+o SITE publicado**, não só contra o servidor local (o reset de velocidade só
+aparecia no site).
 
 ### O terço (30/11) — os 4 mistérios, não só o do dia
 
