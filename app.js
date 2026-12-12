@@ -43,6 +43,7 @@
     foco: { dias: {}, sequencia: 0, ultimoDia: '', vistos: [], timer: null },
     // estudo: quais podcasts JA OUVI (id -> data) + o filtro da lista
     estudo: { vistos: {}, filtro: 'todos' },
+    velManual: null,   // velocidade escolhida na mao (null = a do manifesto)
     carregando: true,
     erro: '',
     ultimoErro: ''   // ultimo erro de audio (vai no diagnostico)
@@ -226,12 +227,17 @@
       // alguns navegadores resetam a velocidade quando carrega a fonte
       if (E._atual) {
         try { audio.playbackRate = velocidadeDaFaixa(E._atual); } catch (e) { /* ignora */ }
+        garantirVelocidade();
       }
     });
     audio.addEventListener('play', function () {
       el.btnPlay.innerHTML = '&#10073;&#10073;';
       el.btnPlayM.innerHTML = '&#10073;&#10073;';
       el.npOrigem.textContent = rotuloOrigem();
+      // ⚠️ o navegador RESETA a velocidade quando a fonte troca (medido no site
+      // publicado: o mp3 voltava pra 1x). Reaplica aqui, que e quando o audio
+      // comeca a tocar de verdade.
+      garantirVelocidade();
     });
     audio.addEventListener('pause', function () { el.btnPlay.innerHTML = '&#9654;'; el.btnPlayM.innerHTML = '&#9654;'; });
     audio.addEventListener('ended', function () { audioTerminou(); });
@@ -1297,17 +1303,40 @@
 
   function aplicarVelocidade(f) {
     if (!audio) return;
+    // faixa nova -> volta para a velocidade pedida no manifesto
+    E.velManual = null;
     var v = velocidadeDaFaixa(f);
     try { audio.playbackRate = v; } catch (e) { /* ignora */ }
     pintarVelocidade(v);
+  }
+
+  function velocidadeAtual() {
+    if (E.velManual) return E.velManual;
+    return velocidadeDaFaixa(E._atual);
+  }
+
+  // ⚠️ o navegador RESETA a velocidade quando a fonte troca (medido no site
+  // publicado em 12/12: o mp3 voltava pra 1x mesmo depois do app pedir 1,25).
+  // Esta funcao garante a velocidade pedida — chamada no play, no
+  // loadedmetadata e a cada timeupdate (comparacao barata: so reescreve se
+  // divergir).
+  function garantirVelocidade() {
+    if (!audio || !E._atual) return;
+    var v = velocidadeAtual();
+    if (!v || v <= 0) return;
+    if (Math.abs((audio.playbackRate || 1) - v) > 0.01) {
+      try { audio.playbackRate = v; } catch (e) { /* ignora */ }
+    }
   }
 
   function girarVelocidade() {
     if (!audio) return;
     var v = audio.playbackRate || 1;
     var i = VELOCIDADES.indexOf(v);
+    if (i < 0) i = 0;
     var nova = VELOCIDADES[(i + 1) % VELOCIDADES.length];
     try { audio.playbackRate = nova; } catch (e) { return; }
+    E.velManual = nova;
     pintarVelocidade(nova);
     toast('Velocidade: ' + String(nova).replace('.', ',') + '×', 2000);
   }
@@ -1527,6 +1556,7 @@
     if (!audio.duration || !isFinite(audio.duration)) return;
     el.seek.value = Math.round((audio.currentTime / audio.duration) * 1000);
     el.tDecorrido.textContent = mmss(audio.currentTime);
+    garantirVelocidade();
   }
 
   function atualizarBotoesModo() {
