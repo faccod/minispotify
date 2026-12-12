@@ -18,6 +18,12 @@
 
   var K = { fav: 'ms.fav', rec: 'ms.rec', fila: 'ms.fila', cfg: 'ms.cfg', foco: 'ms.foco' };
 
+  // Versao do estado de "ja escutei". O dono pediu (12/12/2026): "comecar
+  // como nao tivesse ouvido nada" -> ao subir esta versao, os marcadores
+  // antigos sao zerados UMA VEZ. Depois disso o app nunca mais zera nada
+  // (mudar a versao = zerar de novo, de proposito).
+  var ESTUDO_VERSAO = '2026-12-12b';
+
   // "Foco de hoje": a rotina de 40 min de estudo
   var FOCO_MIN = 40;
   var CICLO_ASSUNTOS = ['IA', 'Tributario', 'Empreendedorismo', 'Dia a dia'];
@@ -387,6 +393,7 @@
           if (f.spotify_id) E.porSpotify[f.spotify_id] = f;
         });
         E.carregando = false;
+        podarEstado();   // fora as marcas de episodio que nao existe mais
         montarPlaylists();
         trocarView(E.view);
         atualizarDicaLib();
@@ -774,6 +781,28 @@
       var d = JSON.parse(localStorage.getItem('ms.estudo') || '{}');
       E.estudo = { vistos: d.vistos || {}, filtro: d.filtro || 'todos' };
     } catch (e) { E.estudo = { vistos: {}, filtro: 'todos' }; }
+    // zera UMA VEZ (quem ja tinha o app instalado com as marcas do acervo
+    // antigo comeca do zero: "0 de 12 ja escutei")
+    if (localStorage.getItem('ms.estudo.ver') !== ESTUDO_VERSAO) {
+      E.estudo.vistos = {};
+      localStorage.setItem('ms.estudo.ver', ESTUDO_VERSAO);
+      gravarEstudo();
+    }
+  }
+
+  // Os "velhos fora": marca de episodio que NAO existe mais no app (o acervo
+  // antigo saiu do app em 12/12/2026). Roda depois da biblioteca carregar.
+  function podarEstado() {
+    var mudou = false;
+    for (var id in E.estudo.vistos) {
+      if (!E.faixasPorId[id]) { delete E.estudo.vistos[id]; mudou = true; }
+    }
+    if (E.foco && E.foco.vistos && E.foco.vistos.length) {
+      var antes = E.foco.vistos.length;
+      E.foco.vistos = E.foco.vistos.filter(function (i) { return !!E.faixasPorId[i]; });
+      if (E.foco.vistos.length !== antes) { mudou = true; gravarFoco(); }
+    }
+    if (mudou) gravarEstudo();
   }
 
   function gravarEstudo() {

@@ -234,6 +234,21 @@ Assim a lista mostra **só o que falta** e o que já ouviu continua identificáv
   muda de lugar — é o fluxo que ele pediu ("depois de escutado").
 - CSS: `.lote-ouvidos` / `.lote-ouvidos-topo` / `.lote-ouvidos-nome`.
 
+**3) Zerar o "já escutei" e podar os velhos (12/12/2026).** O dono viu *"2 lá como
+se fosse escutado hoje"* — eram **marcas antigas** que ficaram no aparelho
+(`localStorage['ms.estudo']`), de quando o app ainda mostrava o acervo todo.
+- `ESTUDO_VERSAO = '2026-12-12b'` (no topo do app.js): se o carimbo no aparelho
+  for diferente, os marcadores são **zerados UMA VEZ** e o carimbo é gravado.
+  → o aparelho dele abre com **"0 de 12 já escutei"**.
+  ⚠️ **Por que uma vez só:** se zerasse a cada carga, ele perderia a marca do que
+  acabou de ouvir. Mudar a constante = zerar de novo, de propósito.
+- `podarEstado()` (roda depois da biblioteca carregar): tira as marcas de
+  episódio que **não existe mais no app** (os 45 velhos) — tanto do
+  `E.estudo.vistos` quanto do `E.foco.vistos` (a sequência 🔥 do foco **não** é
+  zerada: é a rotina diária dele).
+- Teste: `scripts/teste_reset.mjs` (3 casos: zera uma vez · marca do lote
+  continua depois de recarregar · poda os velhos).
+
 **Truque do manifesto:** o app só mostra faixas que **existem de verdade**
 (`disponiveis` = local ∪ `audio/` ∪ Release) — por isso o filtro do lote tem que
 vir ANTES do manifesto, e não no app.
