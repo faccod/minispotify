@@ -139,24 +139,74 @@ não expõe formato de vídeo) — use a storyboard.
 `dados/terco.json`:
 - `conjuntos`: os **4** (Gozosos · Dolorosos · Luminosos · Gloriosos) com as
   5 dezenas de cada.
-- `semana`: dia → `{misterio, decena}` — **tradição católica**:
-  Gloriosos = domingo · Gozosos = segunda e sábado · Dolorosos = terça e sexta ·
-  Luminosos = quarta e quinta.
+- `semana`: dia → `{misterio, decena, vez, vez_semana}` — **tradição católica**
+  (Vaticano): **Gozosos = segunda e sábado · Dolorosos = terça e sexta ·
+  Luminosos = quinta · Gloriosos = quarta e domingo**. ⚠️ em 12/12/2026 isso
+  foi **corrigido**: o app dizia *quarta = Luminosos* e *Gloriosos = só domingo*
+  (o erro veio do agente, não do dono) — os **títulos dos próprios vídeos que
+  ele mandou** já diziam "Quintas-feiras" e "Quartas-feiras e domingos".
+- A **dezena roda por semana** (`app.js::semanasDoTerco` + `tercoDeHoje`):
+  `decena = (base + semana × vez_semana + (vez − 1)) % 5` → o ciclo tradicional
+  (as 5 dezenas de cada conjunto ao longo de 5 semanas).
 - O card mostra **4 pílulas** (`#tercoMisterios`); a do dia tem a classe `hoje`
   e a escolhida `sel`. Trocar de conjunto troca as 5 dezenas e o **áudio**
   (`audioDoTerco(misterio)` acha a faixa pelo nome).
 - As marcas ficam em `TERCO.feitas[dia][misterio]` (o formato antigo, lista
   solta, é migrado na leitura).
 
-#### De onde vem o áudio do terço (30/11) — e por que ele é mais longo
+#### A seleção das pílulas (12/12) — verde = o que vai tocar
+
+O dono reclamou que era confuso ("*esta confuso quando selecionar no app*").
+O problema era **cor**: o dourado marcava o *dia* e parecia a *seleção*.
+Agora (regra visual do card do terço):
+
+| Cor | Significado |
+|---|---|
+| 🟢 **verde + ✔** | **o que vai tocar agora** (a pílula escolhida) |
+| 🟡 **dourado só no texto** | **HOJE = o do dia** (não quer dizer que está selecionado) |
+
+- Tem uma **legenda** em cima das pílulas (`mchip-legenda`): *"Escolha o mistério ·
+  ● este é o que vai tocar · ● HOJE = o do dia"*.
+- Ao escolher outro, o texto abaixo do título avisa **"este não é o de hoje (X)"**
+  e o botão passa a dizer **"♪ Ouvir: <mistério> (16:25)"**.
+- Se já estava tocando, o relógio passa a contar o **áudio novo**.
+
+#### De onde vem o áudio do terço (12/12) — vídeos do canal do dono
+
+Até 30/11 o áudio vinha dos episódios do **Spotify** (que não entrega áudio) via
+o canal da *Comunidade Católica VIDA NOVA*. Em **12/12/2026 o dono trocou**: agora
+é o **canal "Comunidade Missionária Emanuel"** (4 vídeos, um por mistério), que
+ele mesmo mandou.
+
+| Mistério | ID (YouTube = id no app) | Duração real | Vídeo |
+|---|---|---|---|
+| Gozosos | `y0nohEWE7PI` | 16:28 | Terço \| Mistérios Gozosos \| Segundas-feiras e sábados |
+| Dolorosos | `etp-5E9f0lk` | 16:25 | Terço \| Mistérios Dolorosos \| Terças e sextas-feiras |
+| Luminosos | `kmHzPZihdvY` | 16:21 | Terço \| Mistérios Luminosos \| Quintas-feiras |
+| Gloriosos | `kcsu2e-0j2I` | 16:25 | Terço \| Mistérios Gloriosos \| Quartas-feiras e domingos |
+
+- O mapa fica em **`dados/terco-audio.json`** (mistério → id do YouTube + título);
+  o catálogo e o manifesto são montados por **`scripts/terco_audio.py`**
+  (`python scripts/terco_audio.py` → baixa o que falta, converte pra 96 kbps em
+  `audio/<id>.mp3`, troca o catálogo e refaz o manifesto).
+- ⚠️ **O id no app é o do YouTube** (o antigo do Spotify ficou só na reserva).
+  O `arquivo_origem` tem que ser o **nome real** do arquivo
+  (`<id do YouTube> - <mistério>.mp3`) — senão a **origem LAN** não acha o áudio.
+- 🗄️ **A playlist "TERÇO DIÁRIO" do Spotify está ARQUIVADA**
+  (`dados/arquivo.json`) → a sync das 5h **pula** ela e não sobrescreve o
+  catálogo novo. (A playlist continua na conta dele; apagá-la lá é opcional.)
+- 🗄️ Os 4 MP3 antigos do Spotify foram para `Minispotify-reserva\audio-terco-antigo\`
+  (63 MB — nada apagado).
+
+#### De onde vem o áudio do terço (30/11, HISTÓRICO) — e por que ele era mais longo
 
 O **Spotify não entrega áudio**: a Web API só devolve metadados do episódio
 (`GET /episodes/{id}`) e, no máximo, uma prévia de 30 s — que nem aparece na
 página de embed. Não há endpoint de download.
 
-Então o áudio vem da **origem pública do podcast** (canal da *Comunidade
+Então o áudio vinha da **origem pública do podcast** (canal da *Comunidade
 Católica VIDA NOVA* no YouTube), pelo `scripts/baixar_terco.py`. O ID do
-Spotify é a **âncora**: é o mesmo episódio, reeditado pela Spotify.
+Spotify era a **âncora**: é o mesmo episódio, reeditado pela Spotify.
 
 | Mistério | ID (Spotify = YouTube no app) | Spotify | Arquivo no app |
 |---|---|---|---|
@@ -165,7 +215,7 @@ Spotify é a **âncora**: é o mesmo episódio, reeditado pela Spotify.
 | Gloriosos | `7tLB6nDKAUvdeO49VUIYws` | 18:58 | **23:47** |
 | Luminosos | `2eXumY32jtqsMFR4zgwasK` | 19:00 | **23:47** |
 
-**A diferença é a abertura e o encerramento** (confirmado nos quadros do
+**A diferença era a abertura e o encerramento** (confirmado nos quadros do
 vídeo): o YouTube abre com o cartaz "Mistérios Gozosos" + a oração de
 introdução e fecha com o aviso defamilia + o créditos; a Spotify corta
 isso. O miolo — a reza — é o mesmo.
@@ -176,6 +226,16 @@ Spotify.** `scripts/duracao_real.py` lê a duração real com `ffprobe` em
 API (vale para o CI também — `audio/` está no repo). O relógio do card do
 terço (`tercoTotal()`) segue a duração do áudio em vez do fixo de 22 min, e o
 botão "Ouvir" toca o conjunto **escolhido** na pílula (antes tocava o do dia).
+
+🐛 **Duas armadilhas já corrigidas (12/12):** (a) o relógio ficava em **22:00**
+até o manifesto carregar → agora `trocarView()` chama `renderTerco()` quando a
+biblioteca chega; (b) o `arquivo_origem` apontava um nome de arquivo que não
+existe → a origem LAN não achava o áudio.
+
+⚠️ **O `yt-dlp.exe` foi bloqueado pelo Controle de Aplicativo do Windows
+(12/12).** Agora tudo usa o **módulo Python** (`import yt_dlp`) — é o mesmo
+yt-dlp, dentro do interpretador (`scripts/terco_audio.py` e `scripts/trilhas.py`
+já foram migrados).
 
 ### 🩺 Diagnóstico (29/11) — pra diagnosticar iPhone sem o aparelho
 
