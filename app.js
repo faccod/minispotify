@@ -922,6 +922,10 @@
     if (!f || !audio) return;
     // so o ESTUDO guarda posicao: e o que o dono pediu (a trilha dele)
     if (f.origem !== 'trilha') return;
+    // JA OUVIDO -> nao ha mais ponto a guardar. (Sem isso, marcar como
+    // ouvido com o audio tocando fazia o timeupdate regravar a posicao
+    // na hora seguinte e o card "Continuar" voltava sozinho.)
+    if (E.estudo.vistos[f.id]) return;
     var t = audio.currentTime || 0;
     if (!t || !isFinite(t) || t < 1) return;
     if (!forcar && Math.abs(t - posDe(f.id)) < (POS_GRAVA_MS / 1000)) return;

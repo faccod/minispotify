@@ -114,7 +114,7 @@ async function main() {
     else fail('posicao salva: ' + ouviu.pos);
     if (ouviu.cardVisivel) ok('o card "Continuar" apareceu'); else fail('o card Continuar nao apareceu');
     if (/parou em 0:4/i.test(ouviu.cardMeta)) ok('o card diz: ' + ouviu.cardMeta); else fail('meta: ' + ouviu.cardMeta);
-    if (ouviu.botao && /Continuar/i.test(ouviu.botao)) ok('botao: ' + ouvido.botao.trim()); else fail('botao: ' + ouviu.botao);
+    if (ouviu.botao && /Continuar/i.test(ouviu.botao)) ok('botao: ' + ouviu.botao.trim()); else fail('botao: ' + ouviu.botao);
     if (/⏸/.test(ouviu.etiqueta)) ok('etiqueta na lista: ' + ouviu.etiqueta); else fail('etiqueta: ' + ouviu.etiqueta);
 
     // ---------------------------------------------------------------- 4) RECARREGAR (o ponto tem que sobreviver)
