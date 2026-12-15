@@ -16,7 +16,7 @@
   var LAN_PORTA = 8787;
   var RADIO_API = 'https://de1.api.radio-browser.info/json/';
 
-  var K = { fav: 'ms.fav', rec: 'ms.rec', fila: 'ms.fila', cfg: 'ms.cfg', foco: 'ms.foco' };
+  var K = { fav: 'ms.fav', rec: 'ms.rec', fila: 'ms.fila', cfg: 'ms.cfg', foco: 'ms.foco', pos: 'ms.pos' };
 
   // Versao do estado de "ja escutei". O dono pediu (12/12/2026): "comecar
   // como nao tivesse ouvido nada" -> ao subir esta versao, os marcadores
@@ -24,8 +24,8 @@
   // (mudar a versao = zerar de novo, de proposito).
   var ESTUDO_VERSAO = '2026-12-12b';
 
-  // "Foco de hoje": a rotina de 40 min de estudo
-  var FOCO_MIN = 40;
+  // "Foco de hoje" virou so a SEQUENCIA (15/12/2026): o dono pediu pra tirar
+  // o cronometro de 40 min e a sugestao do dia — ele e quem escolhe o episodio.
   var CICLO_ASSUNTOS = ['IA', 'Tributario', 'Empreendedorismo', 'Dia a dia'];
 
   // ---------------------------------------------------------------- estado
@@ -46,7 +46,9 @@
     cfg: { origem: 'auto', ip: '', volume: 1, mudo: false, shuffle: false, repeat: 'off' },
     idx: -1,
     radio: [],
-    foco: { dias: {}, sequencia: 0, ultimoDia: '', vistos: [], timer: null },
+    foco: { dias: {}, sequencia: 0, ultimoDia: '' },
+    // onde ele parou em cada episodio de ESTUDO: id -> { s: segundo, d: quando }
+    pos: {},
     // estudo: quais podcasts JA OUVI (id -> data) + o filtro da lista
     estudo: { vistos: {}, filtro: 'todos' },
     velManual: null,   // velocidade escolhida na mao (null = a do manifesto)
@@ -119,9 +121,8 @@
       btnTestar: $('btnTestar'), dicaTeste: $('dicaTeste'), dicaLib: $('dicaLib'),
       spClientId: $('spClientId'), btnConectar: $('btnConectar'), btnDesconectar: $('btnDesconectar'), dicaSpotify: $('dicaSpotify'),
       btnExportar: $('btnExportar'), btnImportar: $('btnImportar'), arqImportar: $('arqImportar'), btnLimparTudo: $('btnLimparTudo'),
-      foco: $('foco'), focoStreak: $('focoStreak'), focoCapa: $('focoCapa'), focoAssunto: $('focoAssunto'),
-      focoTitulo: $('focoTitulo'), focoMeta: $('focoMeta'), focoRelogio: $('focoRelogio'),
-      focoBarra: $('focoBarra'), btnFocoComecar: $('btnFocoComecar'), btnFocoFeito: $('btnFocoFeito'),
+      foco: $('foco'), focoStreak: $('focoStreak'), btnFocoFeito: $('btnFocoFeito'),
+      toolbar: $('toolbar'), continuar: $('continuar'),
       toast: $('toast'), player: $('player'),
       btnDiag: $('btnDiag'), btnCopiarDiag: $('btnCopiarDiag'), diagOut: $('diagOut')
     };
@@ -137,9 +138,9 @@
     carregarConfig();
     carregarFoco();
     carregarEstudo();
+    carregarPos();
     ligarEventos();
     carregarBiblioteca();
-    setInterval(tiqueFoco, 1000);
     iniciarSpotify();
     registrarSW();
   }
@@ -181,12 +182,8 @@
     $('thDuracao').addEventListener('click', function () { ordenar('duracao'); });
 
     el.btnPlayTudo.addEventListener('click', function () { tocarLista(listaAtual(), 0); });
-    el.btnFocoComecar.addEventListener('click', function () {
-      if (E.foco.timer) { pausarFoco(); return; }
-      iniciarFoco();
-    });
     el.btnFocoFeito.addEventListener('click', function () {
-      if ((E.foco.dias || {})[hoje()]) { toast('Ja concluding hoje :)'); return; }
+      if ((E.foco.dias || {})[hoje()]) { toast('Ja concluindo hoje :)'); return; }
       concluirFoco();
     });
     el.btnShuffle.addEventListener('click', function () {
@@ -221,6 +218,7 @@
     el.seek.addEventListener('input', function () {
       if (!audio.duration || !isFinite(audio.duration)) return;
       audio.currentTime = (el.seek.value / 1000) * audio.duration;
+      E._posAlvo = 0;   // ele moveu na mao: nao volta mais pro ponto salvo
     });
 
     audio.addEventListener('timeupdate', atualizarProgresso);
@@ -235,6 +233,11 @@
         try { audio.playbackRate = velocidadeDaFaixa(E._atual); } catch (e) { /* ignora */ }
         garantirVelocidade();
       }
+      // ⚠️ CONTINUAR: o iPhone IGNORA o currentTime setado ANTES do
+      // loadedmetadata -> o seek so funciona aqui (quando ja tem duracao).
+      // O src pode trocar depois (cache offline / outra origem), por isso o
+      // seek e refeito toda vez que a metadata chega.
+      retomarPosicao();
     });
     audio.addEventListener('play', function () {
       el.btnPlay.innerHTML = '&#10073;&#10073;';
@@ -245,9 +248,19 @@
       // comeca a tocar de verdade.
       garantirVelocidade();
     });
-    audio.addEventListener('pause', function () { el.btnPlay.innerHTML = '&#9654;'; el.btnPlayM.innerHTML = '&#9654;'; });
+    audio.addEventListener('pause', function () {
+      el.btnPlay.innerHTML = '&#9654;'; el.btnPlayM.innerHTML = '&#9654;';
+      salvarPosicao(true);   // CONTINUAR: grava o ponto na hora da pausa
+    });
     audio.addEventListener('ended', function () { audioTerminou(); });
     audio.addEventListener('error', function () { falhou(); });
+
+    // CONTINUAR: fechar o app ou trocar de aba tambem grava o ponto (no
+    // iPhone o 'unload' nao dispara nunca).
+    window.addEventListener('pagehide', function () { salvarPosicao(true); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) salvarPosicao(true);
+    });
 
     el.lista.addEventListener('click', function (ev) {
       var filtro = ev.target.closest('[data-filtro]');
@@ -292,6 +305,14 @@
         var f = E.faixasPorId[it.dataset.loteId];
         if (f) tocarLista([f], 0);
       }
+    });
+
+    // ---- CONTINUAR: retomar o episodio que ficou pela metade ----
+    if (el.continuar) el.continuar.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-cont-continuar]');
+      if (!b) return;
+      var f = E.faixasPorId[b.dataset.contContinuar];
+      if (f) tocarLista([f], 0);
     });
 
     el.fila.addEventListener('click', function (ev) {
@@ -457,6 +478,7 @@
     renderLista();
     renderFila();
     renderLote();
+    renderContinuar();   // o card "Continuar" (episodio que ficou pela metade)
     // o relogio do terco depende do manifesto (a duracao real do audio) — sem
     // este redesenhe, a tela ficava mostrando 22:00 ate o manifesto chegar
     renderTerco();
@@ -471,7 +493,7 @@
       l = ids.map(function (i) { return E.faixasPorId[i]; }).filter(Boolean);
     } else if (E.view === 'radio') l = [];
     else if (E.view === 'spotify') l = [];
-    else if (E.view === 'trilhas') l = faixasTrilha();
+    else if (E.view === 'trilhas' || E.view === 'acervo') l = faixasTrilha();
     else if (E.view.indexOf('playlist:') === 0) {
       var pl = E.view.slice(9);
       l = E.faixas.filter(function (f) { return f.playlist === pl; });
@@ -517,17 +539,17 @@
         ? ('Conectado como ' + (u ? (u.display_name || u.id) : '') + ' · ' + E.sp.playlists.length + ' playlists')
         : 'Conecte sua conta Spotify (Ajustes) para ver suas playlists, inclusive as privadas';
       aplicarCapa(el.heroCapa, '', '#1ed760');
-    } else if (E.view === 'trilhas') {
+    } else if (E.view === 'trilhas' || E.view === 'acervo') {
       var ts = faixasTrilha();
       var assuntos = assuntosPresentes(ts);
       var ouv = quantidadeOuvidos(ts);
       var peso = ts.reduce(function (a, f) { return a + (f.bytes || 0); }, 0);
       el.heroTipo.textContent = 'ESTUDO';
-      el.heroTitulo.textContent = 'Trilhas de estudo';
+      el.heroTitulo.textContent = (E.view === 'acervo') ? 'Acervo' : 'Estudo';
       el.heroSub.textContent = ts.length
         ? (ts.length + ' podcasts · ' + tempoTotal(ts) + ' · ' + (peso / 1048576).toFixed(0) + ' MB · ' +
            assuntos.length + ' assuntos · ' +
-           (ouv ? ouv + ' de ' + ts.length + ' já escutados' : 'nenhum escutado ainda') + ' · 40 min/dia')
+           (ouv ? ouv + ' de ' + ts.length + ' já escutados' : 'nenhum escutado ainda'))
         : 'Conteudo de estudo (IA, tributacao, empreendedorismo, dia a dia) — ainda nao baixado';
       aplicarCapa(el.heroCapa, '', '#9b7ff0');
     } else {
@@ -563,6 +585,15 @@
   function renderLista() {
     if (E.view === 'radio') return renderRadio();
     if (E.view === 'spotify') return renderSpotify();
+    // 15/12/2026: na tela de ESTUDO a lista de verdade e o card da semana — o
+    // "Acervo" (a lista completa, agrupada) foi pro menu. Aqui nao ha lista.
+    if (E.view === 'trilhas') {
+      el.lista.innerHTML = '';
+      el.vazio.hidden = true;
+      if (el.toolbar) el.toolbar.hidden = true;
+      return;
+    }
+    if (el.toolbar) el.toolbar.hidden = false;
     var l = filtroEstudo();
     el.vazio.hidden = l.length > 0;
     if (!l.length) {
@@ -572,9 +603,9 @@
       return;
     }
     var html = '';
-    // na view de estudo, agrupa as aulas por playlist (9 trilhas) - senao
-    // vira uma lista solta de 45 itens sem contexto
-    var agruparPl = (E.view === 'trilhas');
+    // no ACERVO, agrupa por assunto/trilha (a tela de Estudo usa o card da
+    // semana; a lista completa foi pro menu)
+    var agruparPl = (E.view === 'acervo');
     var grupoAtual = '';
     var grupoAssunto = '';
     var ordem = [];
@@ -650,6 +681,8 @@
         '<div class="l-main"><div class="l-titulo">' + esc(f.titulo) + '</div>' +
         '<div class="l-artista">' + esc(f.artista || '—') +
         (agruparPl && f.bytes ? '<span class="dim-mb"> · ' + (f.bytes / 1048576).toFixed(1) + ' MB</span>' : '') +
+        (agruparPl ? '<span class="pos-tag" data-pos-id="' + esc(f.id) + '"' +
+          (posDe(f.id) ? '' : ' hidden') + '>⏸ ' + (posDe(f.id) ? mmss(posDe(f.id)) : '') + '</span>' : '') +
         '</div></div>' +
         '<div class="l-pasta">' + dimensao + '</div>' +
         '<div class="l-dur">' + (f.duracao ? mmss(f.duracao) : '—') + '</div>' +
@@ -766,7 +799,9 @@
       '</div>' +
       '<div class="lote-info">' +
         '<div class="lote-titulo">' + esc(f.titulo) + '</div>' +
-        '<div class="lote-meta">' + esc(meta) + '</div>' +
+        '<div class="lote-meta">' + esc(meta) +
+          '<span class="pos-tag" data-pos-id="' + esc(f.id) + '"' +
+          (ok || !posDe(f.id) ? ' hidden' : '') + '>⏸ ' + (posDe(f.id) ? mmss(posDe(f.id)) : '') + '</span></div>' +
       '</div>' +
       '<button class="lote-ok' + (ok ? ' on' : '') + '" data-lote-ouvido="' + esc(f.id) + '" title="' +
         (ok ? 'Voltar pra lista (não ouvi)' : 'Marcar como ouvido') + '">&#10003;</button>' +
@@ -797,23 +832,14 @@
     for (var id in E.estudo.vistos) {
       if (!E.faixasPorId[id]) { delete E.estudo.vistos[id]; mudou = true; }
     }
-    if (E.foco && E.foco.vistos && E.foco.vistos.length) {
-      var antes = E.foco.vistos.length;
-      E.foco.vistos = E.foco.vistos.filter(function (i) { return !!E.faixasPorId[i]; });
-      if (E.foco.vistos.length !== antes) { mudou = true; }
+    // a posicao salva de um episodio que saiu do app tambem vai fora
+    // (15/12/2026: o card "Continuar" nao pode oferecer episodio fantasma)
+    for (var pid in E.pos) {
+      if (!E.faixasPorId[pid]) { delete E.pos[pid]; mudou = true; }
     }
-    // os dias do FOCO DE HOJE que apontam pra um episodio que saiu do app
-    // (ele aparecia com o podcast velho no card) -> fora
-    if (E.foco && E.foco.dias) {
-      for (var d in E.foco.dias) {
-        var reg = E.foco.dias[d];
-        if (reg && reg.id && !E.faixasPorId[reg.id]) {
-          delete E.foco.dias[d];
-          mudou = true;
-        }
-      }
-    }
-    if (mudou) { gravarEstudo(); gravarFoco(); }
+    // 15/12/2026: o FOCO DE HOJE (com o episodio do dia) nao existe mais —
+    // sobrou so a sequencia, que nao aponta pra nenhum episodio.
+    if (mudou) { gravarEstudo(); gravarPos(); }
   }
 
   function gravarEstudo() {
@@ -823,12 +849,16 @@
   function marcarOuvido(id, on) {
     if (!id) return;
     if (on === undefined) on = !E.estudo.vistos[id];
-    if (on) E.estudo.vistos[id] = hoje(); else delete E.estudo.vistos[id];
+    if (on) {
+      E.estudo.vistos[id] = hoje();
+      apagarPosicao(id);   // ja ouviu: a posicao salva nao serve mais
+    } else delete E.estudo.vistos[id];
     gravarEstudo();
     renderLista();
     renderHero();
     renderFoco();
     renderLote();
+    renderContinuar();
   }
 
   function quantidadeOuvidos(l) {
@@ -839,20 +869,139 @@
 
   function filtroEstudo() {
     var l = listaAtual();
-    if (E.view !== 'trilhas' || E.estudo.filtro === 'todos') return l;
+    if (E.view !== 'trilhas' && E.view !== 'acervo') return l;
+    if (E.estudo.filtro === 'todos') return l;
     return l.filter(function (f) {
       var v = !!E.estudo.vistos[f.id];
       return E.estudo.filtro === 'falta' ? !v : v;
     });
   }
 
-  // ---------------------------------------------------------------- foco de hoje (estudo)
+  // ---------------------------------------------------------------- CONTINUAR DE ONDE PAROU
+  // 15/12/2026: o dono parou no meio de um estudo e o app nao guardava o ponto
+  // ("eu preciso continuar a outra metade pra eu continuar meu estudo...
+  //  nao consigo registrar total, porque as vezes fica faltando pedaco").
+  //
+  // A posicao fica NO APARELHO (localStorage 'ms.pos'), 1 entrada por episodio:
+  //    { "<id>": { s: <segundo>, d: <quando salvou> } }
+  // Sem servidor, sem nuvem: o celular e o PC sao estados separados.
+  var POS_MIN = 30;          // so vale a pena retomar com 30 s ou mais
+  var POS_GRAVA_MS = 10000;  // de quanto em quanto tempo grava no storage
+
+  function carregarPos() {
+    try {
+      var d = JSON.parse(localStorage.getItem(K.pos) || '{}');
+      E.pos = (d && typeof d === 'object') ? d : {};
+    } catch (e) { E.pos = {}; }
+  }
+  function gravarPos() {
+    try { localStorage.setItem(K.pos, JSON.stringify(E.pos)); } catch (e) { /* cota cheia */ }
+  }
+  function posDe(id) {
+    var p = E.pos[id];
+    if (!p) return 0;
+    if (typeof p === 'number') return p;   // formato antigo (so os segundos)
+    return p.s || 0;
+  }
+  function posDataDe(id) {
+    var p = E.pos[id];
+    if (!p || typeof p === 'number') return 0;
+    return p.d || 0;
+  }
+  function apagarPosicao(id) {
+    if (!id || !E.pos[id]) return;
+    delete E.pos[id];
+    gravarPos();
+    renderContinuar();
+    atualizarEtiquetasPos();
+  }
+  // grava o ponto do que esta tocando. O timeupdate dispara umas 4x por
+  // segundo: o throttle de 10 s evita martelar o localStorage.
+  function salvarPosicao(forcar) {
+    var f = E._atual;
+    if (!f || !audio) return;
+    // so o ESTUDO guarda posicao: e o que o dono pediu (a trilha dele)
+    if (f.origem !== 'trilha') return;
+    var t = audio.currentTime || 0;
+    if (!t || !isFinite(t) || t < 1) return;
+    if (!forcar && Math.abs(t - posDe(f.id)) < (POS_GRAVA_MS / 1000)) return;
+    E.pos[f.id] = { s: Math.floor(t), d: Date.now() };
+    gravarPos();
+    renderContinuar();
+    atualizarEtiquetasPos();
+  }
+  // ⚠️ o iPhone IGNORA o currentTime setado ANTES do loadedmetadata -> o
+  // seek so funciona depois que a metadata chega. E o src pode trocar depois
+  // (cache offline / outra origem), por isso o seek e refeito aqui.
+  function retomarPosicao() {
+    if (!E._atual || !audio || !E._posAlvo) return;
+    var pos = E._posAlvo;
+    if (audio.duration && isFinite(audio.duration) && pos >= audio.duration - 1) return;
+    try {
+      audio.currentTime = pos;
+      el.tDecorrido.textContent = mmss(pos);
+      if (!E._posAvisado) {
+        E._posAvisado = true;
+        toast('▶ Continuando de ' + mmss(pos), 3200);
+      }
+    } catch (e) { /* ignora */ }
+  }
+  // o episodio que ficou pela metade (o mais recente)
+  function melhorPausado() {
+    var melhor = null;
+    for (var id in E.pos) {
+      if (!E.pos.hasOwnProperty(id)) continue;
+      var s = posDe(id);
+      if (s < POS_MIN) continue;
+      var f = E.faixasPorId[id];
+      if (!f) continue;               // episodio que saiu do app
+      var d = posDataDe(id);
+      if (!melhor || d > melhor.d) melhor = { id: id, s: s, d: d, f: f };
+    }
+    return melhor;
+  }
+  function renderContinuar() {
+    var sec = el.continuar;
+    if (!sec) return;
+    if (E.view !== 'trilhas') { sec.hidden = true; return; }
+    var m = melhorPausado();
+    if (!m) { sec.hidden = true; sec.innerHTML = ''; return; }
+    sec.hidden = false;
+    var dur = m.f.duracao || 0;
+    var restam = dur ? Math.max(0, dur - m.s) : 0;
+    var meta = (dur && restam <= POS_MIN)
+      ? ('falta ' + mmss(restam) + ' pra terminar')
+      : ('parou em ' + mmss(m.s) + (dur ? ' de ' + mmss(dur) : ''));
+    var capa = m.f.capa ? '<img src="' + esc(m.f.capa) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '';
+    sec.innerHTML =
+      '<div class="cont-topo"><span class="foco-tag">CONTINUAR</span>' +
+      '<span class="cont-meta">' + esc(meta) + '</span></div>' +
+      '<div class="cont-corpo">' +
+        '<div class="cont-capa">' + capa + '</div>' +
+        '<div class="cont-info"><div class="cont-titulo">' + esc(m.f.titulo) + '</div>' +
+        '<div class="cont-sub">' + esc(m.f.artista || '') + '</div></div>' +
+        '<button class="btn-play" data-cont-continuar="' + esc(m.id) + '">&#9654; Continuar</button>' +
+      '</div>';
+  }
+  // atualiza so a etiqueta "⏸ mm:ss" (sem redesenhar a lista toda)
+  function atualizarEtiquetasPos() {
+    var els = document.querySelectorAll('[data-pos-id]');
+    for (var i = 0; i < els.length; i++) {
+      var id = els[i].getAttribute('data-pos-id');
+      var s = posDe(id);
+      els[i].textContent = s ? ('⏸ ' + mmss(s)) : '';
+      els[i].hidden = !s;
+    }
+  }
+
+  // ---------------------------------------------------------------- sequencia (estudo)
   function carregarFoco() {
     try {
       var d = JSON.parse(localStorage.getItem(K.foco) || '{}');
+      // 15/12/2026: sobrou so a sequencia (dias + contador). O "vistos" (o que
+      // o FOCO ja sugeriu) e o "timer" (os 40 min) sairam.
       E.foco = {
-        dias: d.dias || {}, sequencia: d.sequencia || 0,
-        ultimoDia: d.ultimoDia || '', vistos: d.vistos || [], timer: d.timer || null
+        dias: d.dias || {}, sequencia: d.sequencia || 0, ultimoDia: d.ultimoDia || ''
       };
     } catch (e) { /* estado corrompido: comeca limpo */ }
   }
@@ -886,87 +1035,21 @@
     return out;
   }
 
-  // o item do dia: gira os assuntos e pega o primeiro que ele ainda nao viu
-  function itemDoDia() {
-    var ts = faixasTrilha();
-    if (!ts.length) return null;
-    var feitos = Object.keys(E.foco.dias || {}).length;
-    var assuntos = assuntosPresentes(ts);
-    if (!assuntos.length) return ts[0];
-    var assunto = assuntos[feitos % assuntos.length];
-    var doAssunto = ts.filter(function (f) { return f.assunto === assunto; });
-    var vistos = E.foco.vistos || [];
-    // primeiro o que ele ainda NAO ouviu (o foco de hoje nao repete episode)
-    var naoOuvidos = doAssunto.filter(function (f) {
-      return vistos.indexOf(f.id) < 0 && !E.estudo.vistos[f.id];
-    });
-    // o bloco do dia e de 40 min: primeiro o que CABE no bloco. O lote da
-    // semana tem podcast de 2 h — esse fica na LISTA DA SEMANA (ele escolhe
-    // quando), e o foco do dia nao quebra por causa dele.
-    var cabem = naoOuvidos.filter(function (f) {
-      return !f.duracao || f.duracao <= (FOCO_MIN * 60 + 60);
-    });
-    if (cabem.length) return cabem[0];
-    if (naoOuvidos.length) {
-      // nenhum cabe no bloco: pega o mais curto (o menos longo de ouvir)
-      var copia = naoOuvidos.slice().sort(function (a, b) {
-        return (a.duracao || 0) - (b.duracao || 0);
-      });
-      return copia[0];
-    }
-    var novos = doAssunto.filter(function (f) { return vistos.indexOf(f.id) < 0; });
-    return novos[0] || doAssunto[0];
-  }
-
-  function restamSegundos() {
-    if (!E.foco.timer || !E.foco.timer.alvo) return FOCO_MIN * 60;
-    return Math.max(0, Math.round((E.foco.timer.alvo - Date.now()) / 1000));
-  }
-
-  function tiqueFoco() {
-    if (!E.foco.timer || E.view !== 'trilhas') return;
-    var r = restamSegundos();
-    if (r <= 0) {
-      E.foco.timer = null;
-      gravarFoco();
-      toast('⏰ Tempo de 40 min concluído! Marque como concluído.', 5000);
-    }
-    renderFoco();
-  }
-
-  function iniciarFoco() {
-    var item = itemDoDia();
-    if (!item) { toast('Nenhuma trilha de estudo ainda'); return; }
-    E.foco.timer = { alvo: Date.now() + FOCO_MIN * 60 * 1000 };
-    gravarFoco();
-    renderFoco();
-    // comeca a ouvir o item do dia
-    var l = listaAtual();
-    var idx = -1;
-    for (var i = 0; i < l.length; i++) { if (l[i].id === item.id) { idx = i; break; } }
-    if (idx >= 0) tocarLista(l, idx);
-    else if (E.faixasPorId[item.id]) carregarFaixa(E.faixasPorId[item.id], true);
-  }
-
-  function pausarFoco() {
-    E.foco.timer = null;
-    gravarFoco();
-    renderFoco();
-  }
+  // (15/12/2026: o "item do dia" — que girava os assuntos e escolhia o
+  //  episodio — e o cronometro de 40 min saíram. O dono quer escolher o
+  //  episodio; sobrou so a sequencia, no card do rodape da tela de Estudo.)
 
   function concluirFoco() {
-    var item = itemDoDia();
+    // so a sequencia: marca o dia de hoje. Nao tem item do dia nem timer
+    // (15/12/2026 — o dono tirou o cronometro e a sugestao).
     var d = hoje();
-    E.foco.dias[d] = { id: item ? item.id : '', assunto: item ? (item.assunto || '') : '', concluido: true };
+    if ((E.foco.dias || {})[d]) { toast('Ja concluindo hoje :)'); return; }
+    E.foco.dias[d] = { concluido: true };
     E.foco.sequencia = (E.foco.ultimoDia === ontem()) ? (E.foco.sequencia + 1) : 1;
     E.foco.ultimoDia = d;
-    if (item && (E.foco.vistos || []).indexOf(item.id) < 0) {
-      E.foco.vistos = (E.foco.vistos || []).concat([item.id]);
-    }
-    E.foco.timer = null;
     gravarFoco();
     renderFoco();
-    toast('✅ Foco de hoje concluído! ' + E.foco.sequencia + ' ' +
+    toast('✅ ' + E.foco.sequencia + ' ' +
       (E.foco.sequencia === 1 ? 'dia seguido' : 'dias seguidos'), 4000);
   }
 
@@ -976,43 +1059,12 @@
     el.foco.hidden = !visivel;
     if (!visivel) return;
 
-    var item = itemDoDia();
     var feitoHoje = !!(E.foco.dias || {})[hoje()];
-
-    if (!item) {
-      el.focoAssunto.textContent = '—';
-      el.focoTitulo.textContent = 'Nenhuma trilha de estudo ainda';
-      el.focoMeta.textContent = 'Quando o conteudo de estudo for baixado, ele aparece aqui.';
-      el.focoRelogio.textContent = FOCO_MIN + ':00';
-      el.focoBarra.style.width = '0%';
-      el.focoStreak.textContent = '';
-      el.btnFocoComecar.disabled = true;
-      el.btnFocoFeito.disabled = true;
-      el.focoCapa.style.background = 'linear-gradient(145deg,#9b7ff0,#101014)';
-      return;
-    }
-
-    el.focoAssunto.textContent = item.assunto || 'Estudo';
-    el.focoTitulo.textContent = item.titulo;
-    el.focoMeta.textContent = [item.artista, item.duracao ? mmss(item.duracao) : ''].filter(Boolean).join(' · ');
-
-    var rest = restamSegundos();
-    el.focoRelogio.textContent = mmss(rest);
-    el.focoBarra.style.width = Math.max(0, Math.min(100, 100 - (rest / (FOCO_MIN * 60)) * 100)) + '%';
-
     el.focoStreak.textContent = E.foco.sequencia > 0
       ? ('🔥 ' + E.foco.sequencia + ' ' + (E.foco.sequencia === 1 ? 'dia' : 'dias') + ' seguidos')
       : 'Comece hoje';
-
-    el.btnFocoComecar.disabled = false;
     el.btnFocoFeito.disabled = feitoHoje;
     el.btnFocoFeito.textContent = feitoHoje ? '✔ Feito hoje' : '✔ Concluí';
-    el.btnFocoComecar.innerHTML = E.foco.timer
-      ? '<span>⏸</span> Pausar'
-      : (feitoHoje ? '<span>▶</span> Ouvir de novo' : '<span>▶</span> Começar (40 min)');
-
-    var pl = E.playlistMap[item.playlist];
-    aplicarCapa(el.focoCapa, (pl && pl.capa) || item.capa || '', corDe(item.assunto || 'estudo'));
   }
 
   // ---------------------------------------------------------------- terco (rezar todo dia)
@@ -1430,11 +1482,17 @@
   }
 
   function carregarFaixa(f, autoPlay) {
+    // CONTINUAR: fecha o ponto do que estava tocando antes de trocar
+    salvarPosicao(true);
     var urls = origemDe(f);
     if (!urls.length) { toast('Sem origem de audio configurada'); return; }
     E._tentativas = urls.slice();
     E._atual = f;
     E._indiceTentativa = 0;
+    // onde ele parou neste episodio (o iPhone so aceita o seek depois do
+    // loadedmetadata — por isso o alvo fica guardado aqui)
+    E._posAlvo = posDe(f.id);
+    E._posAvisado = false;
     pintarAgoraTocando(f);
     aplicarVelocidade(f);
     el.npOrigem.textContent = 'carregando…';
@@ -1584,7 +1642,7 @@
 
   function anterior() {
     if (!E.tocadas.length) return;
-    if (audio.currentTime > 4) { audio.currentTime = 0; return; }
+    if (audio.currentTime > 4) { audio.currentTime = 0; E._posAlvo = 0; return; }
     E.idx = (E.idx - 1 + E.tocadas.length) % E.tocadas.length;
     carregarFaixa(E.tocadas[E.idx], true);
     renderLista();
@@ -1596,6 +1654,7 @@
     if (t0 && t0.origem === 'trilha' && !E.estudo.vistos[t0.id]) {
       E.estudo.vistos[t0.id] = hoje();
       gravarEstudo();
+      apagarPosicao(t0.id);   // terminou: a posicao salva nao serve mais
       renderLista();
       renderHero();
       renderLote();
@@ -1615,6 +1674,7 @@
     el.seek.value = Math.round((audio.currentTime / audio.duration) * 1000);
     el.tDecorrido.textContent = mmss(audio.currentTime);
     garantirVelocidade();
+    salvarPosicao(false);   // CONTINUAR: grava o ponto a cada ~10 s
   }
 
   function atualizarBotoesModo() {

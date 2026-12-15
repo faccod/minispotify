@@ -22,3 +22,7 @@ biblioteca/
 dados/download-trilhas.json
 dados/download-trilhas.log
 dados/sync.log
+
+# acervo antigo em RESERVA (1,69 GB / 136 arquivos) que ficou dentro do repo:
+# fica salvo NO DISCO, mas NUNCA sobe pro git nem pro GitHub Pages.
+/_backup_audio/

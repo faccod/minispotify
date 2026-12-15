@@ -11,7 +11,7 @@
  * O service worker busca em no-cors (resposta opaca) e guarda no cache;
  * o <audio> pede a URL de MESMA ORIGEM e o SW devolve do cache.
  */
-var CACHE = 'minispotify-v3';
+var CACHE = 'minispotify-v4';
 var CACHE_AUDIO = 'minispotify-audio-v1';
 
 var SHELL = [

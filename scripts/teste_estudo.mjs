@@ -1,17 +1,17 @@
-/* Teste da view de ESTUDO: capa, dimensao e o marcador de "ja ouviu".
+/* Teste do ACERVO de estudo: capa, dimensao e o marcador de "ja ouviu".
  *
- *   node scripts/teste_estudo.mjs [http://127.0.0.1:8787/]
+ *   node scripts/teste_estudo.mjs [https://faccod.github.io/minispotify/]
  *
  * Confere:
- *   - a lista de estudo mostra a capa de cada podcast
+ *   - a lista de estudo (view "Acervo") mostra a capa de cada podcast
  *   - o cabecalho de cada trilha traz a dimensao (N episodios · tempo · MB)
  *   - o botao "ouvido" marca, salva no aparelho e filtra a lista
  *   - o hero conta quantos ja foram escutados
- *   - o Foco de hoje nao repete o que ja ouviu
+ *   - a tela de Estudo mostra o card da semana (e nao tem mais "Foco de hoje")
  */
 import { abrirChrome, sleep } from './cdp.mjs';
 
-const URL_APP = process.argv[2] || 'http://127.0.0.1:8787/';
+const URL_APP = process.argv[2] || 'https://faccod.github.io/minispotify/';
 const PORTA = 9226;
 
 const ok = (m) => console.log('  [OK] ' + m);
@@ -27,9 +27,9 @@ async function main() {
       }
       return -1;`);
 
-    // 1) a view de estudo
+    // 1) a view de estudo (a lista completa mora no ACERVO, no menu)
     const v = await cdp.avaliar(`
-      const b = document.querySelector('#nav [data-view="trilhas"]');
+      const b = document.querySelector('#nav [data-view="acervo"]');
       if (!b) return { erro: 'botao do menu ausente' };
       b.click();
       await new Promise(r => setTimeout(r, 900));
@@ -111,22 +111,24 @@ async function main() {
     if (filtros.falta === filtros.todos - 1) ok('filtro "falta ouvir" esconde o marcado'); else fail('falta ouvir: ' + filtros.falta);
     if (filtros.todos === esperado) ok('filtro "todos" volta a ' + esperado); else fail('todos: ' + filtros.todos);
 
-    // 4) o Foco de hoje nao repete o que ja ouviu
+    // 4) a tela de ESTUDO: card da semana e nada de "Foco de hoje" (15/12/2026)
     const foco = await cdp.avaliar(`
-      const titulo = document.getElementById('focoTitulo').textContent;
-      const linhaMarcada = document.querySelector('.linha.estudo.ouvido .l-titulo');
+      document.querySelector('#nav [data-view="trilhas"]').click();
+      await new Promise(r => setTimeout(r, 800));
+      const txt = document.body.innerText;
       return {
-        titulo: titulo,
-        tituloMarcado: linhaMarcada ? linhaMarcada.textContent : '',
+        lote: !document.getElementById('lote').hidden,
+        itens: document.querySelectorAll('#loteTemas .lote-item').length,
+        temFocoHoje: /FOCO DE HOJE/i.test(txt),
+        temRelogio: !!document.getElementById('focoRelogio'),
+        sequencia: (document.getElementById('focoStreak') || {}).textContent || '',
       };`);
     console.log('  -> ' + JSON.stringify(foco));
-    if (foco.titulo) ok('foco de hoje: ' + foco.titulo.slice(0, 46));
-    else fail('foco de hoje vazio');
-    if (foco.titulo && foco.tituloMarcado && foco.titulo !== foco.tituloMarcado) {
-      ok('foco de hoje pulou o episodio ja ouvido');
-    } else {
-      fail('foco de hoje repetiu o episodio ouvido: ' + foco.titulo);
-    }
+    if (foco.lote && foco.itens > 0) ok('tela de Estudo: card da semana com ' + foco.itens + ' itens');
+    else fail('card da semana: ' + JSON.stringify(foco));
+    if (!foco.temFocoHoje && !foco.temRelogio) ok('nada de "Foco de hoje" na tela de Estudo');
+    else fail('ainda tem Foco de hoje');
+    if (foco.sequencia) ok('sequencia: ' + foco.sequencia); else fail('sequencia vazia');
 
     console.log('');
     console.log(process.exitCode ? 'RESULTADO: FALHOU' : 'RESULTADO: TUDO PASSOU');

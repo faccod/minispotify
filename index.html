@@ -35,7 +35,8 @@
       <button class="nav-item" data-view="radio"><span class="ni-ico">&#9787;</span>Rádio</button>
 
       <div class="nav-grupo">Estudo</div>
-      <button class="nav-item" data-view="trilhas"><span class="ni-ico">&#128218;</span>Trilhas de estudo</button>
+      <button class="nav-item" data-view="trilhas"><span class="ni-ico">&#128218;</span>Estudo</button>
+      <button class="nav-item" data-view="acervo"><span class="ni-ico">&#128193;</span>Acervo</button>
 
       <div class="nav-grupo">Fé</div>
       <button class="nav-item" data-view="terco"><span class="ni-ico">&#128591;</span>Terço do dia</button>
@@ -80,28 +81,11 @@
         </div>
       </section>
 
-      <section class="foco" id="foco" hidden>
-        <div class="foco-topo">
-          <span class="foco-tag">FOCO DE HOJE</span>
-          <span class="foco-streak" id="focoStreak"></span>
-        </div>
-        <div class="foco-corpo">
-          <div class="foco-capa" id="focoCapa"></div>
-          <div class="foco-info">
-            <div class="foco-assunto" id="focoAssunto">—</div>
-            <div class="foco-titulo" id="focoTitulo">—</div>
-            <div class="foco-meta" id="focoMeta"></div>
-          </div>
-          <div class="foco-timer">
-            <div class="foco-relogio" id="focoRelogio">40:00</div>
-            <div class="foco-barra"><span id="focoBarra"></span></div>
-            <div class="foco-botoes">
-              <button class="btn-play" id="btnFocoComecar"><span>&#9654;</span> Come&ccedil;ar (40 min)</button>
-              <button class="btn-ghost" id="btnFocoFeito">&#10004; Conclu&iacute;i</button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <!-- ============ CONTINUAR DE ONDE PAROU ============ -->
+      <!-- aparece so quando tem episodio de estudo pausado (posicao salva no
+           aparelho). 15/12/2026: o dono parou no meio de um estudo e o app
+           nao guardava o ponto. -->
+      <section class="continuar" id="continuar" hidden></section>
 
       <section class="lote" id="lote" hidden>
         <div class="foco-topo">
@@ -109,6 +93,19 @@
           <span class="foco-streak" id="loteProgresso"></span>
         </div>
         <div class="lote-temas" id="loteTemas"></div>
+      </section>
+
+      <!-- ============ SEQUENCIA (era o card FOCO DE HOJE) ============ -->
+      <!-- 15/12/2026: o dono tirou o cronometro de 40 min e a sugestao do dia.
+           Fica so o contador de dias seguidos + o botao "Conclui". -->
+      <section class="foco" id="foco" hidden>
+        <div class="foco-topo">
+          <span class="foco-tag">SEQUÊNCIA</span>
+          <span class="foco-streak" id="focoStreak"></span>
+        </div>
+        <div class="foco-botoes">
+          <button class="btn-ghost" id="btnFocoFeito">&#10004; Conclu&iacute;i</button>
+        </div>
       </section>
 
       <section class="terco" id="terco" hidden>

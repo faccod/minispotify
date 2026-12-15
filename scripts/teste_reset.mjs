@@ -120,15 +120,13 @@ async function main() {
       ok('podou os velhos (so ficou a marca do lote)');
     else fail('marcas depois da poda: ' + JSON.stringify(depois3.vistos));
 
-    // 4) o FOCO DE HOJE apontando pra um episodio VELHO (que saiu do app):
-    //    a poda tem que tirar e o card mostrar um episodio que existe no app
+    // 4) o card "CONTINUAR" apontando pra um episodio VELHO (que saiu do app):
+    //    a poda tem que tirar o episodio fantasma e deixar o que existe
     await cdp.avaliar(`
-      const f = JSON.parse(localStorage.getItem('ms.foco') || '{}');
-      f.dias = f.dias || {};
-      const d = new Date();
-      const hj = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-      f.dias[hj] = { id: 'vH5bKn0aVFs', assunto: 'Tributario', concluido: false };
-      localStorage.setItem('ms.foco', JSON.stringify(f));
+      localStorage.setItem('ms.pos', JSON.stringify({
+        'vH5bKn0aVFs': { s: 120, d: Date.now() },
+        'q6KQefu-d04': { s: 90, d: Date.now() + 1000 }
+      }));
       return 1;`);
     await recarregar(cdp);
     await cdp.avaliar(`
@@ -136,19 +134,22 @@ async function main() {
       await new Promise(r => setTimeout(r, 1200));
       return 1;`);
     const depois4 = await cdp.avaliar(`
-      const titulo = (document.getElementById('focoTitulo') || {}).textContent || '';
-      const man = await (await fetch('dados/playlist.json', { cache: 'no-cache' })).json();
-      const titulos = man.faixas.map(f => f.titulo);
-      const f = JSON.parse(localStorage.getItem('ms.foco') || '{}');
-      const d = new Date();
-      const hj = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-      return { titulo: titulo, noApp: titulos.indexOf(titulo) >= 0, total: man.faixas.length,
-               diaVelho: !!(f.dias && f.dias[hj] && f.dias[hj].id === 'vH5bKn0aVFs') };`);
+      const p = JSON.parse(localStorage.getItem('ms.pos') || '{}');
+      const card = document.getElementById('continuar');
+      const btn = document.querySelector('#continuar [data-cont-continuar]');
+      return {
+        ids: Object.keys(p),
+        cardVisivel: !!card && !card.hidden,
+        cardId: btn ? btn.getAttribute('data-cont-continuar') : '',
+        meta: (document.querySelector('#continuar .cont-meta') || {}).textContent || '',
+      };`);
     console.log('  -> ' + JSON.stringify(depois4));
-    if (depois4.noApp) ok('foco de hoje mostra um episodio que EXISTE no app: ' + depois4.titulo.slice(0, 40));
-    else fail('foco de hoje aponta pra episodio que nao esta no app: ' + depois4.titulo);
-    if (!depois4.diaVelho) ok('podou o dia do foco que apontava pro episodio velho');
-    else fail('o dia velho do foco continua');
+    if (depois4.ids.length === 1 && depois4.ids[0] === 'q6KQefu-d04')
+      ok('podou a posicao do episodio velho (so ficou a do lote)');
+    else fail('posicoes depois da poda: ' + JSON.stringify(depois4.ids));
+    if (depois4.cardVisivel && depois4.cardId === 'q6KQefu-d04')
+      ok('o card "Continuar" oferece o episodio que EXISTE no app (' + depois4.meta + ')');
+    else fail('card Continuar: ' + JSON.stringify(depois4));
 
     // 5) o service worker tem que buscar o app SEM cache HTTP (o Pages manda
     //    max-age=600 e o celular ficava 10 min com a lista antiga)
@@ -158,7 +159,7 @@ async function main() {
     console.log('  -> ' + JSON.stringify(sw));
     if (sw.noCache) ok('service worker busca o app sem cache HTTP (nada de lista velha)');
     else fail('service worker ainda usa o cache HTTP');
-    if (sw.versao === 'minispotify-v3') ok('cache do app renewed: ' + sw.versao);
+    if (sw.versao === 'minispotify-v4') ok('cache do app renewed: ' + sw.versao);
     else fail('versao do cache: ' + sw.versao);
   } finally {
     chrome.kill();
