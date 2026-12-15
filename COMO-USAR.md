@@ -28,21 +28,32 @@
 | Grupo | O que tem |
 |---|---|
 | **Música** | Todas as músicas · Favoritas · Vistas recentemente · Rádio |
-| **Estudo** | **Trilhas de estudo** — as aulas agrupadas por trilha, na ordem do ciclo (IA → Tributário → Empreendedorismo → Dia a dia) |
+| **Estudo** | **Estudo** — os episódios da semana + o card "Continuar" · **Acervo** — a lista toda, agrupada, com filtros |
 | **Fé** | **Terço do dia** |
 | **Minhas playlists** | as playlists que você me mandou por link (+ a do terço) |
 | **Conta** | **Conectar Spotify** · Ajustes |
 
-### 🎓 Foco de hoje (40 min de estudo)
+### ▶ Continuar de onde parou
 
-Na lateral → **"Trilhas de estudo"**. O card **FOCO DE HOJE** traz:
-- a aula do dia (rotação: **IA → Tributário → Empreendedorismo → Dia a dia**)
-- ⏱️ cronômetro de **40 min** com barra de progresso
-- 🔥 **sequência de dias seguidos**
-- botão **"✔ Concluí"** → marca o dia e sobe a sequência
+Se você parar no meio de um episódio, o app **guarda o ponto** e volta pra lá
+depois. É só aparecer o card **"CONTINUAR"** no topo da tela de estudo:
 
-Cada bloco: 1 episódio principal (25–35 min) + 1 mais curto (10–15 min).
-Quase tudo está em português.
+- a capa e o nome do episódio
+- *"parou em 32:10 de 1:43:57"*
+- botão **▶ Continuar** → volta exatamente naquele ponto
+
+No meio da lista, o episódio que ficou pela metade aparece com a etiqueta
+**"⏸ 32:10"**. Quando o episódio **termina** (ou você marca o ✔), o ponto
+**apaga** — não sobra nada.
+
+> 💡 O ponto fica **no seu aparelho** (celular e PC são separados). E se você
+> arrastar a barra de progresso na mão, o app para de insistir no ponto salvo.
+
+### 🔥 Sequência (no rodapé da tela de estudo)
+
+Uma linha só, no fim da tela: **"🔥 3 dias seguidos"** e o botão **"✔ Concluí"**
+— que marca o estudo do dia e sobe o contador. Sem cronômetro, sem sugestão de
+episódio: **você é quem escolhe o que ouvir.**
 
 > **O conteúdo é podcast de conversa** (entrevista, P&R, mesa de podcast) —
 > escolhido pra você **ouvir**, não pra assistir: nada de aula com slide ou
@@ -51,9 +62,9 @@ Quase tudo está em português.
 
 #### 👀 Ver os podcasts e saber o que você já ouviu
 
-Na lista de estudo, cada podcast mostra a **capa**, o **tamanho em MB** e a
-duração. O cabeçalho de cada trilha diz o total: *"5 episódios · 1h 55min ·
-79 MB"*.
+Na lateral → **"Acervo"** (a lista completa). Cada podcast mostra a **capa**,
+o **tamanho em MB** e a duração. O cabeçalho de cada trilha diz o total: *"5
+episódios · 1h 55min · 79 MB"*.
 
 **O botão ✔** marca o episódio como ouvido — e ele **marca sozinho quando o
 episódio termina** (você não precisa clicar em nada). O que já ouviu fica com
@@ -64,9 +75,8 @@ Os **3 botões no topo** filtram a lista:
 - **Falta ouvir** — só o que você ainda não ouviu
 - **Já ouvi** — só o que você já ouviu
 
-O card **FOCO DE HOJE** também **pula** o que você já ouviu, e o hero mostra o
-placar: *"12 podcasts · 10h 18min · 212 MB · 2 assuntos · 3 de 12 já
-escutados"*.
+O hero mostra o placar: *"12 podcasts · 10h 18min · 212 MB · 2 assuntos · 3 de
+12 já escutados"*.
 
 ### 🗓️ A LISTA DA SEMANA (no topo da tela de estudo)
 

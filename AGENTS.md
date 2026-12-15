@@ -17,7 +17,7 @@ errado**: ele quer a musica DELE, nao a da loja. A biblioteca agora vem do
 **Spotify dele** (importada sem login). A pasta da loja continua disponivel
 (`--incluir-loja`), mas **nao e o padrao**.
 
-## Estado atual (12/12/2026 14:1x)
+## Estado atual (15/12/2026 17:2x)
 
 - **PUBLICADO**: repo `faccod/minispotify` (publico) + Pages em
   `https://faccod.github.io/minispotify/` · Release `v1` com **140 arquivos /
@@ -33,11 +33,54 @@ errado**: ele quer a musica DELE, nao a da loja. A biblioteca agora vem do
 - **LISTA DA SEMANA**: `dados/lote-semana.json` = **2026-W50** com **12 itens** em
   **2 temas** (Reforma tributária 5 · Sobre IA 7) — 6 com velocidade 1,25×.
 - **Testes**: `scripts\teste_lote.mjs` (card, temas, velocidades, marcador, playbackRate) ·
-  `teste_e2e.mjs` · `teste_estudo.mjs` · `teste_trilhas.mjs` · `teste_terco.mjs`.
+  `teste_continuar.mjs` (continuar de onde parou) · `teste_e2e.mjs` ·
+  `teste_estudo.mjs` · `teste_trilhas.mjs` · `teste_terco.mjs` · `teste_reset.mjs`.
   O teste de offline faz **poll ate 20 s** (antes esperava 3,5 s e dava falso
   negativo quando a rede oscilava).
   ⚠️ **O E2E tem que rodar contra o SITE publicado**: no servidor local o app usa a
   **origem LAN** (`trilhas/...`) e o teste espera `audio/...` — falha por construção.
+  ⚠️ **O mesmo vale pro teste_continuar**: o *seek* so funciona se o servidor
+  responder **206 Partial Content** — o servidor local do Python nao responde
+  Range, entao o teste passaria no PC e falharia no iPhone.
+
+### 🆕 "CONTINUAR DE ONDE PAROU" + a tela de Estudo enxuta (15/12/2026 17:2x)
+
+O dono: *"eu parei no meio de um estudo ele nao salva onde parei tem como? tipo
+continuar algo assim"* + *"ainda nao to me achando direito acho que podemos tirar
+aquela sugestao do dia e organizar melhor a lista"*. **Decisao dele (15/12
+16:4x):** **tira o cronometro de 40 min** · a **sequencia fica** (mas **sem nada
+automatico** — ele e quem escolhe o episodio) · a **lista grande vai pro menu** ·
+o **card "Continuar" entra no topo**.
+
+**O que foi feito:**
+- `localStorage['ms.pos']` = `{ "<id>": { s: <segundo>, d: <quando> } }` — a
+  posicao de cada **episodio de estudo**, no aparelho (1 entrada por episodio).
+- Grava a cada **~10 s** (throttle), ao **pausar**, ao **trocar de faixa** e ao
+  **fechar o app** (`pagehide`/`visibilitychange` — no iPhone o `unload` nao
+  dispara nunca).
+- **Retoma** se a posicao for > 30 s e ainda faltarem > 30 s pro fim; se o
+  episodio ja acabou, nao ha card.
+- Card **"Continuar"** no topo da tela de Estudo + etiqueta **"⏸ mm:ss"** na
+  linha do episodio.
+- Ao **marcar como ouvido** a posicao e apagada. ⚠️ `salvarPosicao()` ignora
+  episodio **ja ouvido** — sem isso, com o audio ainda tocando, o `timeupdate`
+  regravava o ponto e o card "Continuar" voltava sozinho (achado pelo teste).
+
+**⚠️ O detalhe do iPhone (por isso o seek fica no `loadedmetadata`):** o Safari
+**IGNORA** o `currentTime` setado antes do `loadedmetadata`. A ordem tem que ser
+`audio.src` → **`loadedmetadata`** → `currentTime` → `play()`. O Pages responde
+**206 Partial Content** → o seek funciona.
+
+**O card FOCO DE HOJE SAIU** (sugestao do dia + capa + cronometro de 40 min +
+"Comecar (40 min)"). Sobrou a **linha da sequencia** no rodape (`🔥 N dias` +
+botao **"✔ Conclui"**, que marca o dia e sobe o contador). `itemDoDia()`,
+`restamSegundos()`, `tiqueFoco()`, `iniciarFoco()`, `pausarFoco()`, `FOCO_MIN` e
+`E.foco.timer` foram embora; `E.foco.dias`/`sequencia`/`ultimoDia` continuam.
+
+**A tela de Estudo agora e:** `▶ Continuar` (so se houver) → `LISTA DA SEMANA`
+(por tema + "Ja escutei" no fim) → `SEQUENCIA`. A **lista completa** foi pro
+**menu, como "Acervo"** (`data-view="acervo"`), com os filtros (Todos / Falta
+ouvir / Ja ouvi). O menu "Trilhas de estudo" virou **"Estudo"**.
 
 ### O modelo mudou (28/11 23h): música entra POR LINK
 
@@ -52,11 +95,15 @@ errado**: ele quer a musica DELE, nao a da loja. A biblioteca agora vem do
 
 ### A lateral (reorganizada 29/11, nomes curtos em 30/11)
 
-`Música` (Todas · Favoritas · Vistas · Rádio) · `Estudo` (Trilhas de estudo) ·
+`Música` (Todas · Favoritas · Vistas · Rádio) · `Estudo` (**Estudo** · **Acervo**) ·
 `Fé` (Terço do dia) · `Conta` (Conectar Spotify · Ajustes). As 9 trilhas
 **não** ficam na lista lateral — a view de estudo agrupa as 45 episodes em
 **2 níveis: assunto > trilha** (IA → Tributário → Empreendedorismo → Dia a dia).
 A lateral lista só as playlists do Matheus (hoje: TERÇO DIÁRIO).
+
+⚠️ **15/12/2026:** o item do menu **"Trilhas de estudo" virou "Estudo"** e
+**ganhou um "Acervo"** ao lado (a lista completa, agrupada, com os filtros) — a
+tela de Estudo mostra so o card da semana. Ver "CONTINUAR DE ONDE PAROU" acima.
 
 **Nome curto:** o `manifesto_meta.py` gera `nome_curto` (tira o prefixo do
 assunto: “Empreendedorismo — Gestao de Loja” → “Gestao de Loja”). O app usa
