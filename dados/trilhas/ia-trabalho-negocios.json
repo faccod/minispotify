@@ -5,9 +5,9 @@
  "canal": "varios canais",
  "url": "https://www.youtube.com/results?search_query=podcast+ia",
  "capa": "https://i.ytimg.com/vi/jmwLQ17hcbw/hqdefault.jpg",
- "total": 5,
- "duracao_total_ms": 6703000,
- "atualizado_em": "2026-12-12 13:30",
+ "total": 6,
+ "duracao_total_ms": 11880000,
+ "atualizado_em": "2026-12-22 17:35",
  "faixas": [
   {
    "id": "jmwLQ17hcbw",
@@ -63,6 +63,17 @@
    "pasta": "IA — Impacto no trabalho e nos negocios",
    "arquivo": "hAM7SF-sE_4 - Sérgio Sacani Cortes - Especialista em segurança de IA em 2030 restarão apenas cinc.mp3",
    "capa": "https://i.ytimg.com/vi/hAM7SF-sE_4/hqdefault.jpg"
+  },
+  {
+   "id": "i7BTnS66aoE",
+   "titulo": "SUA EMPRESA NÃO ESTÁ PRONTA PARA IA? O GARGALO QUE TRAVA OS RESULTADOS | VINÍCIUS VASCONCELOS",
+   "artista": "Human Factors & Artificial Intelligence",
+   "duracao_ms": 5177000,
+   "assunto": "IA",
+   "trilha": "IA — Impacto no trabalho e nos negocios",
+   "pasta": "IA — Impacto no trabalho e nos negocios",
+   "arquivo": "i7BTnS66aoE - Human Factors & Artificial Intelligence - SUA EMPRESA NÃO ESTÁ PRONTA PARA IA O GARGALO QUE TRAVA OS R.mp3",
+   "capa": "https://i.ytimg.com/vi/i7BTnS66aoE/hqdefault.jpg"
   }
  ]
 }

@@ -5,9 +5,9 @@
  "canal": "varios canais",
  "url": "https://www.youtube.com/results?search_query=podcast+tributario",
  "capa": "https://i.ytimg.com/vi/vgLk0WmKeIE/hqdefault.jpg",
- "total": 10,
- "duracao_total_ms": 19577000,
- "atualizado_em": "2026-12-12 13:02",
+ "total": 14,
+ "duracao_total_ms": 34495000,
+ "atualizado_em": "2026-12-22 17:36",
  "faixas": [
   {
    "id": "vgLk0WmKeIE",
@@ -118,6 +118,50 @@
    "pasta": "Tributario — Reforma tributaria (CBSIBS)",
    "arquivo": "_NEmKUBQIVc - SCI Sistemas - SCI TALKS - EP.177 FISCAL - Perguntas e Respostas Reforma Tr.mp3",
    "capa": "https://i.ytimg.com/vi/_NEmKUBQIVc/hqdefault.jpg"
+  },
+  {
+   "id": "u2xbayOTmKs",
+   "titulo": "ESPECIALISTA REVELOU TUDO SOBRE A ASSSUTADORA REFORMA TRIBUTÁRIA DE LULA PARA 2027",
+   "artista": "Pânico Retrô",
+   "duracao_ms": 2462000,
+   "assunto": "Tributario",
+   "trilha": "Tributario — Reforma tributaria (CBS/IBS)",
+   "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+   "arquivo": "u2xbayOTmKs - Pânico Retrô - ESPECIALISTA REVELOU TUDO SOBRE A ASSSUTADORA REFORMA TRIBUT.mp3",
+   "capa": "https://i.ytimg.com/vi/u2xbayOTmKs/hqdefault.jpg"
+  },
+  {
+   "id": "E9El-p6qR98",
+   "titulo": "Reforma Tributária: vai ou não vai em 2027? | Rio Bravo Podcast 937",
+   "artista": "Rio Bravo",
+   "duracao_ms": 1973000,
+   "assunto": "Tributario",
+   "trilha": "Tributario — Reforma tributaria (CBS/IBS)",
+   "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+   "arquivo": "E9El-p6qR98 - Rio Bravo - Reforma Tributária vai ou não vai em 2027 Rio Bravo Podcast .mp3",
+   "capa": "https://i.ytimg.com/vi/E9El-p6qR98/hqdefault.jpg"
+  },
+  {
+   "id": "TmiCD2ucvv4",
+   "titulo": "Reforma Tributária 2027: Advogado Explica O Que Muda - Lorenzo Perini | Gestão Sem Romance #46",
+   "artista": "Gestão Sem Romance Podcast",
+   "duracao_ms": 4138000,
+   "assunto": "Tributario",
+   "trilha": "Tributario — Reforma tributaria (CBS/IBS)",
+   "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+   "arquivo": "TmiCD2ucvv4 - Gestão Sem Romance Podcast - Reforma Tributária 2027 Advogado Explica O Que Muda - Lorenz.mp3",
+   "capa": "https://i.ytimg.com/vi/TmiCD2ucvv4/hqdefault.jpg"
+  },
+  {
+   "id": "9VSBzPNLFmk",
+   "titulo": "VOCÊ VAI PAGAR MAIS IMPOSTOS EM 2027? | DR. PIRACI OLIVEIRA | IRONTALKS",
+   "artista": "IronTalks TV",
+   "duracao_ms": 6345000,
+   "assunto": "Tributario",
+   "trilha": "Tributario — Reforma tributaria (CBS/IBS)",
+   "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+   "arquivo": "9VSBzPNLFmk - IronTalks TV - VOCÊ VAI PAGAR MAIS IMPOSTOS EM 2027 DR. PIRACI OLIVEIRA IRO.mp3",
+   "capa": "https://i.ytimg.com/vi/9VSBzPNLFmk/hqdefault.jpg"
   }
  ]
 }

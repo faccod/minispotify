@@ -17,21 +17,26 @@ errado**: ele quer a musica DELE, nao a da loja. A biblioteca agora vem do
 **Spotify dele** (importada sem login). A pasta da loja continua disponivel
 (`--incluir-loja`), mas **nao e o padrao**.
 
-## Estado atual (15/12/2026 17:2x)
+## Estado atual (22/12/2026 18:0x)
 
 - **PUBLICADO**: repo `faccod/minispotify` (publico) + Pages em
   `https://faccod.github.io/minispotify/` · Release `v1` com **140 arquivos /
   1,22 GB** de MP3 (reserva).
-- **Acervo do app**: **16 faixas / 5 playlists** = **12 episódios do LOTE DA
-  SEMANA** (2026-W50: Reforma tributária 5 + Sobre IA 7 · 4 trilhas) + **4 audios
+- **Acervo do app**: **25 faixas / 5 playlists** = **21 episódios do LOTE DA
+  SEMANA** (2026-W51: Reforma tributária 9 + Sobre IA 12 · 4 trilhas) + **4 audios
   do terço**. Todas com capa.
-- **Audio no Pages**: `audio/` com **16 arquivos / 257 MiB** — o **lote da semana
-  a 48 kbps mono** (compactado em 12/12, ver "O LIMITE DE 1 GB" abaixo) + o **terço
-  a 96 kbps stereo** (45 MB). Os estudos que **não** estão no lote foram para
-  `Minispotify-reserva\audio-48k-estudos-antigos-2026-12-12\` (288 MB) — o app
-  mostra **só o lote da semana** (ver "O APP SÓ MOSTRA O LOTE ATUAL").
-- **LISTA DA SEMANA**: `dados/lote-semana.json` = **2026-W50** com **12 itens** em
-  **2 temas** (Reforma tributária 5 · Sobre IA 7) — 6 com velocidade 1,25×.
+- **Audio no Pages**: `audio/` com **25 arquivos / 554 MB** — o **lote da semana
+  a 48 kbps mono** + o **terço a 96 kbps stereo**. Os **11 compactos** de estudos
+  que NAO estao no lote foram para `MinimaX\_reserva_audio\` (fora do repo) — o
+  app mostra **só o lote da semana** (ver "O APP SÓ MOSTRA O LOTE ATUAL").
+- **LISTA DA SEMANA**: `dados/lote-semana.json` = **2026-W51** com **21 itens** em
+  **2 temas** (Reforma tributária 9 · Sobre IA 12) — os **9 novos a 1,10×**, os
+  12 antigos com a velocidade que já tinham (1,25×/1×). O lote W50 ficou
+  **arquivado** em `dados/lotes-anteriores/2026-W50.json` (nada foi apagado).
+- **ARQUIVO DE ORIGEM**: `dados/origens.json` + **`dados/ORIGENS.md`** (165 KB)
+  — **66 episódios** com link, descrição, trilha, tema, semana, velocidade e de
+  onde saiu o áudio (original 192 kbps em `trilhas/`, compacto 48 kbps em
+  `audio/`, URLs Pages + Release). Gerado por `scripts/origens.py`.
 - **Testes**: `scripts\teste_lote.mjs` (card, temas, velocidades, marcador, playbackRate) ·
   `teste_continuar.mjs` (continuar de onde parou) · `teste_e2e.mjs` ·
   `teste_estudo.mjs` · `teste_trilhas.mjs` · `teste_terco.mjs` · `teste_reset.mjs`.
@@ -42,6 +47,58 @@ errado**: ele quer a musica DELE, nao a da loja. A biblioteca agora vem do
   ⚠️ **O mesmo vale pro teste_continuar**: o *seek* so funciona se o servidor
   responder **206 Partial Content** — o servidor local do Python nao responde
   Range, entao o teste passaria no PC e falharia no iPhone.
+
+### 🆕 LOTE 2026-W51 + o ARQUIVO DE ORIGEM (22/12/2026)
+
+O dono: *"vamos atualizar a lista de estudos · faz um arquivo salvando todos os
+links que te mando e de onde tiramos os audios pois depois posso precisar de
+alguma informacao que tenha na descricao para eu poder buscar os audios em
+arquivo · poe tudo onde vou apagar depois que nao apaguei ainda"* + os **9 links**
+(4 de Tributação + 5 de IA), todos a **1,10×**.
+
+**O que foi feito**
+
+1. **9 áudios baixados** (192 kbps, em `trilhas/`) e compactados a **48 kbps
+   mono** (em `audio/`). Origem dos 9: `u2xbayOTmKs` (Pânico Retrô) ·
+   `E9El-p6qR98` (Rio Bravo) · `TmiCD2ucvv4` (Loren Perini) · `9VSBzPNLFmk`
+   (IronTalks) · `wUyEY3vmIhU` (Imagemweb) · `i7BTnS66aoE` (Human Factors & AI) ·
+   `yYfyz4ngwPs` (Experience #57) · `N3eU-2VIByQ` (Flow #663) · `WZCgzp2wBXo`
+   (Nicolelis).
+2. **Curadoria** (`dados/trilhas-origem-podcast.json`): os ids novos foram
+   **acrescentados ao FIM** de cada lista e o `itens` somado — os antigos
+   continuam no catálogo.
+3. **Lote W51**: os **12 antigos que ele ainda não apagou + os 9 novos = 21**.
+   Temas mantidos ("Reforma tributária" 9 · "Sobre IA" 12). O W50 foi
+   **arquivado**, não apagado.
+4. **`dados/origens.json` + `dados/ORIGENS.md`**: link + **descrição** (o texto
+   do vídeo) + de onde saiu o áudio, dos **66 episódios**. As 66 descrições
+   foram buscadas no YouTube (`python scripts\origens.py --buscar`).
+5. **Nada foi apagado**: o acervo antigo continua no disco (`trilhas/` 3,6 GB) e
+   no app (21 itens). Ele apaga depois o que quiser — sai da lista quando o id
+   sai de `dados/lote-semana.json`.
+
+**⚠️ ARMADILHAS MEDIDAS NESSA RODADA (22/12) — não repetir**
+
+- 🔴 **O CLIENTE PADRÃO DO yt-dlp É O QUE FUNCIONA.** O `trilhas.py` tenta
+  `tv`/`web_safari` quando o padrao falha — mas quando o YouTube **recusa o
+  CDN** (403 "unable to download video data"), ele nao volta pro **padrao** e o
+  video fica de fora. Os formatos existem (`140` = m4a 129 kbps, `251` = opus
+  129 kbps): é o CDN que barra. **Fix:** retry com o cliente **padrao** primeiro
+  (`extractor_args` ausente) e so depois os alternativos. Os 4 que falharam
+  entraram assim.
+- 🔴 **`trilhas.py` REESCREVE `dados/trilhas/<slug>.json` SÓ COM O QUE BAIXOU
+  AGORA** → um 403 **tira o episódio do app** (o áudio continua no disco) e um
+  **nome de arquivo diferente do que o script calcula** (acento, título
+  truncado) faz o mesmo. Foi assim que `wxD8MaD0xXk` ("Código Fonte TV", com
+  acento) saiu do catálogo. **Fix:** reconstruir o catálogo pelo que **esta no
+  disco** (`<id> - *.mp3` na pasta da trilha), nunca pelo que o script baixou.
+- 🔴 **`otimizar_audio.py` CONVERTE TODO O CATÁLOGO (66), não só o lote** →
+  ~1 GB de MP3 inútil no Pages (o limite é 1 GB). **Sempre** passar `--so <id>`
+  por episódio, ou converter só o que o lote pede.
+- 🔴 **O `otimizar_audio.py` NÃO apaga os originais** (192 kbps ficam em
+  `trilhas/`). Os compactos que o app não usa foram **movidos** (nunca
+  apagados) para `MinimaX\_reserva_audio\`.
+
 
 ### 🆕 "CONTINUAR DE ONDE PAROU" + a tela de Estudo enxuta (15/12/2026 17:2x)
 

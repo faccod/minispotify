@@ -1,0 +1,2504 @@
+{
+ "yD7ObudOHwg": {
+  "id": "yD7ObudOHwg",
+  "trilhas": [
+   "ia-conversas"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "ia-conversas",
+   "tema": "Sobre IA",
+   "velocidade": 1.25,
+   "nota": "1,04:58 — SACANI RESPONDE: A HISTÓRIA DA INTELIGÊNCIA ARTIFICIAL | Além da Ciência #20"
+  },
+  "assunto": "IA",
+  "arquivo": "yD7ObudOHwg - Além da Ciência - Sérgio Sacani - SACANI RESPONDE A HISTÓRIA DA INTELIGÊNCIA ARTIFICIAL Além d.mp3",
+  "pasta": "IA — Conversas e entrevistas",
+  "titulo": "SACANI RESPONDE: A HISTÓRIA DA INTELIGÊNCIA ARTIFICIAL | Além da Ciência #20",
+  "artista": "Além da Ciência - Sérgio Sacani",
+  "duracao_ms": 3898000,
+  "capa": "https://i.ytimg.com/vi/yD7ObudOHwg/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Conversas e entrevistas/yD7ObudOHwg - Além da Ciência - Sérgio Sacani - SACANI RESPONDE A HISTÓRIA DA INTELIGÊNCIA ARTIFICIAL Além d.mp3",
+   "existe": true,
+   "bytes": 93541869,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/yD7ObudOHwg.mp3",
+   "existe": true,
+   "bytes": 23385549,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/yD7ObudOHwg.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/yD7ObudOHwg.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=yD7ObudOHwg",
+  "canal": "Além da Ciência - Sérgio Sacani",
+  "canal_url": "https://www.youtube.com/channel/UCMbGt0MuxDW6rQAX_Ih8gvQ",
+  "descricao": "PARTICIPE DA MAIOR BLACK FRIDAY DE IAS DO BRASIL: https://r.clique.ly/b89ceb45c6\n\nNo dia 30 de novembro de 2022, uma caixinha de texto piscando mudou o mundo. Mas a história daquela tela começou 79 anos antes, com um cara desenhando neurônios num papel em 1943.\nNeste episódio o Sacani conta a história inteira da IA do começo de verdade. Passamos pelo Alan Turing quebrando o código nazista, pelo verão de 1956 que batizou o campo, pelos dois invernos em que todo mundo achou que a IA tinha morrido, pelos cientistas chamados de malucos e jogados no porão das universidades que hoje são alguns dos caras mais ricos do planeta, até o momento em que a humanidade construiu algo que ela mesma não entende mais por completo.\n\nTem história de bastidor, tem Nobel de física dado por trabalho de IA, tem AlphaGo, tem Transformer, tem a encíclica do Papa sobre desarmar a inteligência artificial e tem o Sacani contando casos reais de visão computacional que ele viveu na Unicamp e na PUC.\n\nSenta o dedo no like, comenta aqui embaixo e se inscreve no canal. Estamos rumo a 1 milhão.\nO QUE VOCÊ VAI VER NESTE EPISÓDIO\nA origem matemática do neurônio em 1943\nAlan Turing, o teste de Turing e o fim trágico do pai da computação\nA conferência de 1956 que cunhou o termo inteligência artificial\nOs dois invernos da IA e por que a área quase morreu\nELIZA, a primeira IA que fingia ser psicoterapeuta nos anos 60\nA teimosia de Hinton, LeCun e Bengio contra o mundo inteiro\nDeep Blue x Kasparov e AlphaGo, os jogos que viraram a chave\nA revolução do Deep Learning em 2012 com a AlexNet e as GPUs\nPor que tudo isso é só multiplicação de matrizes\nO artigo de 8 páginas que criou os Transformers em 2017\nO dia em que o ChatGPT mudou o mundo\nA era dos agentes e a corrida caótica entre Estados Unidos, China e as gigantes da tecnologia\nO Nobel, o medo e o futuro que ninguém consegue prever\n\nASSINE 18 IAs EM UMA ÚNICA ASSINATURA POR 12X R$59,90! https://r.clique.ly/b89ceb45c6\n\nCAPÍTULOS\n00:00 Introdução e o roteiro do episódio\n03:46 A semana de aniversário do MyHUB\n03:46 30 de novembro de 2022, o dia em que o mundo mudou\n04:57 A origem real começa em 1943\n05:48 A história do Sacani usando o GPT-3 ao vivo no podcast\n07:46 1943, o neurônio matemático de McCulloch e Pitts\n09:11 Alan Turing, o código enigma e as máquinas que pensam\n11:49 1951, a primeira rede neural física do mundo\n12:17 1952, a IBM e o programa que jogava damas\n12:38 O fim trágico de Alan Turing\n14:21 1956, a conferência de Dartmouth nasce a IA\n15:45 Claude Shannon e a teoria da informação\n17:31 A primavera e o primeiro inverno da IA\n17:47 1958, o Perceptron e a euforia\n19:01 1965, ELIZA a falsa psicoterapeuta\n20:23 1969, o livro que matou as redes neurais\n22:24 1973, o relatório Lighthill e o corte total de verba\n23:42 Anos 80, os sistemas especialistas\n26:31 1986, o back propagation e a semente do Deep Learning\n28:17 O segundo inverno e os cientistas teimosos\n30:09 Xadrez, Kasparov e a aposta de que a máquina nunca venceria\n31:00 1997, Deep Blue vence o campeão mundial\n31:46 2004, carros autônomos e o DARPA Grand Challenge\n32:44 2009, a ImageNet e o nascimento da visão computacional\n33:36 Os casos reais do Sacani com visão computacional\n37:06 2011, o Watson da IBM na TV\n37:46 2012, a AlexNet e o Big Bang da IA moderna\n39:13 Por que tudo é só multiplicação de matrizes\n42:05 2013, o Google compra a empresa de Hinton\n42:38 2014, as GANs e a geração de imagens do nada\n43:48 2015, a fundação da OpenAI\n44:16 2016, o AlphaGo vence o campeão mundial de Go\n46:23 2017, Attention is All You Need e os Transformers\n48:03 2018, BERT e o primeiro GPT\n48:55 2020, o GPT-3\n49:17 2021, o nascimento da Anthropic e do Claude\n50:00 30 de novembro de 2022, o lançamento do ChatGPT\n52:34 2023 em diante, a corrida acelera\n53:26 A carta pedindo a pausa de 6 meses\n54:07 O caos na OpenAI e a demissão de Altman\n54:20 2024, modelos abertos, multimodais e de raciocínio\n55:24 2025, a era dos agentes\n56:32 Hinton se demite do Google para falar dos riscos\n57:17 2024, o Nobel de física por trabalho de IA\n58:33 Papagaios estatísticos, o debate sobre o que a IA realmente é\n59:21 O AlphaFold e o Nobel de química\n1:00:27 Onde estamos nessa história\n1:02:08 A encíclica do Papa sobre desarmar a IA",
+  "publicado_em": "20260610",
+  "categorias": [
+   "Science & Technology"
+  ]
+ },
+ "ec6Z2r0i8oo": {
+  "id": "ec6Z2r0i8oo",
+  "trilhas": [
+   "ia-conversas"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "ia-conversas",
+   "tema": "Sobre IA",
+   "velocidade": 1.25,
+   "nota": "1,43:57 — Embaixador do N8N, especialista em criação de agentes de IA | Experience Podcast #46"
+  },
+  "assunto": "IA",
+  "arquivo": "ec6Z2r0i8oo - Curso em Vídeo - Embaixador do N8N, especialista em criação de agentes de IA .mp3",
+  "pasta": "IA — Conversas e entrevistas",
+  "titulo": "Embaixador do N8N, especialista em criação de agentes de IA  – Experience Podcast #46 – Luiz Eduardo",
+  "artista": "Curso em Vídeo",
+  "duracao_ms": 6237000,
+  "capa": "https://i.ytimg.com/vi/ec6Z2r0i8oo/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Conversas e entrevistas/ec6Z2r0i8oo - Curso em Vídeo - Embaixador do N8N, especialista em criação de agentes de IA .mp3",
+   "existe": true,
+   "bytes": 149689773,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/ec6Z2r0i8oo.mp3",
+   "existe": true,
+   "bytes": 37422525,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/ec6Z2r0i8oo.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/ec6Z2r0i8oo.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=ec6Z2r0i8oo",
+  "canal": "Curso em Vídeo",
+  "canal_url": "https://www.youtube.com/channel/UCrWvhVmt0Qac3HgsjQK62FQ",
+  "descricao": "No episódio de hoje, Gustavo Guanabara e Kauê Linden recebem Luiz Eduardo Oliveira Fonseca, desenvolvedor e estrategista digital com mais de 15 anos de experiência, apaixonado por transformar processos complexos em soluções inteligentes que geram impacto real.\n\n🥇 Embaixador oficial do n8n, Baserow e Chatwoot\n🧑🏻‍💼 Fundador da Promovaweb, onde forma e orienta centenas de profissionais em automação, marketing e infraestrutura\n✏️ Criador de cursos e formações exclusivas que unem teoria e prática\n🌐 Líder de workshops e eventos oficiais do n8n no Brasil\n👨🏻‍💻 Especialista em Docker, APIs, chatbots e agentes de IA\n\nhttps://www.linkedin.com/in/luizeof/ \nhttps://www.instagram.com/luizeof/\n\nLuiz compartilha sua jornada – de programador de fone no ouvido a referência nacional em automação – e mostra como é possível usar tecnologia para gerar resultados reais, seja no marketing digital, seja em integrações de dados e IA.\n\nVocê vai descobrir:\n✅ Como a automação pode transformar a forma de trabalhar com marketing e dados.\n✅ O futuro dos agentes de IA e o impacto para programadores.\n✅ Dicas de carreira para quem quer se posicionar e crescer na área de tecnologia.\n\n💡 Se você pensa que automação é só para marketing, prepare-se para mudar de ideia. Este papo é sobre tecnologia, integração e oportunidades para quem quer ir além do código!\n\n00:00 - Introdução\n02:15 - Apresentação do convidado\n05:42 - O que é automação e marketing digital\n09:30 - Primeiros passos na programação\n13:05 - Experiências no ensino técnico\n17:40 - Do Delphi ao Visual Basic\n21:55 - Primeiros trabalhos como programador\n26:20 - Transição para PHP e web\n31:10 - Software houses e projetos acadêmicos\n36:45 - Experiências empreendendo\n42:20 - O impacto da IA na programação\n48:05 - Debate: Programar ainda vale a pena?\n53:30 - Histórias de sala de aula e ensino\n59:10 - Oportunidades fora dos grandes centros\n01:04:25 - Mercado de automação no Brasil\n01:10:40 - O papel das integrações (Mautic + N8N)\n01:16:55 - Agentes de IA e no-code\n01:22:20 - Desafios enfrentados e superações\n01:28:45 - Conselhos para iniciantes\n01:34:30 - Mensagem final do convidado\n01:39:50 - Encerramento e agradecimentos\n\nSeja membro deste canal e ganhe benefícios:\nhttps://www.youtube.com/channel/UCrWvhVmt0Qac3HgsjQK62FQ/join\n\r\nGostou deste conteúdo? Então torne-se um Gafanhoto APOIADOR do CursoemVídeo acessando o site cursoemvideo.com/apoie\r\n\r\nExperience Podcast foi criado pelo professor Gustavo Guanabara para o portal CursoemVideo.com.\r\n\r\nCurso em Vídeo\r\nSeja um apoiador: http://cursoemvideo.com/apoie\r\nDoe Bitcoins: 18A9Se4FK2hSsDT7xZ7n5FdRQ47WCjcftw\r\nSite: http://www.cursoemvideo.com\r\nYouTube: http://www.youtube.com/cursoemvideo\r\nFacebook: http://www.facebook.com/cursosemvideo\r\nTwitter: http://twitter.com/cursosemvideo\r\nGoogle+: http://plus.google.com/112666558837414979080\r\n\r\nPatrocínio\r\nHOSTNET: http://www.hostnet.com.br\r\nGAFANHOTOS: http://apoie.me/cursoemvideo",
+  "publicado_em": "20250915",
+  "categorias": [
+   "Education"
+  ]
+ },
+ "vO9Z5zXSnhk": {
+  "id": "vO9Z5zXSnhk",
+  "trilhas": [
+   "ia-conversas"
+  ],
+  "lote": null,
+  "assunto": "IA",
+  "arquivo": "vO9Z5zXSnhk - Talk Flow - VOCÊ USOU O CHATGPT ERRADO ESSE TEMPO TODO... [com SERGIO SA.mp3",
+  "pasta": "IA — Conversas e entrevistas",
+  "titulo": "VOCÊ USOU O CHATGPT ERRADO ESSE TEMPO TODO... [com SERGIO SACANI E BRENO MASI]",
+  "artista": "Talk Flow",
+  "duracao_ms": 997000,
+  "capa": "https://i.ytimg.com/vi/vO9Z5zXSnhk/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Conversas e entrevistas/vO9Z5zXSnhk - Talk Flow - VOCÊ USOU O CHATGPT ERRADO ESSE TEMPO TODO... [com SERGIO SA.mp3",
+   "existe": true,
+   "bytes": 23919597,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/vO9Z5zXSnhk.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/vO9Z5zXSnhk.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/vO9Z5zXSnhk.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=vO9Z5zXSnhk",
+  "canal": "Talk Flow",
+  "canal_url": "https://www.youtube.com/channel/UCBKGVVNbt1Be3tspNHp-6Cw",
+  "descricao": "SERGIO SACANI E BRENO MASI - Flow #434\n\nhttps://youtu.be/9i3bTzbYHAg\n\n🌻 SEJA MEMBRO DO FLOW NO YOUTUBE E GANHE BENEFÍCIOS: \nhttps://www.youtube.com/channel/UC4ncvgh5hFr5O83MH7-jRJg/join",
+  "publicado_em": "20250416",
+  "categorias": [
+   "Entertainment"
+  ]
+ },
+ "GnO0d6vlE_U": {
+  "id": "GnO0d6vlE_U",
+  "trilhas": [
+   "ia-conversas"
+  ],
+  "lote": null,
+  "assunto": "IA",
+  "arquivo": "GnO0d6vlE_U - DW Brasil - A IA vai mesmo roubar nossos empregos Podcast.mp3",
+  "pasta": "IA — Conversas e entrevistas",
+  "titulo": "A IA vai mesmo roubar nossos empregos? | Podcast",
+  "artista": "DW Brasil",
+  "duracao_ms": 1102000,
+  "capa": "https://i.ytimg.com/vi/GnO0d6vlE_U/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Conversas e entrevistas/GnO0d6vlE_U - DW Brasil - A IA vai mesmo roubar nossos empregos Podcast.mp3",
+   "existe": true,
+   "bytes": 26440749,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/GnO0d6vlE_U.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/GnO0d6vlE_U.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/GnO0d6vlE_U.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=GnO0d6vlE_U",
+  "canal": "DW Brasil",
+  "canal_url": "https://www.youtube.com/channel/UCkJ8uPxz6UvoI6ihgQJZnww",
+  "descricao": "A velocidade com que evolui a inteligência artificial está deixando muita gente, de diversas áreas, preocupada. Mas ela vai mesmo roubar nossos empregos, principalmente os dos jovens que estão prestes a entrar no mercado de trabalho? Ou isso seria apenas uma projeção futurística, digamos, infundada?\n\n#ia #inteligenciaartificial #futuro #mercadodetrabalho #podcast #dwrevista \n\nwww.dw.com/brasil\nwww.twitter.com/dw_brasil\nwww.instagram.com/dw.brasil\nwww.facebook.com/dw.brasil",
+  "publicado_em": "20260410",
+  "categorias": [
+   "News & Politics"
+  ]
+ },
+ "ICPDe0uAYiM": {
+  "id": "ICPDe0uAYiM",
+  "trilhas": [
+   "ia-conversas"
+  ],
+  "lote": null,
+  "assunto": "IA",
+  "arquivo": "ICPDe0uAYiM - Jovem Pan News - Brasileiro que ajudou a criar o ChatGPT; quanto ganham os CE.mp3",
+  "pasta": "IA — Conversas e entrevistas",
+  "titulo": "Brasileiro que ajudou a criar o ChatGPT; quanto ganham os CEOs das big techs | BUSINESS - 20/05/2023",
+  "artista": "Jovem Pan News",
+  "duracao_ms": 1858000,
+  "capa": "https://i.ytimg.com/vi/ICPDe0uAYiM/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Conversas e entrevistas/ICPDe0uAYiM - Jovem Pan News - Brasileiro que ajudou a criar o ChatGPT; quanto ganham os CE.mp3",
+   "existe": true,
+   "bytes": 44595693,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/ICPDe0uAYiM.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/ICPDe0uAYiM.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/ICPDe0uAYiM.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=ICPDe0uAYiM",
+  "canal": "Jovem Pan News",
+  "canal_url": "https://www.youtube.com/channel/UCP391YRAjSOdM_bwievgaZA",
+  "descricao": "O brasileiro que participou das pesquisas do Open AI comenta as mudanças que vêm por aí. Os salários milionários dos gigantes de tecnologia. Infraestrutura é uma das opções na pesquisa  do ranking para as cidades empreendedoras.\n\nBaixe o app Panflix: https://www.panflix.com.br/\n\nBaixe o AppNews Jovem Pan na Google Play\nhttps://bit.ly/2KRm8OJ\n \nBaixe o AppNews Jovem Pan na App Store\nhttps://apple.co/3rSwBdh\n\nInscreva-se no nosso canal:\nhttps://www.youtube.com/c/jovempannews\n\nEntre no nosso site:\nhttp://jovempan.com.br/\n\nFacebook:\nhttps://www.facebook.com/jovempannews\n\nSiga no Twitter:\nhttps://twitter.com/JovemPanNews\n\nInstagram:\nhttps://www.instagram.com/jovempannews/\n\n#JovemPan \n#JPBusiness",
+  "publicado_em": "20230520",
+  "categorias": [
+   "News & Politics"
+  ]
+ },
+ "PVrpk9eAqQs": {
+  "id": "PVrpk9eAqQs",
+  "trilhas": [
+   "ia-conversas"
+  ],
+  "lote": null,
+  "assunto": "IA",
+  "arquivo": "PVrpk9eAqQs - Alura - Hipster Talks #2 Por que a maioria dos projetos de IA fracas.mp3",
+  "pasta": "IA — Conversas e entrevistas",
+  "titulo": "Hipster Talks #2: Por que a maioria dos projetos de IA fracassa? | Oracle & Alura",
+  "artista": "Alura",
+  "duracao_ms": 1965000,
+  "capa": "https://i.ytimg.com/vi/PVrpk9eAqQs/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Conversas e entrevistas/PVrpk9eAqQs - Alura - Hipster Talks #2 Por que a maioria dos projetos de IA fracas.mp3",
+   "existe": true,
+   "bytes": 47154861,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/PVrpk9eAqQs.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/PVrpk9eAqQs.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/PVrpk9eAqQs.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=PVrpk9eAqQs",
+  "canal": "Alura",
+  "canal_url": "https://www.youtube.com/channel/UCo7EHzKF2zDFWszw7Dg4mPw",
+  "descricao": "Neste episódio do Hipsters Ponto Talks, da Alura em parceria com a Oracle e o Oracle Innovators Podcast, Paulo Silveira, CVO do Grupo Alun e cofundador da Alura, recebe Alexander Siqueira, especialista em dados e inteligência artificial na Oracle, para uma conversa sobre por que tantos projetos de IA não conseguem gerar valor para as empresas. \n\nEntenda por que implementar uma nova tecnologia não garante resultados, como preparar os dados para extrair respostas relevantes e de que forma a governança pode viabilizar o uso da IA com mais segurança, sem se tornar um obstáculo à inovação.\n\n🎯 O QUE VOCÊ VAI VER:\n▶ Por que tantos projetos de inteligência artificial perdem força depois da prototipação\n▶ Como equilibrar tecnologia, pessoas e processos para gerar valor para o negócio\n▶ Por que o contexto da empresa faz diferença na aplicação de modelos de IA\n▶ Como preparar e organizar dados para obter respostas mais úteis e tomar decisões melhores\n▶ Os três pilares da governança: dados, modelos de IA e agentes\n▶ Como agentes de IA podem apoiar decisões e executar ações com supervisão humana\n▶ Como equilibrar autonomia das áreas de negócio, segurança e governança\n▶ Por que produtividade com IA precisa estar conectada aos objetivos da empresa\n\n💡 DESTAQUES DO EPISÓDIO:\n\nA facilidade de desenvolver e colocar soluções no ar está mudando a forma como as empresas experimentam com inteligência artificial. Mas prototipar mais rápido não significa, necessariamente, entregar mais valor. Sem uma conexão clara com as necessidades do negócio, até uma solução tecnicamente funcional pode acabar esquecida ou sem impacto real.\n\nNesse cenário, os dados são parte fundamental da estratégia. Mais do que acumular informações ou adicionar IA a ferramentas existentes, é preciso garantir qualidade, contexto e governança para que as respostas contribuam para decisões concretas.\n\nO episódio também aborda um desafio importante: como permitir que diferentes equipes usem IA e desenvolvam soluções com autonomia sem comprometer a segurança e a confiabilidade das informações? A resposta passa pela colaboração entre tecnologia, negócio e governança, com regras que viabilizem a inovação em vez de simplesmente bloqueá-la.\n\nVocê também pode conferir momentos especiais em:\n\n00:00 - Por que tantos projetos de inteligência artificial fracassam\n04:29 - O equilíbrio entre tecnologia, pessoas e processos\n06:52 - Como levar um projeto de IA além do piloto\n11:04 - Dados e contexto de negócio como base para a IA\n15:34 - Qualidade dos dados e decisões mais relevantes\n19:16 - Os três pilares da governança de IA\n21:17 - Um exemplo prático de agentes de IA aplicados à logística\n25:02 - Como dar autonomia às equipes sem perder o controle\n28:25 - O desafio de transformar o uso da IA em valor para a empresa\n\n🔔 INSCREVA-SE no canal da Alura para acompanhar a temporada do Hipster Talks em parceria com a Oracle!\n\n💬 DEIXE NOS COMENTÁRIOS: na sua experiência, o que mais impede um projeto de IA de gerar valor: a qualidade dos dados, a falta de contexto de negócio ou os desafios de governança?\n\n🎧 Conheça o Oracle Innovator Podcast: https://www.youtube.com/playlist?list...\n👉 Siga Paulo Silveira: https://www.linkedin.com/in/paulosilveira/\n👉 Siga Alexsander Siqueira: https://www.linkedin.com/in/alexsandersiqueira/\n\n#HipsterTalks #OracleCloud #InteligenciaArtificial #Dados #GovernancaDeDados \n\n\n📄 Inscreva-se na Newsletter com conteúdos de Imersão, aprendizagem e Tecnologia da Alura, com emails de Paulo Silveira: https://www.alura.com.br/imersao \n\n📲 Siga nosso conteúdo para Devs e Techers:\nInstagram: https://www.instagram.com/aluraonline\nFacebook: https://www.facebook.com/AluraCursosOnline\n🎧 Podcast Hipsters.Tech: https://open.spotify.com/show/2p0Vx75OmfsXktyLBuLuSf?si=fDvlZlIJQNmGtHAbdYskPQ",
+  "publicado_em": "20261015",
+  "categorias": [
+   "Science & Technology"
+  ]
+ },
+ "I0j09uxxQcg": {
+  "id": "I0j09uxxQcg",
+  "trilhas": [
+   "ia-conversas"
+  ],
+  "lote": null,
+  "assunto": "IA",
+  "arquivo": "I0j09uxxQcg - Cortes do Play Up Podcast - Como a IA Pode Eliminar Suas Tarefas Repetitivas (e Aumentar.mp3",
+  "pasta": "IA — Conversas e entrevistas",
+  "titulo": "Como a IA Pode Eliminar Suas Tarefas Repetitivas (e Aumentar sua Produtividade!)",
+  "artista": "Cortes do Play Up Podcast",
+  "duracao_ms": 970000,
+  "capa": "https://i.ytimg.com/vi/I0j09uxxQcg/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Conversas e entrevistas/I0j09uxxQcg - Cortes do Play Up Podcast - Como a IA Pode Eliminar Suas Tarefas Repetitivas (e Aumentar.mp3",
+   "existe": true,
+   "bytes": 23274477,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/I0j09uxxQcg.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/I0j09uxxQcg.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/I0j09uxxQcg.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=I0j09uxxQcg",
+  "canal": "Cortes do Play Up Podcast",
+  "canal_url": "https://www.youtube.com/channel/UCUQHW9HT24ROvvQsmdgKzFA",
+  "descricao": "Você ainda faz tudo manual? Tá na hora de mudar isso.\nA Inteligência Artificial pode assumir as tarefas repetitivas do seu dia a dia — aquelas que só consomem tempo e energia — e liberar você pra focar no que realmente importa: vender, crescer e escalar seu negócio.\n\n🔧 Com ferramentas simples, exemplos práticos e um caminho claro pra aplicar IA na rotina agora mesmo — mesmo que você não entenda nada de tecnologia.\n\n💡 Menos esforço. Mais resultado.\nSe você quer mais produtividade e menos estresse, esse conteúdo é pra você.\n\nAssista o episódio completo: ⁨‪‪‪@playuppodcastoficial  e siga nossas redes sociais; \nTiktok: @agenciaplayup \nInstagram: @agenciaplayup \nCanal da agência: ⁨‪‪‪@playupmarketing ‬",
+  "publicado_em": "20250502",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "yYfyz4ngwPs": {
+  "id": "yYfyz4ngwPs",
+  "trilhas": [
+   "ia-conversas"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "ia-conversas",
+   "tema": "Sobre IA",
+   "velocidade": 1.1,
+   "nota": "116,4 min — A IA NÃO SUBSTITUI A BASE | Experience Podcast 57 - FABRÍCIO CARRARO | Curso em Vídeo"
+  },
+  "assunto": "IA",
+  "arquivo": "yYfyz4ngwPs - Curso em Vídeo - A IA NÃO SUBSTITUI A BASE Experience Podcast 57 - FABRÍCIO C.mp3",
+  "pasta": "IA — Conversas e entrevistas",
+  "titulo": "A IA NÃO SUBSTITUI A BASE | Experience Podcast 57 - FABRÍCIO CARRARO",
+  "artista": "Curso em Vídeo",
+  "duracao_ms": 6983000,
+  "capa": "https://i.ytimg.com/vi/yYfyz4ngwPs/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Conversas e entrevistas/yYfyz4ngwPs - Curso em Vídeo - A IA NÃO SUBSTITUI A BASE Experience Podcast 57 - FABRÍCIO C.mp3",
+   "existe": true,
+   "bytes": 167588397,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/yYfyz4ngwPs.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/yYfyz4ngwPs.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/yYfyz4ngwPs.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=yYfyz4ngwPs",
+  "canal": "Curso em Vídeo",
+  "canal_url": "https://www.youtube.com/channel/UCrWvhVmt0Qac3HgsjQK62FQ",
+  "descricao": "Da programação aos laboratórios de IA da Europa: a trajetória de Fabrício Carraro\n\nComo alguém que começou criando mods para jogos acaba pesquisando Inteligência Artificial em um dos maiores centros de pesquisa da Europa?\n\nNeste episódio do Experience Podcast, Gustavo Guanabara conversa com Fabrício Carraro, pesquisador em Inteligência Artificial no Barcelona Supercomputing Center, Program Manager da Alura, apresentador de podcasts sobre IA e uma das maiores referências brasileiras quando o assunto é tecnologia e educação.\n\nAo longo da conversa, Fabrício relembra sua infância, os primeiros contatos com computadores, a paixão pelos games, a descoberta da programação e o caminho que o levou a aprender diversos idiomas e construir uma carreira internacional.\n\nO episódio também traz reflexões sobre como aprender programação de forma mais eficiente, o impacto da Inteligência Artificial na educação, a importância da base técnica e por que resolver problemas continua sendo a habilidade mais valiosa para quem trabalha com tecnologia.\n\nUma conversa para quem está começando na programação, pensa em seguir carreira internacional ou quer entender como aprender continuamente em um mercado que nunca para de mudar.\n\nhttps://www.linkedin.com/in/fabriciocarraro/\nhttps://www.instagram.com/fabriciocarraro/\n\nNeste episódio\n\n00:00 - Introdução e reapaixonamento pela programação\n02:01 - Quem é Fabrício Carraro\n03:54 - O hobby de aprender idiomas \n05:33 - Como se manter atualizado no mundo acelerado da IA\n07:04 - A infância nerd e a chegada da tecnologia\n09:46 - A era das protoprogramações e modificações de jogos\n13:10 - O ingresso na Unicamp \n17:19 - A importância da didática dos professores no ensino\n21:21 - Casamento na juventude\n25:39 - O primeiro emprego \n28:26 - A carreira como dev Java \n31:14 - O processo da cidadania italiana \n47:53 - A importância do inglês para a carreira de tecnologia\n51:55 - Como se tornou referência em inteligência artificial\n58:23 - O primeiro contato com o GPT-3 na Turquia\n1:00:34 - Assumindo o host do podcast IA Sobre Controle\n1:08:40 - Projeto SOTAQUE\n1:14:18 - O impacto da inteligência artificial na educação\n1:22:11 - Programador não é cuspidor de código\n1:28:22 - A academia tradicional \n1:33:29 - Projetos práticos e reais contra abandono escolar\n1:36:00 - Casos de sucesso do uso de IA\n1:41:38 - O futuro da programação \n1:51:49 - R2D2: O robô personalizado\n1:53:18 - Indicações de convidados \n\nSeja membro deste canal e ganhe benefícios:\nhttps://www.youtube.com/channel/UCrWvhVmt0Qac3HgsjQK62FQ/join\n\nGostou deste conteúdo? Então torne-se um Gafanhoto APOIADOR do CursoemVídeo acessando o site cursoemvideo.com/apoie\r\n\r\nCurso em Vídeo\r\nSeja um apoiador: http://cursoemvideo.com/apoie\r\nDoe Bitcoins: 18A9Se4FK2hSsDT7xZ7n5FdRQ47WCjcftw\r\nSite: http://www.cursoemvideo.com\r\nYouTube: http://www.youtube.com/cursoemvideo\r\nFacebook: http://www.facebook.com/cursosemvideo\r\nTwitter: http://twitter.com/cursosemvideo\r\nGoogle+: http://plus.google.com/112666558837414979080\r\n\r\nPatrocínio\r\nHOSTNET: http://www.hostnet.com.br\r\nGAFANHOTOS: http://apoie.me/cursoemvideo",
+  "publicado_em": "20260630",
+  "categorias": [
+   "Education"
+  ]
+ },
+ "WZCgzp2wBXo": {
+  "id": "WZCgzp2wBXo",
+  "trilhas": [
+   "ia-conversas"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "ia-conversas",
+   "tema": "Sobre IA",
+   "velocidade": 1.1,
+   "nota": "161,8 min — Inteligência Artificial vs Cérebro: Miguel Nicolelis  #ciência #inteligenciaartificial | ASTROHUB"
+  },
+  "assunto": "IA",
+  "arquivo": "WZCgzp2wBXo - ASTROHUB - Inteligência Artificial vs Cérebro Miguel Nicolelis #ciência.mp3",
+  "pasta": "IA — Conversas e entrevistas",
+  "titulo": "Inteligência Artificial vs Cérebro: Miguel Nicolelis  #ciência #inteligenciaartificial",
+  "artista": "ASTROHUB",
+  "duracao_ms": 9705000,
+  "capa": "https://i.ytimg.com/vi/WZCgzp2wBXo/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Conversas e entrevistas/WZCgzp2wBXo - ASTROHUB - Inteligência Artificial vs Cérebro Miguel Nicolelis #ciência.mp3",
+   "existe": true,
+   "bytes": 232926957,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/WZCgzp2wBXo.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/WZCgzp2wBXo.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/WZCgzp2wBXo.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=WZCgzp2wBXo",
+  "canal": "ASTROHUB",
+  "canal_url": "https://www.youtube.com/channel/UC0p20cAZ6l4LwhTWvW1eRMw",
+  "descricao": "Miguel Nicolelis discute a neurociência e o futuro da interação entre cérebro e máquinas nesta análise detalhada.\n\nNeste corte, Sérgio Sacani recebe o renomado cientista Miguel Nicolelis para explorar os limites da interface cérebro-máquina. O conteúdo é voltado para quem busca entender como a tecnologia de neuropróteses está evoluindo e quais são os reais desafios éticos e práticos dessa integração tecnológica que promete conectar a mente humana a dispositivos externos.\n\nDurante a conversa, o neurocientista explica os avanços recentes na leitura de sinais neurais e a complexidade do sistema nervoso. Entender a neurociência por trás desses experimentos ajuda a visualizar como a ciência brasileira tem liderado pesquisas fundamentais sobre o controle de membros robóticos através do pensamento, um marco importante para a medicina moderna.\n\nInscreva-se para acompanhar as atualizações semanais sobre ciência e comente abaixo o que você achou dessa discussão fascinante sobre o futuro da mente humana.\n\n\n#MiguelNicolelis #CiênciaBrasileira #Ciência #PesquisaCientífica #Cientistas #Neurociência #Educação #Tecnologia #Inovação #Universidades #PesquisaNoBrasil #FuturoDaCiência #CiênciaSemFim #DivulgaçãoCientífica #Brasil",
+  "publicado_em": "20261215",
+  "categorias": [
+   "Education"
+  ]
+ },
+ "jmwLQ17hcbw": {
+  "id": "jmwLQ17hcbw",
+  "trilhas": [
+   "ia-trabalho-negocios"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "ia-trabalho-negocios",
+   "tema": "Sobre IA",
+   "velocidade": 1.25,
+   "nota": "37,4 min — Team Structure in the Age of AI (CapTech, em inglês)"
+  },
+  "assunto": "IA",
+  "arquivo": "jmwLQ17hcbw - CapTech - Team Structure in the Age of AI.mp3",
+  "pasta": "IA — Impacto no trabalho e nos negocios",
+  "titulo": "Team Structure in the Age of AI",
+  "artista": "CapTech",
+  "duracao_ms": 2245000,
+  "capa": "https://i.ytimg.com/vi/jmwLQ17hcbw/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Impacto no trabalho e nos negocios/jmwLQ17hcbw - CapTech - Team Structure in the Age of AI.mp3",
+   "existe": true,
+   "bytes": 53880237,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/jmwLQ17hcbw.mp3",
+   "existe": true,
+   "bytes": 13470141,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/jmwLQ17hcbw.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/jmwLQ17hcbw.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=jmwLQ17hcbw",
+  "canal": "CapTech",
+  "canal_url": "https://www.youtube.com/channel/UCtEGSs5tMi_itLINdda6--w",
+  "descricao": "AI is changing more than how quickly teams can build software. As engineering accelerates, organizations are being forced to rethink how teams are structured, how work moves through the business, and where human expertise creates the most value.\n\nCapTech's Chief Technology Officer, Brian Bischoff, is joined by Paul Given and Dennis Bowne to discuss how AI is reshaping team structures and ways of working. They explore where smaller, AI-enabled teams can thrive, why strong engineering practices and business context matter more than ever, and how organizations can balance speed with sustainable growth.\n\nListen in to learn more:\n\n - AI can accelerate development, but teams need strong engineering practices, standards, and context to turn that speed into meaningful outcomes.\n - Small, AI-enabled teams can move quickly, but larger teams still provide valuable redundancy, diverse perspectives, and shared knowledge.\n - Organizations should experiment with different team structures rather than attempting to transform their operating model overnight.\n - Business context and critical thinking become increasingly valuable as AI makes generating code and other outputs faster and easier.\n\nhttps://www.captechconsulting.com/cap-tech-trends/team-structure-in-the-age-of-ai",
+  "publicado_em": "20261208",
+  "categorias": [
+   "Science & Technology"
+  ]
+ },
+ "IsoMGkR0pJU": {
+  "id": "IsoMGkR0pJU",
+  "trilhas": [
+   "ia-trabalho-negocios"
+  ],
+  "lote": null,
+  "assunto": "IA",
+  "arquivo": "IsoMGkR0pJU - CNN Brasil - Microsoft IA pode eliminar profissões, mas criar novas oport.mp3",
+  "pasta": "IA — Impacto no trabalho e nos negocios",
+  "titulo": "Microsoft: IA pode eliminar profissões, mas criar novas oportunidades, diz CEO | É NEGÓCIO",
+  "artista": "CNN Brasil",
+  "duracao_ms": 500000,
+  "capa": "https://i.ytimg.com/vi/IsoMGkR0pJU/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Impacto no trabalho e nos negocios/IsoMGkR0pJU - CNN Brasil - Microsoft IA pode eliminar profissões, mas criar novas oport.mp3",
+   "existe": true,
+   "bytes": 12004461,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/IsoMGkR0pJU.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/IsoMGkR0pJU.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/IsoMGkR0pJU.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=IsoMGkR0pJU",
+  "canal": "CNN Brasil",
+  "canal_url": "https://www.youtube.com/channel/UCvdwhh_fDyWccR42-rReZLw",
+  "descricao": "A CEO da Microsoft Brasil, Priscyla Laham, afirma que algumas profissões podem desaparecer com o avanço da inteligência artificial, mas que novas oportunidades também devem surgir. A executiva destaca a importância da qualificação profissional e explica por que trabalhadores que dominam ferramentas de IA podem ganhar vantagem no mercado.\n\nNa entrevista, Laham também aborda a competição entre gigantes da tecnologia, como Microsoft, OpenAI e Anthropic, explica a estratégia do Copilot de integrar diferentes modelos de inteligência artificial e detalha os investimentos da empresa na capacitação de milhões de brasileiros. #CNNBrasil #Economia \n\nInscreva-se no canal da CNN Brasil no YouTube.\n________________________________________________________________________\n\n📌ACOMPANHE A CNN BRASIL TAMBÉM NAS OUTRAS PLATAFORMAS:\n\nSite: https://www.cnnbrasil.com.br/\nFacebook: https://www.facebook.com/cnnbrasil\nTwitter: https://www.twitter.com/cnnbrasil\nInstagram: https://www.instagram.com/cnnbrasil\nTikTok: https://www.tiktok.com/@cnnbrasil",
+  "publicado_em": "20261027",
+  "categorias": [
+   "News & Politics"
+  ]
+ },
+ "LHBde3Xi3pE": {
+  "id": "LHBde3Xi3pE",
+  "trilhas": [
+   "ia-trabalho-negocios"
+  ],
+  "lote": null,
+  "assunto": "IA",
+  "arquivo": "LHBde3Xi3pE - InvestNews BR - O futuro dos advogados na era da inteligência artificial, se.mp3",
+  "pasta": "IA — Impacto no trabalho e nos negocios",
+  "titulo": "O futuro dos advogados na era da inteligência artificial, segundo o CEO da Enter",
+  "artista": "InvestNews BR",
+  "duracao_ms": 1302000,
+  "capa": "https://i.ytimg.com/vi/LHBde3Xi3pE/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Impacto no trabalho e nos negocios/LHBde3Xi3pE - InvestNews BR - O futuro dos advogados na era da inteligência artificial, se.mp3",
+   "existe": true,
+   "bytes": 31249197,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/LHBde3Xi3pE.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/LHBde3Xi3pE.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/LHBde3Xi3pE.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=LHBde3Xi3pE",
+  "canal": "InvestNews BR",
+  "canal_url": "https://www.youtube.com/channel/UCo0jMsIPccAXghE_FCWIdNg",
+  "descricao": "Com 709 advogados para cada 100 mil habitantes e 650 mil estudantes de Direito, o Brasil vive uma revolução no setor jurídico impulsionada pela inteligência artificial.\n\nMateus Costa-Ribeiro, fundador e CEO da Enter, analisa como a tecnologia acelerou o volume de ações na Justiça e por que a profissão caminha para o perfil de \"Legal Engineer\".\n\nEntenda o que muda na carreira dos jovens advogados e onde está o limite ético das máquinas.",
+  "publicado_em": "20261118",
+  "categorias": [
+   "News & Politics"
+  ]
+ },
+ "kFAzB0pTf10": {
+  "id": "kFAzB0pTf10",
+  "trilhas": [
+   "ia-trabalho-negocios"
+  ],
+  "lote": null,
+  "assunto": "IA",
+  "arquivo": "kFAzB0pTf10 - Diolinux Labs - IA para devs O que aprender em 2026 sem cair no hype.mp3",
+  "pasta": "IA — Impacto no trabalho e nos negocios",
+  "titulo": "IA para devs: O que aprender em 2026 sem cair no hype",
+  "artista": "Diolinux Labs",
+  "duracao_ms": 938000,
+  "capa": "https://i.ytimg.com/vi/kFAzB0pTf10/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Impacto no trabalho e nos negocios/kFAzB0pTf10 - Diolinux Labs - IA para devs O que aprender em 2026 sem cair no hype.mp3",
+   "existe": true,
+   "bytes": 22507245,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/kFAzB0pTf10.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/kFAzB0pTf10.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/kFAzB0pTf10.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=kFAzB0pTf10",
+  "canal": "Diolinux Labs",
+  "canal_url": "https://www.youtube.com/channel/UC629vKGFPRc1rz6VDm6OZiQ",
+  "descricao": "▶️ Assista o episódio completo: https://www.youtube.com/watch?v=UUJrN4nWm6Q\n🎧 Ouça o episódio completo: https://diolinux.com.br/podcast/programar-ficou-facil.html\n\nO mercado está cheio de ferramentas de IA com foco em devs. Mas o que realmente é importante aprender, sem ir na onda do hype?\n\n🔴 Seja Membro do canal Diolinux: https://youtube.com/diolinux/join\n🤔 Dúvidas sobre ser membro? Confira o FAQ: https://diolinux.com.br/play\n\n📩  Conteúdo do Diolinux sem Algoritmo: http://diolinux.com.br/newsletter\n🎤 Conheça o nosso Podcast:  https://diolinux.com.br/diocast\n📬 Contato comercial: https://diolinux.com.br/contato\n💙 Nossas redes sociais e mais: https://diolinux.com.br/links\n🛒 Diolinux Ofertas: https://diolinux.com.br/ofertas\n\n📹 Produção\nRoteiro e apresentação: Edson Silva\nEdição e efeitos: Edson Silva\nThumbnail: Adriel Filipe\nProdução: Raul Craveiro\n\n#Diocast #Linux #OpenSource",
+  "publicado_em": "20260409",
+  "categorias": [
+   "Science & Technology"
+  ]
+ },
+ "hAM7SF-sE_4": {
+  "id": "hAM7SF-sE_4",
+  "trilhas": [
+   "ia-trabalho-negocios"
+  ],
+  "lote": null,
+  "assunto": "IA",
+  "arquivo": "hAM7SF-sE_4 - Sérgio Sacani Cortes - Especialista em segurança de IA em 2030 restarão apenas cinc.mp3",
+  "pasta": "IA — Impacto no trabalho e nos negocios",
+  "titulo": "Especialista em segurança de IA: em 2030 restarão apenas cinco empregos|O Alerta de Roman Yampolskiy",
+  "artista": "Sérgio Sacani Cortes",
+  "duracao_ms": 1718000,
+  "capa": "https://i.ytimg.com/vi/hAM7SF-sE_4/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Impacto no trabalho e nos negocios/hAM7SF-sE_4 - Sérgio Sacani Cortes - Especialista em segurança de IA em 2030 restarão apenas cinc.mp3",
+   "existe": true,
+   "bytes": 41222061,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/hAM7SF-sE_4.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/hAM7SF-sE_4.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/hAM7SF-sE_4.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=hAM7SF-sE_4",
+  "canal": "Sérgio Sacani Cortes",
+  "canal_url": "https://www.youtube.com/channel/UCRc4eUZFlt0tWnRo0xT9Csg",
+  "descricao": "Seu emprego ainda vai existir em 2030? E quais profissões continuarão precisando de seres humanos com o avanço da inteligência artificial?\n\nRoman Yampolskiy, pesquisador de segurança de IA, apresenta uma previsão forte: a automação pode alcançar tanto o trabalho feito no computador quanto as atividades físicas, com a chegada de robôs humanoides cada vez mais capazes.\n\nNeste vídeo, reunimos trechos da entrevista do especialista ao The Diary Of A CEO e da conversa de Sérgio Sacani com Breno Masi no Além da Ciência. De um lado, os riscos de substituição do trabalho humano. Do outro, as possibilidades de adaptação, novas ferramentas e oportunidades.\n\nVocê vai acompanhar o debate sobre:\n• IA, inteligência artificial geral e superinteligência;\n• programação, profissões e requalificação;\n• carros autônomos e robôs humanoides;\n• renda, criatividade e propósito em um mundo mais automatizado.\n\n💬 Na sua profissão, a IA já é uma ferramenta, uma concorrente ou as duas coisas?\n\nInscreva-se no canal para acompanhar os próximos vídeos.\n\nOs trechos em inglês receberam tradução e locução em português. Algumas imagens são ilustrações geradas por IA. As datas, os percentuais e os cenários apresentados representam previsões e avaliações dos participantes.\n\n#InteligênciaArtificial #SergioSacani #FuturoDoTrabalho\n.........\nFontes e créditos\n- The Diary Of A CEO — entrevista com Dr. Roman Yampolskiy: fonte dos trechos em inglês.\n- Além da Ciência — “Como usar inteligência artificial pra não ficar pra trás!”: fonte dos trechos de Sérgio Sacani e Breno Masi.\n...............\n\ninteligência artificial, IA, Sérgio Sacani, Sergio Sacani, Roman Yampolskiy, empregos em 2030, profissões 2030, futuro do trabalho, profissões do futuro, automação, IA e empregos, segurança de IA, AGI, superinteligência, robôs humanoides, desemprego tecnológico, requalificação profissional, programação e IA, Breno Masi, Além da Ciência, The Diary Of A CEO, carros autônomos, tecnologia",
+  "publicado_em": "20261123",
+  "categorias": [
+   "Education"
+  ]
+ },
+ "i7BTnS66aoE": {
+  "id": "i7BTnS66aoE",
+  "trilhas": [
+   "ia-trabalho-negocios"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "ia-trabalho-negocios",
+   "tema": "Sobre IA",
+   "velocidade": 1.1,
+   "nota": "86,3 min — SUA EMPRESA NÃO ESTÁ PRONTA PARA IA? O GARGALO QUE TRAVA OS RESULTADOS | VINÍCIUS VASCONCELOS | Human Factors & Artificial Intelligence"
+  },
+  "assunto": "IA",
+  "arquivo": "i7BTnS66aoE - Human Factors & Artificial Intelligence - SUA EMPRESA NÃO ESTÁ PRONTA PARA IA O GARGALO QUE TRAVA OS R.mp3",
+  "pasta": "IA — Impacto no trabalho e nos negocios",
+  "titulo": "SUA EMPRESA NÃO ESTÁ PRONTA PARA IA? O GARGALO QUE TRAVA OS RESULTADOS | VINÍCIUS VASCONCELOS",
+  "artista": "Human Factors & Artificial Intelligence",
+  "duracao_ms": 5177000,
+  "capa": "https://i.ytimg.com/vi/i7BTnS66aoE/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Impacto no trabalho e nos negocios/i7BTnS66aoE - Human Factors & Artificial Intelligence - SUA EMPRESA NÃO ESTÁ PRONTA PARA IA O GARGALO QUE TRAVA OS R.mp3",
+   "existe": true,
+   "bytes": 124243245,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/i7BTnS66aoE.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/i7BTnS66aoE.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/i7BTnS66aoE.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=i7BTnS66aoE",
+  "canal": "Human Factors & Artificial Intelligence",
+  "canal_url": "https://www.youtube.com/channel/UCda8lmXYwK4BYWPSn9alxxA",
+  "descricao": "Sua empresa quer usar inteligência artificial, mas consegue explicar como o próprio trabalho funciona? Neste episódio do podcast da HF&AI, recebemos Vinícius Vasconcelos para conversar sobre empreendedorismo, liderança e o desafio de transformar IA em resultado para o negócio.\n\nDa programação à gestão de equipes e à participação em uma negociação empresarial, Vinícius compartilha decisões, dificuldades e aprendizados que marcaram sua trajetória. A conversa passa pela criação de empresas, pela atuação com ServiceNow e pela importância de unir capacidade técnica, relacionamento e visão comercial.\n\nTambém conhecemos a proposta da OUPRA, iniciativa voltada a pequenas e médias empresas. Vinícius explica como trabalha a compreensão do contexto de cada cliente, a automação de tarefas e a demonstração do valor entregue e por que a falta de processos pode impedir uma implantação de avançar.\n\nDiscutimos ainda supervisão humana, segurança, governança de IA e os riscos do uso de ferramentas sem controle dentro das organizações. No fim, Vinícius conta como uma viagem à China ampliou sua visão sobre tecnologia, negócios e novas oportunidades.\n\nAssista para entender o que precisa acontecer antes de automatizar uma operação e por que entregar tecnologia exige acompanhar o resultado de quem vai utilizá-la.\n\n---\n\nCAPÍTULOS / TÓPICOS DO VÍDEO:\n\n00:00 - Apresentação de Vinícius Vasconcelos\n01:44 - Da área técnica à exposição como empreendedor\n02:27 - A escolha entre continuar técnico e assumir a gestão\n04:30 - Novas habilidades para liderar pessoas\n05:12 - Negociação empresarial e amadurecimento executivo\n07:49 - O início da jornada empreendedora\n10:26 - Cansaço, concurso público e uma mudança de direção\n11:30 - O encontro com ServiceNow e a retomada do empreendedorismo\n13:48 - Relacionamentos e a construção da VA Expert\n14:23 - Desenvolvimento de uma solução brasileira de privacidade\n17:01 - IA e a mudança na forma de utilizar sistemas\n19:24 - Por que os usuários ainda precisam ver uma tela?\n22:08 - Capacidade técnica e força comercial se complementam\n23:40 - O valor do serviço além das funcionalidades\n26:42 - Tecnologia para pequenas e médias empresas\n28:03 - IA, empregos e novas oportunidades\n29:26 - A proposta da OUPRA e o contexto de cada cliente\n31:02 - Funcionalidades, uso e o modelo de cobrança\n33:05 - Alterar processos por meio de uma conversa\n34:00 - Como demonstrar economia de tempo e valor\n36:26 - Onde a transformação trava: pessoas, processos ou tecnologia?\n38:12 - Segurança e tratamento das informações na solução\n40:31 - Quando o empresário não utiliza o diagnóstico recebido\n42:19 - Preparar uma IA para compreender o negócio\n44:45 - Até onde confiar nas respostas da inteligência artificial?\n45:55 - Avaliação dos usuários e melhoria contínua\n47:30 - Automação e novas possibilidades para o trabalho\n49:11 - Um exemplo de IA aplicada à impressão 3D\n50:42 - Experimentação pessoal e responsabilidade no uso empresarial\n52:15 - Especialização e superficialidade no mercado de IA\n54:06 - Tecnologia e transformação no setor público\n56:43 - Shadow AI e os desafios da governança\n59:14 - Soberania digital e opções de processamento\n1:00:57 - Como surgiu a proposta de cobrar pelo valor entregue\n1:03:11 - Adaptação profissional e negócios sustentáveis\n1:05:25 - Frustrações que se transformaram em método\n1:07:45 - Portabilidade dos dados e liberdade do cliente\n1:08:27 - A viagem à China e a mudança de perspectiva\n1:12:56 - Empresas, cultura e experiências na China\n1:16:13 - Troca com empresários e novas ideias de negócio\n1:19:08 - Conselhos para profissionais e empreendedores\n1:20:43 - Estudar, experimentar e manter a direção no uso da IA\n1:23:25 - Onde acompanhar Vinícius e a OUPRA\n1:25:08 - Resolver problemas e continuar evoluindo\n1:25:28 - Agradecimentos e encerramento\n\n---\n\n🌐 Conheça mais sobre a HF&AI:\n• Website: https://hf-tech.ai/\n• Instagram: https://www.instagram.com/hf.ai.inc/\n• LinkedIn: https://www.linkedin.com/company/hf-ai-inc/\n\nDeixe nos comentários: Qual tarefa você gostaria de automatizar na sua empresa e o processo dela já está bem definido?\n\nInscreva-se no canal e acompanhe os próximos episódios!\n\n#InteligenciaArtificial #Empreendedorismo #GestaoDeProcessos #Automacao #FatoresHumanos",
+  "publicado_em": "20261218",
+  "categorias": [
+   "Entertainment"
+  ]
+ },
+ "cWY7iBafw7I": {
+  "id": "cWY7iBafw7I",
+  "trilhas": [
+   "ia-pratica"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "ia-pratica",
+   "tema": "Sobre IA",
+   "velocidade": 1.25,
+   "nota": "45,2 min — O Método Fábio Akita para programar com IA"
+  },
+  "assunto": "IA",
+  "arquivo": "cWY7iBafw7I - mano deyvin - O Método Fábio Akita para programar com IA.mp3",
+  "pasta": "IA — Prática agentes, prompt e código",
+  "titulo": "O Método Fábio Akita para programar com IA",
+  "artista": "mano deyvin",
+  "duracao_ms": 2710000,
+  "capa": "https://i.ytimg.com/vi/cWY7iBafw7I/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Prática agentes, prompt e código/cWY7iBafw7I - mano deyvin - O Método Fábio Akita para programar com IA.mp3",
+   "existe": true,
+   "bytes": 65040237,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/cWY7iBafw7I.mp3",
+   "existe": true,
+   "bytes": 16260141,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/cWY7iBafw7I.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/cWY7iBafw7I.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=cWY7iBafw7I",
+  "canal": "mano deyvin",
+  "canal_url": "https://www.youtube.com/channel/UC1VZDEtGNxfQzh7EYcD2frg",
+  "descricao": "🚀 O \"Jeito Akita\" de Programar com IA: Engenharia ... Prompts\nSerá que o Akita \"abriu as pernas\" para a IA? 🤔 Na última semana, minha live com o Fábio Akita quebrou a internet ao mostrar que o segredo não está na ferramenta, mas na Engenharia de Software por trás dela.\n\nNeste vídeo, eu disseco os bastidores do projeto \"The M.Akita Chronicles\" e te mostro o que é o verdadeiro Anti-Vibe Coding. Esqueça os \"prompts mágicos\" e o amadorismo: vamos falar sobre como aplicar Extreme Programming (XP), TDD rigoroso e o uso de agentes no terminal (Claude Code) para entregar software de verdade em tempo recorde.\n\nVocê vai entender por que a senioridade é o único filtro que impede a IA de criar um desastre técnico no seu repositório.\n\n🧠 O que você vai aprender hoje:\n- Anti-Vibe Coding vs. Vibe Coding: Por que a disciplina vence a intuição.\n- A Muralha de Testes: Como o Akita usou 1.323 testes para domar a IA em 8 dias.\n- Governança com CLAUDE.md: Como estruturar a \"memória\" e as regras do seu projeto para a IA.\n- Build to Learn vs. Build to Earn: Saiba quando mergulhar no código e quando focar na entrega de valor.\n- O Desafio de 7 Dias: O passo a passo para sua imersão de desapego do código.\n\n🛠️ Links Citados e Referências:\n📖 Artigos do Akita:\nO Akita abriu as pernas pra IA? \nhttps://akitaonrails.com/2026/02/24/rant-o-akita-abriu-as-pernas-pra-ia/\n\nDo Zero à Pós-Produção em 1 Semana\nhttps://akitaonrails.com/2026/02/20/do-zero-a-pos-producao-em-1-semana-como-usar-ia-em-projetos-de-verdade-bastidores-do-the-m-akita-chronicles/#o-claudemd-a-spec-que-evolui\n\n🎙️ EP Podcast Product Gurus:\nhttps://www.productgurus.com.br/p/isso-explica-produtos-ruins\n\n📚 Livro Recomendado:\nUltra Aprendizado: https://amzn.to/44DwaGv\n\n🔥 Apoie o Canal e Siga nas Redes:\n🤘 Seja membro e ajude a manter o canal: https://www.youtube.com/channel/UC1VZDEtGNxfQzh7EYcD2frg/join\n📸 Instagram: https://instagram.com/manodeyvin\n🌐 Mais links e projetos: https://chorume.dev\n\n\n-----\n00:00 - Introdução e o Impacto da Live com Fábio Akita\n02:44 - Mentalidade de Aprendizado e Diferenciação de Projetos\n10:17 - Fundamentos do Método Akita: Arquitetura, Documentação e XP\n19:04 - Desenvolvimento Guiado por Testes (TDD) e Operação via Terminal\n28:51 - Segurança, Sandbox e a Filosofia do Desapego do Código\n33:21 - O Desafio Prático de 7 Dias: Do Zero à Produção\n\n\n#FabioAkita #IA #EngenhariaDeSoftware #ClaudeCode #TDD #ExtremeProgramming #Programação #ManoDeyvin",
+  "publicado_em": "20260302",
+  "categorias": [
+   "Science & Technology"
+  ]
+ },
+ "wxD8MaD0xXk": {
+  "id": "wxD8MaD0xXk",
+  "trilhas": [
+   "ia-pratica"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "ia-pratica",
+   "tema": "Sobre IA",
+   "velocidade": 1.25,
+   "nota": "18,7 min — Agentes de IA (O que são e como trabalhar com eles) | Dicionário do Programador"
+  },
+  "assunto": "IA",
+  "arquivo": "wxD8MaD0xXk - Código Fonte TV - Agentes de IA (O que são e como trabalhar com eles) Dicionár.mp3",
+  "pasta": "IA — Prática agentes, prompt e código",
+  "titulo": "Agentes de IA (O que são e como trabalhar com eles) // Dicionário do Programador",
+  "artista": "Codigo Fonte TV",
+  "duracao_ms": 1119000,
+  "capa": "https://i.ytimg.com/vi/wxD8MaD0xXk/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Prática agentes, prompt e código/wxD8MaD0xXk - Código Fonte TV - Agentes de IA (O que são e como trabalhar com eles) Dicionár.mp3",
+   "existe": true,
+   "bytes": 26865837,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/wxD8MaD0xXk.mp3",
+   "existe": true,
+   "bytes": 6716541,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/wxD8MaD0xXk.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/wxD8MaD0xXk.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=wxD8MaD0xXk",
+  "canal": "Codigo Fonte TV",
+  "canal_url": "https://www.youtube.com/channel/UCFuIUoyHB12qpYa8Jpxoxow",
+  "descricao": "Uma nova forma de trabalhar com engenharia de software já está existe! O Uso de Agentes de Inteligência Artificial é uma realidade sem volta. Muitas empresas já trabalham na casa dos milhares de agentes de IA rodando e a complexidade para orquestrar tudo isso só aumenta. Vem entender como eles funcionam, quais sãos os tipos e o que você precisa estudar para torná-los um aliado do seu trabalho.\n\n📌 *MBA EM ENGENHARIA DE SOFTWARE COM IA NA FULL CYCLE*:\n→ https://codigofonte.click/fullcyclemba3107\n\n📌 COMPILADO PODCAST\n→ https://youtube.com/@CompiladoPodcast\n→ Newsletter: \nhttps://compilado.codigofonte.com.br\n\n📌 LINKS DO CÓDIGO FONTE TV\n→ https://codigofonte.tv\n\n📌 USAMOS CADEIRAS HERMAN MILLER \n→ https://codigofonte.click/hermanmiller\n\n#aiagents #artificialintelligence",
+  "publicado_em": "20250731",
+  "categorias": [
+   "Science & Technology"
+  ]
+ },
+ "1VDcke66TRE": {
+  "id": "1VDcke66TRE",
+  "trilhas": [
+   "ia-pratica"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "ia-pratica",
+   "tema": "Sobre IA",
+   "velocidade": 1.25,
+   "nota": "1,26:56 — Engenharia de Prompt: O Guia Definitivo"
+  },
+  "assunto": "IA",
+  "arquivo": "1VDcke66TRE - Bruno Picinini - Engenharia de Prompt O Guia Definitivo.mp3",
+  "pasta": "IA — Prática agentes, prompt e código",
+  "titulo": "Engenharia de Prompt: O Guia Definitivo",
+  "artista": "Bruno Picinini",
+  "duracao_ms": 5216000,
+  "capa": "https://i.ytimg.com/vi/1VDcke66TRE/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Prática agentes, prompt e código/1VDcke66TRE - Bruno Picinini - Engenharia de Prompt O Guia Definitivo.mp3",
+   "existe": true,
+   "bytes": 125187885,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/1VDcke66TRE.mp3",
+   "existe": true,
+   "bytes": 31297053,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/1VDcke66TRE.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/1VDcke66TRE.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=1VDcke66TRE",
+  "canal": "Bruno Picinini",
+  "canal_url": "https://www.youtube.com/channel/UCZoxRR3crdGsPlpmR2ZlLFw",
+  "descricao": "Curso completo de engenharia de prompt (atualizado, completo e com exemplos).\n🔹 Guia de Engenharia de Prompt e Ferramentas:\n👉 https://brunopicinini.notion.site/Engenharia-de-Prompt-O-Guia-Definitivo-030fc2e2d1a1479ea0e8f0c25b1d537a?pvs=74&sub_id=sub_abf880c3-c178-46b6-ac08-552366a3ec63\n\nConheça a arOS, A Única IA Zero Prompt™ Que Domina o Marketing Raiz®\n👉 https://go.aros.com.br/yt?utm_source=yt-engPrompt\n\nIA Para Negócios: O Guia Definitivo\n👉 https://www.youtube.com/watch?v=b36due22lvM\n\n🗒 SOBRE ESSE VÍDEO\n\nJá ouviu falar da \"engenharia de prompt\"? Talvez não, mas acreditem, é uma habilidade super importante que poucos dominam quando o assunto é Inteligência Artificial.\n\nPermitam-me explicar: engenharia de prompt é a ciência de planejar, criar e testar prompts (aquelas perguntas que você faz para a IA) para gerar melhores respostas dos grandes modelos de linguagem, como o ChatGPT.\n\nE acreditem, eu sei muito bem do que estou falando. Além de já ter gerado literalmente milhões de palavras com meus próprios prompts para negócios, também me aprofundei estudando diversos cursos e mais de 35 artigos científicos de gigantes como Google DeepMind, Microsoft, Universidade de Washington, Universidade da Califórnia em Santa Bárbara e até de Singapura. Tudo para trazer essa expertise mastigadinha pra vocês.\n\nNesta Masterclass, vou te ensinar tudo que aprendi sobre como extrair o máximo possível dessas ferramentas de IA que são verdadeiras \"Ferraris\" nas nossas mãos, mas que poucos sabem usar direito.\n\n\n⏱️ TIMESTAMPS\n\n00:00 Engenharia de Prompt\n03:47 Fundamentos\n12:07 Estrutura P.R.O.M.P.T.\n14:52 Processo\n18:48 Técnicas\n27:55 Zero Shot\n29:43 Estímulo de Prompt Direcional\n31:33 Few Shot\n33:18 Cadeia de Pensamento\n37:54 Cadeia de Pensamento Contrastiva\n38:45 Cadeia de Pensamento com Zero Shot\n42:51 Consistência Própria\n44:17 Árvore de Pensamento\n48:04 Esqueleto de Pensamento\n52:04 Geração de Conhecimento\n53:17 Prompt Maiêutico\n53:27 Justifique Sua Resposta\n53:44 Geração Argumentada de Recuperação\n59:43 Linguagem Programática Assistida\n01:00:51 ReAct\n01:03:09 Como Evitar Alucinações\n01:06:05 Exemplos na Prática\n01:20:03 GPT Grimoire\n01:24:06 Ferramenta Engenharia de Prompt\n\n\nSAIBA MAIS\n\n🔸 Para Experts, Estrategistas e Co-Produtores:\nCrie, venda e escale um negócio online usando Agentes prontos de I.A.:\n→ 👉 https://go.aros.com.br/yt?utm_source=yt-footer\n\n🔹 Prompts, Guias & Ferramentas GRATUITAS de I.A.\n→ https://brunopicinini.com/gratuito\n\nINSTAGRAM → @brunopicinini\n\n\n🏷️ TAGS\n#EngenhariaDePrompt #PromptAvançado #InteligênciaArtificial #PromptPerfeito #ProfissãoEngenheiroDePrompt",
+  "publicado_em": "20240613",
+  "categorias": [
+   "Education"
+  ]
+ },
+ "Sho2hvTQxKE": {
+  "id": "Sho2hvTQxKE",
+  "trilhas": [
+   "ia-pratica"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "ia-pratica",
+   "tema": "Sobre IA",
+   "velocidade": 1,
+   "nota": "11,2 min — Como uma IA funciona? (Curso em Vídeo) — sem velocidade: normal"
+  },
+  "assunto": "IA",
+  "arquivo": "Sho2hvTQxKE - Curso em Vídeo - Como uma IA funciona - @CursoemVideo Inteligência Artificial.mp3",
+  "pasta": "IA — Prática agentes, prompt e código",
+  "titulo": "Como uma IA funciona? - @CursoemVideo Inteligência Artificial",
+  "artista": "Curso em Vídeo",
+  "duracao_ms": 672000,
+  "capa": "https://i.ytimg.com/vi/Sho2hvTQxKE/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Prática agentes, prompt e código/Sho2hvTQxKE - Curso em Vídeo - Como uma IA funciona - @CursoemVideo Inteligência Artificial.mp3",
+   "existe": true,
+   "bytes": 16132077,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/Sho2hvTQxKE.mp3",
+   "existe": true,
+   "bytes": 4033101,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/Sho2hvTQxKE.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/Sho2hvTQxKE.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=Sho2hvTQxKE",
+  "canal": "Curso em Vídeo",
+  "canal_url": "https://www.youtube.com/channel/UCrWvhVmt0Qac3HgsjQK62FQ",
+  "descricao": "Como funciona uma Inteligência Artificial? Você sabe o que é Machine Learning? Uma máquina é capaz de aprender da mesma maneira que os humanos? Estamos sendo usados pra treinar Inteligências Artificiais? Veja o vídeo até o final, pois falamos sobre esses e muitos outros assuntos!\n\nTópicos desse vídeo:\n00:00 - Como uma Inteligência Artificial funciona?\n00:57 - Seu site está hospedado no melhor lugar?\n02:14 - Como funciona uma IA?\n05:24 - O conceito de machine learning\n06:38 - Um exemplo de machine learning\n08:07 - Estamos sendo usados pra treinar IA?\n09:42 - Quer aprender Inglês de graça?\n10:13 - O que veremos na próxima aula?\n\nNo Curso de Inteligência Artificial, os professores Ramiro Lobo e Gustavo Guanabara vão ensinar as bases fundamentais da IA, para que qualquer pessoa possa fazer uso de ferramentas de Inteligência Artificial de forma simples e obtendo os melhores resultados, usando técnicas como a Engenharia de Prompt. As aulas são todas em formato de vídeo e contarão com a ajuda de uma IA personalizada como um professor virtual e também uma comunidade para os alunos se reunirem e tirarem suas dúvidas e discutirem sobre assuntos relacionados à IA.\n\nDúvidas sobre os conteúdos? Acesse o nosso professor assistente:\n== https://www.cursoemvideo.link/helpia\n\nQuer conversar com pessoas reais? Participe da nossa comunidade oficial: \n== https://comunidade.hostnet.com.br\n\nReceba notificações de novos vídeos:\n== Canal no Telegram: https://t.me/cursoemvideo\n\nConsiga certificados fazendo o curso diretamente pelo site oficial do projeto:\n== Site: https://www.cursoemvideo.com\n\nTorne-se apoiador do projeto:\n== Acesse: https://www.cursoemvideo.com/apoie\n\nOuça o nosso Podcast Experience: \n== https://youtube.com/playlist?list=PLHz_AreHm4dlAL49NfFvf7lUP2jrcMlYQ&si=m9MdtJHSUKUwoPmN\n\nSiga-nos nas redes sociais:\n== Gustavo Guanabara no Instagram: https://www.instagram.com/gustavoguanabara\n== Curso em Vídeo no Instagram: https://www.instagram.com/cursoemvideo\n== Estudonauta no Instagram: https://www.instagram.com/estudonauta\n\nConheça os apoiadores desse curso:\n== FIAP: https://fiap.me/cursoemvideo\n== HOSTNET: https://www.hostnet.com.br\n== ESTUDONAUTA: https://www.estudonauta.com/cursoemvideo\n\n#inteligenciaartificial #cursogratis  #modulo01",
+  "publicado_em": "20240828",
+  "categorias": [
+   "Education"
+  ]
+ },
+ "wUyEY3vmIhU": {
+  "id": "wUyEY3vmIhU",
+  "trilhas": [
+   "ia-pratica"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "ia-pratica",
+   "tema": "Sobre IA",
+   "velocidade": 1.1,
+   "nota": "12,0 min — Pod Tecnologia IA — 17 de dezembro de 2026 | Imagemweb | Vlog Imagemweb"
+  },
+  "assunto": "IA",
+  "arquivo": "wUyEY3vmIhU - Vlog Imagemweb - Pod Tecnologia IA — 17 de dezembro de 2026 Imagemweb.mp3",
+  "pasta": "IA — Prática agentes, prompt e código",
+  "titulo": "Pod Tecnologia IA — 17 de dezembro de 2026 | Imagemweb",
+  "artista": "Vlog Imagemweb",
+  "duracao_ms": 719000,
+  "capa": "https://i.ytimg.com/vi/wUyEY3vmIhU/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Prática agentes, prompt e código/wUyEY3vmIhU - Vlog Imagemweb - Pod Tecnologia IA — 17 de dezembro de 2026 Imagemweb.mp3",
+   "existe": true,
+   "bytes": 17262189,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/wUyEY3vmIhU.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/wUyEY3vmIhU.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/wUyEY3vmIhU.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=wUyEY3vmIhU",
+  "canal": "Vlog Imagemweb",
+  "canal_url": "https://www.youtube.com/channel/UCbJ9vzghHCDQUgGB7ftUgKQ",
+  "descricao": "No episódio de hoje do Pod Tecnologia IA, são sete notícias e o fio que liga quase todas é um só: quem controla a inteligência artificial, quem fiscaliza e quem responde quando ela sai do trilho:\n\n• Quatro estados americanos (Rhode Island, Novo México, Kentucky e New Hampshire) entraram na justiça federal contra OpenAI, Anthropic, Google, Meta, SpaceX e empresas chinesas como DeepSeek e Alibaba, pedindo a suspensão do treinamento de novos modelos avançados de IA até que as empresas provem que desenvolvem a tecnologia com segurança. O pedido não inclui multas nem atinge os assistentes que o público já usa.\n• O Google DeepMind apresentou o Gemini Titanium, modelo de fronteira criado só para cibersegurança defensiva: cinco equipes externas aprovadas encontraram mais de 100 vulnerabilidades desconhecidas em 48 horas, e a equipe do Chrome relatou 140 falhas novas no Chromium. O acesso é restrito a usuários aprovados — o Google não vai vender o modelo ao público.\n• No Brasil, a Câmara dos Deputados aprovou a urgência para a tramitação do projeto que cria o marco regulatório da inteligência artificial no país, com diretrizes de transparência, proteção de direitos autorais e regras mais rígidas para sistemas de alto risco. Em paralelo, o governo formalizou um acordo para treinar um grande modelo de linguagem genuinamente brasileiro, com mais de 10 milhões de documentos e referências culturais e científicas do país.\n• O Google lançou o Gemini Live 1 e o Gemini Live Duplex 1, para conversar com a IA por voz e vídeo de forma muito mais natural: o Duplex escuta, enxerga e fala ao mesmo tempo, e você pode interromper no meio da frase. O Gemini Live 1 é voltado a agentes de voz em mais de 70 idiomas.\n• A Meta expandiu o Muse, seu agente criativo, que agora gera imagens e vídeos dentro dos próprios aplicativos e chegou aos óculos inteligentes: o Muse Vídeo 2 cria clipes de até 30 segundos com áudio sincronizado e o Muse Imagem 2 melhora a criação e a edição de imagens. O Muse ganhou voz em português no Brasil.\n• A partir de 1º de fevereiro de 2027, todo agente de terceiros que acessar o Google Workspace vai precisar se conectar pelos servidores oficiais de integração do Google — chamadas diretas de agentes externos ao Gmail, Drive, Documentos e Agenda deixam de ser permitidas.\n• Depois de muitas reclamações de fotógrafos e designers, a Adobe adicionou a opção de desligar os recursos de inteligência artificial generativa em aplicativos como Photoshop, Lightroom, Illustrator e InDesign.\n• Dica do dia: publique conteúdo nativo em cada rede, em vez do mesmo arquivo em todo lugar — formato certo para cada plataforma, gancho forte nos três primeiros segundos, legenda sempre e resposta rápida nos comentários das primeiras horas. E o serviço de hoje: assessoria em redes sociais da Imagemweb, com impulsionamento e propaganda no Google, no Instagram, no TikTok e no Facebook.\n\n🔗 Acompanhe a Imagemweb:\nInstagram da Agência Imagemweb: https://www.instagram.com/agenciaimagemweb/\nSite: https://imagemweb.com.br\nAgente de IA: https://agente.imagemweb.com.br\n\nApresentação: Vagner e Íris, da Imagemweb.",
+  "publicado_em": "20261217",
+  "categorias": [
+   "Howto & Style"
+  ]
+ },
+ "N3eU-2VIByQ": {
+  "id": "N3eU-2VIByQ",
+  "trilhas": [
+   "ia-pratica"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "ia-pratica",
+   "tema": "Sobre IA",
+   "velocidade": 1.1,
+   "nota": "257,4 min — FABIO AKITA - Flow #663 | Flow Podcast"
+  },
+  "assunto": "IA",
+  "arquivo": "N3eU-2VIByQ - Flow Podcast - FABIO AKITA - Flow #663.mp3",
+  "pasta": "IA — Prática agentes, prompt e código",
+  "titulo": "FABIO AKITA - Flow #663",
+  "artista": "Flow Podcast",
+  "duracao_ms": 15447000,
+  "capa": "https://i.ytimg.com/vi/N3eU-2VIByQ/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/IA — Prática agentes, prompt e código/N3eU-2VIByQ - Flow Podcast - FABIO AKITA - Flow #663.mp3",
+   "existe": true,
+   "bytes": 370718253,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/N3eU-2VIByQ.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/N3eU-2VIByQ.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/N3eU-2VIByQ.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=N3eU-2VIByQ",
+  "canal": "Flow Podcast",
+  "canal_url": "https://www.youtube.com/channel/UC4ncvgh5hFr5O83MH7-jRJg",
+  "descricao": "🌻💛 VIRE MEMBRO DO FLOW PRA TER CONTEÚDOS EXCLUSIVOS: https://www.youtube.com/@FlowPodcast/join\n\nNerds falando sobre IA\n\n~~~~~~~\n\nHASHTAG\nAprenda IA para o trabalho com R$500 de desconto com o cupom \"FLOW\"\nhttps://eventoshashtag.herokuapp.com/redirect/parceria-flow-001\n\n~~~~~~~\n\nCUT.PRO\no hub do criador de conteúdo: você cria, edita, publica e acompanha seus resultados, tudo no mesmo lugar!\nhttps://cut.pro/pt-BR \n\n~~~~~~~\n\nHOSTGATOR\nBora dar o primeiro passo e colocar esse projeto no ar, com a HostGator.\nhttps://bit.ly/4jVfPHO\n\n~~~~~~~\n\n⚡ REDES SOCIAIS DO FLOW:\nhttps://discord.gg/flowland\nhttps://www.instagram.com/flowpdc/\nhttps://www.tiktok.com/@flowpdc\nhttps://www.youtube.com/@cortesdoflow\n\n✉️ CONTATO COMERCIAL: comercial@grupoflow.media\n\n📬 CAIXA POSTAL\n80154 | CEP: 03350-970 | São Paulo - SP\n[especificar que é pro Flow]\n\n00:00 INÍCIO\n0:03 A IMPRESSIONANTE EVOLUÇÃO da Inteligência Artificial e COMO BOTAR isso EM PRÁTICA\n11:18 IGOR REVELA pela PRIMEIRA VEZ seu próprio jogo e FÁBIO AKITA é 100% SINCERO...\n36:08 Fábio Akita DETONA os CURSOS de INTELIGÊNCIA ARTIFICIAL\n48:10 O conselho CRUCIAL sobre IA para IGOR que pode SERVIR para VOCÊ\n1:07:35 VOCÊ AINDA ESTÁ USANDO a IA de UM JEITO COMPLETAMENTE ERRADO pra PROGRAMAR\n1:19:01 O MAIOR HACKEAMENTO da HISTÓRIA ACONTECEU por ACASO?!\n1:29:53 ENTENDA COMO FUNCIONA a PROGRAMAÇÃO de UMA VEZ POR TODAS!\n1:34:53 A VERDADE por TRÁS da DECLARAÇÃO da ANTHROPIC: NÃO PODE XINGAR a IA?\n1:39:24 QUAL IA USAR pra FAZER O QUÊ?\n1:53:12 AKITA perde A PACIÊNCIA: A IA CHEGOU no SEU LIMITE?\n2:01:28 O COLAPSO da IA: ACABOU o DINHEIRO e os DATA CENTERS?\n2:09:54 FABIO AKITA vai ACABAR com o FLOW?!\n2:18:48 A VERDADE por TRÁS do FIM DAS PROFISSÕES: A IA VAI TE TIRAR do MERCADO?\n2:26:45 USARAM I.A. pra HACKEAR o PLAYSTATION 5?\n2:35:22 FABIO AKITA ensina COMO QUEBRAR o PAU com A SUA IA!\n2:44:23 TUDO o QUE NINGUÉM TE EXPLICOU sobre EMULADORES de JOGOS\n2:56:14 COMO um PROGRAMADOR MELHOROU um JOGO CLÁSSICO e ISSO MUDOU TUDO\n3:06:41 COMO ENTENDER o UNIVERSO de FABIO AKITA\n3:11:20 AKITA ALFINETA os PSEUDO PROGRAMADORES\n3:17:52 FABIO AKITA te dá TODAS AS FERRAMENTAS pra ENTENDER IA e PROGRAMAR\n3:28:15 AKITA LANÇA o LIVRO QUE TODO PROGRAMADOR PRECISA LER (e quem não é também!)\n3:38:05 NOVA SKIN do IGOR LIBERADA! IGOR STARK!\n3:48:59 FÁBIO AKITA PERDE a PACIÊNCIA com OS PROGRAMADORES PREGUIÇOSOS!\n3:57:17 AKITA ALERTA para OS PERIGOS que AS GRANDES EMPRESAS ESTÃO FAZENDO\n4:08:57 NÃO É O FIM!? FABIO AKITA DETONA QUALQUER POSSIBILIDADE de IA ACABAR com O MUNDO",
+  "publicado_em": "20261015",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "vH5bKn0aVFs": {
+  "id": "vH5bKn0aVFs",
+  "trilhas": [
+   "trib-declarar-ir"
+  ],
+  "lote": null,
+  "assunto": "Tributario",
+  "arquivo": "vH5bKn0aVFs - Contador Pod - Contador Pod – Perguntas e respostas IRPF Ep. 2 Declare Cert.mp3",
+  "pasta": "Tributario — Declarar IR (com contadores)",
+  "titulo": "Contador Pod – Perguntas e respostas IRPF | Ep. 2 Declare Certo",
+  "artista": "Contador Pod",
+  "duracao_ms": 390000,
+  "capa": "https://i.ytimg.com/vi/vH5bKn0aVFs/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Declarar IR (com contadores)/vH5bKn0aVFs - Contador Pod - Contador Pod – Perguntas e respostas IRPF Ep. 2 Declare Cert.mp3",
+   "existe": true,
+   "bytes": 9351981,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/vH5bKn0aVFs.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/vH5bKn0aVFs.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/vH5bKn0aVFs.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=vH5bKn0aVFs",
+  "canal": "Contador Pod",
+  "canal_url": "https://www.youtube.com/channel/UCkR1pDLk12g9AmdXK63Wc7w",
+  "descricao": "Contador Pod é um podcast do curso de Ciências Contábeis da UFPE, Polo UAB Gravatá-PE, fruto de um projeto de extensão que conecta o conhecimento acadêmico à prática profissional.\n\nNo episódio 2, respondemos às perguntas de contribuintes sobre Declaração de Imposto de Renda. Um maneira de mostrar os conhecimentos adquiridos e auxiliar à população.\n\n#ContadorPod​ #CiênciasContábeis​ #UFPE​ #Gravatá​ #PodcastContábil​ #EaD​ #ExtensãoUniversitária",
+  "publicado_em": "20260518",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "D4vyB5XynZ0": {
+  "id": "D4vyB5XynZ0",
+  "trilhas": [
+   "trib-declarar-ir"
+  ],
+  "lote": null,
+  "assunto": "Tributario",
+  "arquivo": "D4vyB5XynZ0 - Mais Agora - Declaração de IR Entrevista com o contador João Batista (Tin.mp3",
+  "pasta": "Tributario — Declarar IR (com contadores)",
+  "titulo": "Declaração de IR: Entrevista com o contador João Batista (Tininho)",
+  "artista": "Mais Agora",
+  "duracao_ms": 474000,
+  "capa": "https://i.ytimg.com/vi/D4vyB5XynZ0/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Declarar IR (com contadores)/D4vyB5XynZ0 - Mais Agora - Declaração de IR Entrevista com o contador João Batista (Tin.mp3",
+   "existe": true,
+   "bytes": 11367981,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/D4vyB5XynZ0.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/D4vyB5XynZ0.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/D4vyB5XynZ0.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=D4vyB5XynZ0",
+  "canal": "Mais Agora",
+  "canal_url": "https://www.youtube.com/channel/UCD1mwEH_zX1j6uaNz73yNkw",
+  "descricao": "No vídeo de hoje o contador João Batista (Tininho) esclarece dúvidas constantes quanto a Declaração de Imposto de Renda.\n\nProdução: Dayana Rubem - Mais Agora",
+  "publicado_em": "20170323",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "sAfkeV94Bkk": {
+  "id": "sAfkeV94Bkk",
+  "trilhas": [
+   "trib-declarar-ir"
+  ],
+  "lote": null,
+  "assunto": "Tributario",
+  "arquivo": "sAfkeV94Bkk - Jornal Folha Regional - Entrevista com o contador Murilo Ricardo sobre Imposto de Re.mp3",
+  "pasta": "Tributario — Declarar IR (com contadores)",
+  "titulo": "Entrevista com o contador Murilo Ricardo sobre Imposto de Renda 2025",
+  "artista": "Jornal Folha Regional",
+  "duracao_ms": 1173000,
+  "capa": "https://i.ytimg.com/vi/sAfkeV94Bkk/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Declarar IR (com contadores)/sAfkeV94Bkk - Jornal Folha Regional - Entrevista com o contador Murilo Ricardo sobre Imposto de Re.mp3",
+   "existe": true,
+   "bytes": 28160109,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/sAfkeV94Bkk.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/sAfkeV94Bkk.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/sAfkeV94Bkk.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=sAfkeV94Bkk",
+  "canal": "Jornal Folha Regional",
+  "canal_url": "https://www.youtube.com/channel/UCdn6sbGEUi5vE3I6V7bzNpg",
+  "descricao": "Entrevista com o contador Murilo Ricardo sobre Imposto de Renda 2025",
+  "publicado_em": "20250510",
+  "categorias": [
+   "News & Politics"
+  ]
+ },
+ "CRxhsvuS3Hw": {
+  "id": "CRxhsvuS3Hw",
+  "trilhas": [
+   "trib-declarar-ir"
+  ],
+  "lote": null,
+  "assunto": "Tributario",
+  "arquivo": "CRxhsvuS3Hw - TV DO CARIRI - Dúvidas sobre imposto de renda 2025 Acompanhe a entrevista c.mp3",
+  "pasta": "Tributario — Declarar IR (com contadores)",
+  "titulo": "Dúvidas sobre imposto de renda 2025? Acompanhe a entrevista com o contador Dr. Wilson Mateus.",
+  "artista": "TV DO CARIRI",
+  "duracao_ms": 1037000,
+  "capa": "https://i.ytimg.com/vi/CRxhsvuS3Hw/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Declarar IR (com contadores)/CRxhsvuS3Hw - TV DO CARIRI - Dúvidas sobre imposto de renda 2025 Acompanhe a entrevista c.mp3",
+   "existe": true,
+   "bytes": 24896493,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/CRxhsvuS3Hw.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/CRxhsvuS3Hw.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/CRxhsvuS3Hw.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=CRxhsvuS3Hw",
+  "canal": "TV DO CARIRI",
+  "canal_url": "https://www.youtube.com/channel/UCFRvwzSBzp5rzhFz8MhI2hw",
+  "descricao": "Dúvidas sobre imposto de renda 2025? Acompanhe a entrevista com o contador Dr. Wilson Mateus e tire todas suas dúvidas.",
+  "publicado_em": "20250522",
+  "categorias": [
+   "Entertainment"
+  ]
+ },
+ "WqoRJyq_aeQ": {
+  "id": "WqoRJyq_aeQ",
+  "trilhas": [
+   "trib-declarar-ir"
+  ],
+  "lote": null,
+  "assunto": "Tributario",
+  "arquivo": "WqoRJyq_aeQ - SANTA RITA TV - T3.E1 - Imposto de Renda Tema em Foco entrevista o contador .mp3",
+  "pasta": "Tributario — Declarar IR (com contadores)",
+  "titulo": "T3.E1 - Imposto de Renda: Tema em Foco entrevista o contador Anderson Barros",
+  "artista": "SANTA RITA TV",
+  "duracao_ms": 1657000,
+  "capa": "https://i.ytimg.com/vi/WqoRJyq_aeQ/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Declarar IR (com contadores)/WqoRJyq_aeQ - SANTA RITA TV - T3.E1 - Imposto de Renda Tema em Foco entrevista o contador .mp3",
+   "existe": true,
+   "bytes": 39762477,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/WqoRJyq_aeQ.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/WqoRJyq_aeQ.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/WqoRJyq_aeQ.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=WqoRJyq_aeQ",
+  "canal": "SANTA RITA TV",
+  "canal_url": "https://www.youtube.com/channel/UCPqL5IKGhhzhkNK3ECrlruA",
+  "descricao": "O povo pergunta e o contador responde! Neste episódio completo, o apresentador Danilo Alves tira todas as dúvidas com o contador Anderson Barros sobre declaração, regras, isenções e os principais pontos que envolvem o Imposto de Renda.\n\nPatrocínio cultural:\n\nÓtica Lucas\n\nOferecimento cultural:\n\nKell Motos e Biscicletas\nVereador David Santana\n\nApoio Cultural:\n\nArte Dental\nSanta Rita em Foco\nFarma Life\nJDS Estofados\nAplique Comunicação Visual\nCDL Santa Rita\nCarambolar Tibiri Arte Café \nPIP - Projeto de Inclusão Popular\n\nEquipe de Produção:\n\nApresentação: Danilo Alves\nDireção: Rafael Castro\nDireção de Conteúdo: Rony Nascimento\nRepórter: Cínthia Vicente\nEdição: Anderson Barbosa\n\nRealização:\nSistema em Foco de Comunicação \nwww.santaritaemfoco.com.br",
+  "publicado_em": "20260518",
+  "categorias": [
+   "Entertainment"
+  ]
+ },
+ "BGabvARDZ_w": {
+  "id": "BGabvARDZ_w",
+  "trilhas": [
+   "trib-declarar-ir"
+  ],
+  "lote": null,
+  "assunto": "Tributario",
+  "arquivo": "BGabvARDZ_w - Sua Contadora - Quem É OBRIGADO a Fazer o Imposto de Renda em 2025.mp3",
+  "pasta": "Tributario — Declarar IR (com contadores)",
+  "titulo": "Quem É OBRIGADO a Fazer o Imposto de Renda em 2025?",
+  "artista": "Sua Contadora",
+  "duracao_ms": 1057000,
+  "capa": "https://i.ytimg.com/vi/BGabvARDZ_w/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Declarar IR (com contadores)/BGabvARDZ_w - Sua Contadora - Quem É OBRIGADO a Fazer o Imposto de Renda em 2025.mp3",
+   "existe": true,
+   "bytes": 25367661,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/BGabvARDZ_w.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/BGabvARDZ_w.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/BGabvARDZ_w.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=BGabvARDZ_w",
+  "canal": "Sua Contadora",
+  "canal_url": "https://www.youtube.com/channel/UCfkDhlL4vSazeBvLhPBD4iw",
+  "descricao": "Quem é obrigado a declarar o imposto de renda em 2025? Acompanha esse vídeo pra saber. Tem dúvidas sobre o imposto de renda? Coloca aqui nos comentários desse vídeo.\n\nCONTRATE NOSSA CONTABILIDADE: https://bit.ly/48RVJGC\nConsultoria individual para MEI: https://hotm.art/U5Jvk84I\nMe siga no Instagram: https://www.instagram.com/suacontadoraoficial\n\nMEUS CURSOS\nMei Inteligente:  https://hotm.art/swajDgJ\nImposto de Renda na Prática: https://hotm.art/k6Rt0Ty\n\nSERVIÇOS QUE INDICO:\nConta bancária PJ Cora: https://bit.ly/45UQKCn\nCertificados Digitais: https://bit.ly/48UUtCn\nSistema Omie Gestão Financeira e emissão de notas: https://bit.ly/3QMlZLH\nRegistro de Marca: https://bit.ly/46WePdd\n\nPARA ASSISTIR A SEGUIR\nhttps://www.youtube.com/watch?v=B52fufZKOAM&t=246s\n\nSOBRE O MEU CANAL:\nOlá pessoal, eu sou a Laís Narciso, a Sua Contadora. Aqui eu vou te ajudar compartilhando muito conteúdo gratuito para te ajudar nas burocracias do dia a dia do brasileiro. Aqui você vai encontrar: empreendedorismo, finanças, MEI, imposto de renda e muito mais!",
+  "publicado_em": "20250320",
+  "categorias": [
+   "Education"
+  ]
+ },
+ "7ivh2rnRRdo": {
+  "id": "7ivh2rnRRdo",
+  "trilhas": [
+   "trib-declarar-ir"
+  ],
+  "lote": null,
+  "assunto": "Tributario",
+  "arquivo": "7ivh2rnRRdo - Rogerinho Vlogs - CONTADOR EXPLICA COMO DECLARAR I.R. DAS SUAS KITNETS !!.mp3",
+  "pasta": "Tributario — Declarar IR (com contadores)",
+  "titulo": "CONTADOR EXPLICA COMO DECLARAR I.R. DAS SUAS KITNETS !!",
+  "artista": "Rogerinho Vlogs",
+  "duracao_ms": 1487000,
+  "capa": "https://i.ytimg.com/vi/7ivh2rnRRdo/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Declarar IR (com contadores)/7ivh2rnRRdo - Rogerinho Vlogs - CONTADOR EXPLICA COMO DECLARAR I.R. DAS SUAS KITNETS !!.mp3",
+   "existe": true,
+   "bytes": 35680365,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/7ivh2rnRRdo.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/7ivh2rnRRdo.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/7ivh2rnRRdo.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=7ivh2rnRRdo",
+  "canal": "Rogerinho Vlogs",
+  "canal_url": "https://www.youtube.com/channel/UC2EwbOCJOA6__IKJZNwfS7g",
+  "descricao": "No vídeo de hoje nós vamos mostrar a entrevista que fizemos com um Contador, nesta entrevista nós tiramos as dúvidas dos inscritos em relação a Declarar ou não suas kitnets no Imposto de Renda deste ano!\nLembrando que nossos videos tem objetivo de ajudar pessoas a Viver de Renda Passiva atraves de Kitnets, assista nossos videos e aprenda a formula de alcançar sua independencia financeira atraves de Kitnets.\n\nSiga-me no Instagram:\nRogerinho.Pinheiroo\n\nCarlos Alberto ( Contador )\nFascontabilidade2017@gmail.com",
+  "publicado_em": "20210414",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "RT6P8T_OQO4": {
+  "id": "RT6P8T_OQO4",
+  "trilhas": [
+   "trib-declarar-ir"
+  ],
+  "lote": null,
+  "assunto": "Tributario",
+  "arquivo": "RT6P8T_OQO4 - Primo Pobre - IMPOSTO DE RENDA PRA QUEM É POBRE - 26 Perguntas e Respostas.mp3",
+  "pasta": "Tributario — Declarar IR (com contadores)",
+  "titulo": "IMPOSTO DE RENDA PRA QUEM É POBRE - 26 Perguntas e Respostas sobre IR com o @contadorsincero",
+  "artista": "Primo Pobre",
+  "duracao_ms": 2200000,
+  "capa": "https://i.ytimg.com/vi/RT6P8T_OQO4/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Declarar IR (com contadores)/RT6P8T_OQO4 - Primo Pobre - IMPOSTO DE RENDA PRA QUEM É POBRE - 26 Perguntas e Respostas.mp3",
+   "existe": true,
+   "bytes": 52797933,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/RT6P8T_OQO4.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/RT6P8T_OQO4.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/RT6P8T_OQO4.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=RT6P8T_OQO4",
+  "canal": "Primo Pobre",
+  "canal_url": "https://www.youtube.com/channel/UCOjXqrOxAdXa04obIQREfCA",
+  "descricao": "IMPOSTO DE RENDA PRA QUEM É POBRE - 26 PERGUNTAS E RESPOSTAS SOBRE O IMPOSTO DE RENDA COM PARTICIPAÇÃO DE JOBSON MEDEIROS DO CANAL @contadorsincero  \n\n✪ 𝗟𝗘𝗠𝗕𝗥𝗘 𝗗𝗘 𝗖𝗨𝗥𝗧𝗜𝗥, 𝗖𝗢𝗠𝗘𝗡𝗧𝗔𝗥 𝗘 𝗖𝗢𝗠𝗣𝗔𝗥𝗧𝗜𝗟𝗛𝗔𝗥 𝗢 𝗩𝗜𝗗𝗘𝗢!\n\n✪ 𝗖𝗔𝗡𝗔𝗟 𝗖𝗢𝗡𝗧𝗔𝗗𝗢𝗥 𝗦𝗜𝗡𝗖𝗘𝗥𝗢: https://www.youtube.com/@contadorsincero\n✪ 𝗜𝗡𝗦𝗧𝗔𝗚𝗥𝗔𝗠 𝗗𝗢 𝗝𝗢𝗕𝗦𝗢𝗡 𝗠𝗘𝗗𝗘𝗜𝗥𝗢𝗦: https://www.instagram.com/jobsonmedeirosoficial/\n✪ 𝗜𝗡𝗦𝗧𝗔𝗚𝗥𝗔𝗠 𝗗𝗔 𝗔𝗚𝗜𝗟 𝗖𝗢𝗡𝗧𝗔𝗕𝗜𝗟𝗜𝗗𝗔𝗗𝗘: https://www.instagram.com/agil.cont/\n\n✪ 𝗖𝗔𝗣𝗜𝗧𝗨𝗟𝗢𝗦 𝗗𝗢 𝗩𝗜𝗗𝗘𝗢:\n\n00:00 - ABERTURA\n00:30 - APRESENTANDO O JOBSON MEDEIROS\n03:18 - SOBRE QUÊ VAMOS FALAR\n03:32 - O QUE É O IMPOSTO DE RENDA\n04:00 - O QUE É DECLARAÇÃO DO IMPOSTO DE RENDA\n04:50 - QUEM TEM QUE DECLARAR IMPOSTO DE RENDA\n09:10 - TABELA DO IRPF 2023\n10:40 - ADIANTAMENTO DO IMPOSTO NO SALÁRIO\n11:44 - QUEM INVESTE TEM QUE DECLARAR?\n13:10 - DIFERENÇA ENTRE DECLARAR E PAGAR IMPOSTO\n13:58 - IMPOSTO RETIDO NA FONTE\n16:20 - IMPOSTO DE RENDA DE CRIPTOMOEDAS\n18:44 - O QUE ACONTECE SE EU NÃO DECLARAR IR\n19:48 - O QUE É MALHA FINA DO IMPOSTO DE RENDA\n21:15 - PERÍODO DE DECLARAÇÃO DO IR 2023\n21:45 - O QUE É INFORME DE RENDIMENTOS\n23:50 - ONDE BAIXAR O INFORME DE RENDIMENTOS\n25:14 - COMO FAZER DECLARAÇÃO IR PRA PESSOA JURÍDICA\n26:50 - EU MESMO POSSO FAZER A DECLARAÇÃO DO IR\n31:10 - É BOM DECLARAR IMPOSTO DE RENDA\n33:05 - DICA DO JOBSON: COMO NÃO CAIR NA MALHA FINA\n35:20 - FINALIZAÇÃO\n\n\n✪ 𝗔𝗕𝗥𝗔 𝗦𝗨𝗔 𝗖𝗢𝗡𝗧𝗔 𝗡𝗢 𝗣𝗔𝗚𝗕𝗔𝗡𝗞: http://indicapagbank.page.link/VDe3seL8W1xZAGHj8\n✪ 𝗔𝗕𝗥𝗔 𝗦𝗨𝗔 𝗖𝗢𝗡𝗧𝗔 𝗡𝗢 𝗣𝗜𝗖𝗣𝗔𝗬: http://www.picpay.com/convite?4MW892\n✪ 𝗔𝗕𝗥𝗔 𝗦𝗨𝗔 𝗖𝗢𝗡𝗧𝗔 𝗡𝗔 𝗦𝗢𝗙𝗜𝗦𝗔: https://sd.sofisadireto.com.br/MGM/IndiqueEGanhe/?codigo=EFM1637349\n(Se pedirem o código de indicação, digite: EFM1637349)\n✪ 𝗔𝗕𝗥𝗔 𝗦𝗨𝗔 𝗖𝗢𝗡𝗧𝗔 𝗡𝗔 𝗜𝗡𝗖𝗢: https://download.inco.vc/invistainco\n(Use o cupom PRIMOPOBRE e ganhe R$50 no seu primeiro investimento)\n✪ 𝗔𝗕𝗥𝗔 𝗦𝗨𝗔 𝗖𝗢𝗡𝗧𝗔 𝗡𝗔 𝗕𝗜𝗡𝗔𝗡𝗖𝗘: https://bit.ly/3f6E98t\n✪ 𝗖𝗢𝗠𝗣𝗥𝗘 𝗦𝗨𝗔 𝗟𝗘𝗗𝗚𝗘𝗥: https://shop.ledger.com/?r=164baa8407a9\n✪ 𝗦𝗜𝗠𝗨𝗟𝗘 𝗦𝗘𝗨 𝗦𝗘𝗚𝗨𝗥𝗢 𝗗𝗘 𝗩𝗜𝗗𝗔 𝗡𝗔 𝗔𝗭𝗢𝗦: https://www.azos.com.br/?utm_source=primopobre&utm_medium=stories&utm_campaign=primopobre_influencer&utm_content=financas&utm_term=210722\n✪ 𝗔𝗕𝗥𝗔 𝗨𝗠𝗔 𝗖𝗢𝗡𝗧𝗔 𝗡𝗔 𝗠𝗘𝗟𝗜𝗨𝗭 𝗘 𝗚𝗔𝗡𝗛𝗘 𝗕𝗢𝗡𝗨𝗦: https://meliuz.onelink.me/2657008059/96wi0u0s\n✪ 𝗧𝗘𝗦𝗧𝗘 𝗚𝗥𝗔𝗧𝗜𝗦 𝗢 𝗔𝗠𝗔𝗭𝗢𝗡 𝗣𝗥𝗜𝗠𝗘 𝗣𝗢𝗥 𝟯𝟬 𝗗𝗜𝗔𝗦: https://amzn.to/3jZzPfD\n\n✪ 𝗖𝗢𝗠𝗣𝗥𝗘 𝗟𝗜𝗩𝗥𝗢𝗦 𝗖𝗢𝗠 𝗗𝗘𝗦𝗖𝗢𝗡𝗧𝗢 (𝗩𝗢𝗖𝗘 𝗠𝗘 𝗔𝗝𝗨𝗗𝗔 𝗡𝗔 𝗖𝗢𝗠𝗜𝗦𝗦𝗔𝗢!)\n\n     - 𝗔 𝗣𝗦𝗜𝗖𝗢𝗟𝗢𝗚𝗜𝗔 𝗙𝗜𝗡𝗔𝗡𝗖𝗘𝗜𝗥𝗔: https://amzn.to/3BMP28u\n     - 𝗢 𝗖𝗔𝗧𝗔𝗗𝗢𝗥 𝗗𝗘 𝗦𝗢𝗡𝗛𝗢𝗦: https://amzn.to/3B9hfGa\n     - 𝗢𝗦 𝗦𝗘𝗚𝗥𝗘𝗗𝗢𝗦 𝗗𝗔 𝗠𝗘𝗡𝗧𝗘 𝗠𝗜𝗟𝗜𝗢𝗡𝗔𝗥𝗜𝗔: https://amzn.to/3oNieY2\n     - 𝗠𝗔𝗜𝗦 𝗘𝗦𝗣𝗘𝗥𝗧𝗢 𝗤𝗨𝗘 𝗢 𝗗𝗜𝗔𝗕𝗢: https://amzn.to/3nSetRc \n     - 𝗣𝗔𝗜 𝗥𝗜𝗖𝗢, 𝗣𝗔𝗜 𝗣𝗢𝗕𝗥𝗘: https://amzn.to/3JeH2Q5\n     - 𝗢 𝗛𝗢𝗠𝗘𝗠 𝗠𝗔𝗜𝗦 𝗥𝗜𝗖𝗢 𝗗𝗔 𝗕𝗔𝗕𝗜𝗟𝗢𝗡𝗜𝗔: https://amzn.to/34NRTBB\n     - 𝗢𝗦 𝗔𝗫𝗜𝗢𝗠𝗔𝗦 𝗗𝗘 𝗭𝗨𝗥𝗜𝗤𝗨𝗘: https://amzn.to/3yOWPU1\n     - 𝗗𝗢 𝗠𝗜𝗟 𝗔𝗢 𝗠𝗜𝗟𝗛𝗔𝗢: https://amzn.to/3ZkWP8U\n     \n✪ 𝗤𝗨𝗘𝗥 𝗙𝗔𝗭𝗘𝗥 𝗩𝗜𝗔𝗚𝗘𝗡𝗦 𝗜𝗡𝗖𝗥𝗜𝗩𝗘𝗜𝗦 𝗚𝗔𝗦𝗧𝗔𝗡𝗗𝗢 𝗠𝗨𝗜𝗧𝗢 𝗣𝗢𝗨𝗖𝗢? 𝗔𝗖𝗘𝗦𝗦𝗘 𝗢𝗦 𝗟𝗜𝗡𝗞𝗦 𝗔𝗕𝗔𝗜𝗫𝗢:\n\n   - 𝗟𝗜𝗡𝗞 𝗣𝗔𝗥𝗔 𝗖𝗔𝗡𝗖𝗨𝗡: http://viajar.hu/2p7gd\n   - 𝗟𝗜𝗡𝗞 𝗣𝗔𝗥𝗔 𝗔𝗥𝗨𝗕𝗔: http://viajar.hu/2p7gq\n   - 𝗟𝗜𝗡𝗞 𝗣𝗔𝗥𝗔 𝗢𝗥𝗟𝗔𝗡𝗗𝗢: http://viajar.hu/2p7gs\n   - 𝗟𝗜𝗡𝗞 𝗣𝗔𝗥𝗔 𝗡𝗔𝗧𝗔𝗟: http://viajar.hu/2p7gh\n   - 𝗟𝗜𝗡𝗞 𝗣𝗔𝗥𝗔 𝗦𝗔𝗟𝗩𝗔𝗗𝗢𝗥: http://viajar.hu/2p7gj\n   - 𝗟𝗜𝗡𝗞 𝗣𝗔𝗥𝗔 𝗥𝗜𝗢: http://viajar.hu/2p7gm\n\n✪ 𝗦𝗔𝗜𝗕𝗔 𝗠𝗔𝗜𝗦 𝗦𝗢𝗕𝗥𝗘 𝗠𝗜𝗠 𝗘 𝗠𝗘𝗨 𝗧𝗥𝗔𝗕𝗔𝗟𝗛𝗢:\n\n- 𝗜𝗡𝗦𝗧𝗔𝗚𝗥𝗔𝗠: @eduardofeldberg\n- 𝗦𝗜𝗧𝗘: http://www.eduardofeldberg.com.br​\n- 𝗙𝗔𝗖𝗘𝗕𝗢𝗢𝗞: http://www.facebook.com/eduardofeldberg​\n- 𝗠𝗘𝗨 𝗖𝗔𝗡𝗔𝗟 𝗗𝗘 𝗠𝗨𝗦𝗜𝗖𝗔: http://www.youtube.com/eduardofeldberg​\n- 𝗠𝗘𝗨 𝗖𝗔𝗡𝗔𝗟 𝗣𝗘𝗦𝗦𝗢𝗔𝗟: http://www.youtube.com/eduardofeldbergcanalpessoal\n- 𝗘-𝗠𝗔𝗜𝗟 𝗘𝗫𝗖𝗟𝗨𝗦𝗜𝗩𝗢 𝗣𝗔𝗥𝗔 𝗜𝗠𝗣𝗥𝗘𝗡𝗦𝗔 𝗘 𝗗𝗜𝗩𝗨𝗟𝗚𝗔𝗖𝗢𝗘𝗦: eduardofeldberg@gmail.com\n\n#IMPOSTODERENDA \n#QUEMPAGAIMPOSTODERENDA\n#DECLARAÇÃODOIMPOSTODERENDA\n#QUANTOÉOIMPOSTODERENDA\n#COMODECLARARIMPOSTODERENDA \n#QUALSALÁRIOIMPOSTODERENDA\n#SALÁRIOMÍNIMOPAGAIMPOSTODERENDA\n#DÚVIDASSOBREIMPOSTODERENDA \n#IMPOSTODERENDA2023 \n#QUEMTEMQUEPAGARIMPOSTODERENDA \n#AULASOBREIMPOSTODERENDA\n#COMODECLARARIMPOSTODERENDA\n#QUEMDECLARAIMPOSTODERENDA\n#IMPOSTODERENDAPRAPOBRES",
+  "publicado_em": "20230216",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "Z6LLTG9Jfjc": {
+  "id": "Z6LLTG9Jfjc",
+  "trilhas": [
+   "trib-declarar-ir"
+  ],
+  "lote": null,
+  "assunto": "Tributario",
+  "arquivo": "Z6LLTG9Jfjc - Contajá - Me Conta Já! #03 — É Possível Pagar Menos Imposto Planejamen.mp3",
+  "pasta": "Tributario — Declarar IR (com contadores)",
+  "titulo": "Me Conta Já! #03 — É Possível Pagar Menos Imposto? Planejamento Tributário na Prática | Podcast",
+  "artista": "Contajá",
+  "duracao_ms": 1596000,
+  "capa": "https://i.ytimg.com/vi/Z6LLTG9Jfjc/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Declarar IR (com contadores)/Z6LLTG9Jfjc - Contajá - Me Conta Já! #03 — É Possível Pagar Menos Imposto Planejamen.mp3",
+   "existe": true,
+   "bytes": 38298285,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/Z6LLTG9Jfjc.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/Z6LLTG9Jfjc.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/Z6LLTG9Jfjc.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=Z6LLTG9Jfjc",
+  "canal": "Contajá",
+  "canal_url": "https://www.youtube.com/channel/UCD1iPE5j-IYcE08wIv1f1vw",
+  "descricao": "É possível pagar menos imposto de forma legal — e isso tem nome: planejamento tributário. Trata-se do uso estratégico das próprias leis para reduzir a carga tributária de uma empresa, sem infringir nenhuma regra. Ao contrário da sonegação (evasão fiscal, que é crime), o planejamento tributário — chamado de elisão fiscal — é um direito do empreendedor. Empresas de qualquer porte podem se beneficiar: desde a escolha correta do regime tributário até ajustes no pró-labore e no CNAE, cada decisão impacta diretamente quanto sua empresa paga de imposto. O primeiro passo é fazer uma análise tributária com um contador especializado.\n\nO que você vai aprender neste episódio do Me Conta Já!\n- O que é planejamento tributário e por que ele não é exclusivo de grandes empresas;\n- Como a escolha do regime tributário afeta diretamente o quanto sua empresa paga;\n- O que é o Fator R e como ele pode migrar sua empresa para uma alíquota menor;\n- O papel do CNAE na carga tributária e quando faz sentido revisá-lo;\n- Os erros mais comuns que fazem empresas pagarem mais imposto do que deveriam;\n- Por onde começar o planejamento tributário na prática.\n—\n\n💰 Quer saber se sua empresa está pagando imposto demais?\nFaça sua análise tributária com um especialista da Contajá:\nhttps://contaja.com.br/lp/youtube/?ref=youtube_organic_descricao_podcast-planejamento-tributario-analise-tributaria&utm_source=youtube&utm_medium=organic&utm_campaign=descricao&utm_content=podcast-planejamento-tributario-analise-tributaria\n\n🎁 Ganhe UMA MANSALIDADE grátis*:\nhttps://contaja.com.br/lp/youtube/?ref=youtube_organic_descricao_podcast-planejamento-tributario-mensalidade-gratis&utm_source=youtube&utm_medium=organic&utm_campaign=descricao&utm_content=podcast-planejamento-tributario-mensalidade-gratis \n*Oferta por tempo limitado\n\nA Contajá é uma contabilidade online com 10 anos de mercado, mais de 25 mil clientes ativos e selo RA1000 no Reclame Aqui. O planejamento tributário faz parte do atendimento consultivo desde o comercial — sem cobranças extras. Conte com mais de 250 profissionais especializados cuidando da rotina contábil da sua empresa.\n\n—\n\nNESTE EPISÓDIO:\n0:00 - Introdução \n1:25 - Bloco 1: Como pagar menos imposto de forma legal\n8:39 - Bloco 2: Fator R como estratégia de economia tributária\n12:26 - Bloco 3: Erros comuns e quanto eles custam\n15:50 - Bloco 4: Como colocar o planejamento em prática\n17:57 - Perguntas e respostas\n25:45 - Encerramento + MENSALIDADE GRÁTIS\n\n—\n\nA Contajá é uma contabilidade online para quem quer crescer sem burocracia. \n\nSaiba mais: https://contaja.com.br/?utm_source=youtube&utm_medium=organic&utm_campaign=descricao&utm_content=podcast \n\n\n#PlanejamentoTributário #ComoPagarMenosImposto #ImpostosMenos #ElisãoFiscal #FatorR #RegimeTributário #SimplesNacional #LucroPresumido #ContabilidadeOnline #Contajá #MeContaJá #PodcastContabilidade #EmpreendedorBrasileiro #DicasParaEmpreendedores",
+  "publicado_em": "20260625",
+  "categorias": [
+   "Education"
+  ]
+ },
+ "vgLk0WmKeIE": {
+  "id": "vgLk0WmKeIE",
+  "trilhas": [
+   "trib-reforma"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "trib-reforma",
+   "tema": "Reforma tributária",
+   "velocidade": 1.25,
+   "nota": "1,59:12 — Os Sócios #326 (Pedro Henrique e Piraci Oliveira)"
+  },
+  "assunto": "Tributario",
+  "arquivo": "vgLk0WmKeIE - Os Sócios Podcast - O QUE MUDA COM A REFORMA TRIBUTÁRIA (com Pedro Henrique e Pi.mp3",
+  "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+  "titulo": "O QUE MUDA COM A REFORMA TRIBUTÁRIA? (com Pedro Henrique e Piraci Oliveira) | Os Sócios 326",
+  "artista": "Os Sócios Podcast",
+  "duracao_ms": 7153000,
+  "capa": "https://i.ytimg.com/vi/vgLk0WmKeIE/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Reforma tributaria (CBSIBS)/vgLk0WmKeIE - Os Sócios Podcast - O QUE MUDA COM A REFORMA TRIBUTÁRIA (com Pedro Henrique e Pi.mp3",
+   "existe": true,
+   "bytes": 171676845,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/vgLk0WmKeIE.mp3",
+   "existe": true,
+   "bytes": 42919293,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/vgLk0WmKeIE.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/vgLk0WmKeIE.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=vgLk0WmKeIE",
+  "canal": "Os Sócios Podcast",
+  "canal_url": "https://www.youtube.com/channel/UCzJPdSTGj7KPZLjaOatWS4A",
+  "descricao": "ENTRE EM CONTATO COM UM CONSULTOR PORTFEL: https://r.vocemaisrico.com/df58a0ad43\n\nA reforma tributária já está batendo à porta, mas o brasileiro vai, de fato, pagar menos ou só vai pagar de outra forma?\n\nEntre CBS, IBS, imposto seletivo e split payment, a promessa de simplificar esbarra em prazos apertados, regulamentos ainda em aberto e alíquota indefinida. Quem não entender o que está mudando pode ser pego de surpresa, seja pela obrigação de emitir nota fiscal, seja pela responsabilidade solidária sobre tributos que não foram pagos.\n\nE, como quase sempre acontece, o maior impacto recai sobre quem não domina as regras do jogo: a manicure, o condomínio, o pequeno empreendedor, que precisa emitir nota, calcular créditos e pagar tributos sem estrutura para isso.\n\nMas o que de fato mudou?\n\nPara responder essa e outras dúvidas, recebemos Pedro Henrique (@phftax) e Piraci Oliveira para o episódio 326 do podcast Os Sócios.\n\nFalamos sobre o fim do PIS/Cofins, o imposto seletivo, o RAD, a tributação de dividendos acima de R$ 50 mil, o fim da escala 6x1, os efeitos sobre a inflação, o que pode acontecer com a carga tributária nos próximos anos e muito mais.\n\nEle será transmitido nesta quinta-feira (03/12), às 12h, no canal Os Sócios Podcast.\n\nHosts: Bruno Perini @bruno_perini e Malu Perini @maluperini\n\nConvidados: Pedro Henrique @phftax e Piraci Oliveira @piracioliveira\n\nSua marca no podcast Os Sócios: publicidade@timeprimo.com",
+  "publicado_em": "20261203",
+  "categorias": [
+   "Education"
+  ]
+ },
+ "q6KQefu-d04": {
+  "id": "q6KQefu-d04",
+  "trilhas": [
+   "trib-reforma"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "trib-reforma",
+   "tema": "Reforma tributária",
+   "velocidade": 1,
+   "nota": "12,7 min — Simples Nacional em 2027"
+  },
+  "assunto": "Tributario",
+  "arquivo": "q6KQefu-d04 - Contabilidade Facilitada - O QUE MUDA NO SIMPLES NACIONAL EM 2027 COM A REFORMA TRIBUTÁ.mp3",
+  "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+  "titulo": "O QUE MUDA NO SIMPLES NACIONAL EM 2027 COM A REFORMA TRIBUTÁRIA?",
+  "artista": "Contabilidade Facilitada",
+  "duracao_ms": 763000,
+  "capa": "https://i.ytimg.com/vi/q6KQefu-d04/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Reforma tributaria (CBSIBS)/q6KQefu-d04 - Contabilidade Facilitada - O QUE MUDA NO SIMPLES NACIONAL EM 2027 COM A REFORMA TRIBUTÁ.mp3",
+   "existe": true,
+   "bytes": 18308205,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/q6KQefu-d04.mp3",
+   "existe": true,
+   "bytes": 4577133,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/q6KQefu-d04.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/q6KQefu-d04.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=q6KQefu-d04",
+  "canal": "Contabilidade Facilitada",
+  "canal_url": "https://www.youtube.com/channel/UCdxWVuRlsJq6RHmKvo5-G3w",
+  "descricao": "🎓 CONHEÇA A PÓS-GRADUAÇÃO EM ROTINAS DO SIMPLES NACIONAL E DOMINE AS ROTINAS BÁSICAS: https://ec.cfaci.me/pos-sn-matriculas-crt-ytd\n🌐 FAÇA PARTE DO MAIOR FÓRUM CONTÁBIL 100% GRATUITO DO PAÍS: https://ec.cfaci.me/forum-cadastro\n☎️ Precisa de ajuda? Fale com o nosso time: https://ec.cfaci.me/contato\n \nNeste vídeo, você vai aprender todos os detalhes sobre as principais alterações que a Reforma Tributária trará para o Simples Nacional em 2027. Explicamos de forma prática e didática tudo o que você precisa saber sobre este tema essencial para sua carreira contábil.\n \nEste conteúdo é indicado para contadores, estudantes de contabilidade e profissionais que desejam se manter atualizados com as melhores práticas do mercado. Não perca essa oportunidade de aprender com quem realmente entende do assunto!\n \n📚 SOBRE NÓS\nO Contabilidade Facilitada é uma referência nacional na formação contábil, capacitando profissionais com cursos práticos, dinâmicos e alinhados às necessidades do mercado. Com uma metodologia focada na aplicação real do conhecimento, oferecemos desde preparatórios para o Exame de Suficiência até MBAs em áreas estratégicas como Empreendedorismo, Gestão e Marketing Contábil.\n \nNossa missão é preparar contadores para os desafios da profissão, desenvolvendo habilidades técnicas e estratégicas para o sucesso no mercado contábil.\n \nSaiba mais clicando em: https://ec.cfaci.me/aulas\nPrecisa de ajuda? Fale com o nosso time: https://ec.cfaci.me/contato\n \n📢 ACOMPANHE AS NOSSAS REDES SOCIAIS:\nInstagram Oficial: https://www.instagram.com/contabilidadefacilitada/\nInstagram CFC de A a Z: https://www.instagram.com/cfcdeaaz/\nInstagram Canal da Reforma Tributária: https://www.instagram.com/canalreformatributaria\nTikTok: https://www.tiktok.com/@contabilidade_facilitada\nLinkedIn: https://www.linkedin.com/school/contabilidade-facilitada/",
+  "publicado_em": "20261202",
+  "categorias": [
+   "Education"
+  ]
+ },
+ "KoVE4c--tnU": {
+  "id": "KoVE4c--tnU",
+  "trilhas": [
+   "trib-reforma"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "trib-reforma",
+   "tema": "Reforma tributária",
+   "velocidade": 1.25,
+   "nota": "49,9 min — ProdutivaMente #16"
+  },
+  "assunto": "Tributario",
+  "arquivo": "KoVE4c--tnU - ProdutivaMente TV - Faturar o mesmo e lucrar menos O perigo da Reforma Tributári.mp3",
+  "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+  "titulo": "Faturar o mesmo e lucrar menos? O perigo da Reforma Tributária 2027 | ProdutivaMente #ep16",
+  "artista": "ProdutivaMente TV",
+  "duracao_ms": 2995000,
+  "capa": "https://i.ytimg.com/vi/KoVE4c--tnU/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Reforma tributaria (CBSIBS)/KoVE4c--tnU - ProdutivaMente TV - Faturar o mesmo e lucrar menos O perigo da Reforma Tributári.mp3",
+   "existe": true,
+   "bytes": 71877933,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/KoVE4c--tnU.mp3",
+   "existe": true,
+   "bytes": 17969565,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/KoVE4c--tnU.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/KoVE4c--tnU.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=KoVE4c--tnU",
+  "canal": "ProdutivaMente TV",
+  "canal_url": "https://www.youtube.com/channel/UC5Ulx7wllllGsvL9f85K-3A",
+  "descricao": "A reforma tributária exige atenção imediata à sua contabilidade para evitar prejuízos no caixa da empresa a partir de 2027.\n\nNeste episódio, recebo o especialista Tiago Tondin para explicar como o PIS/COFINS será substituído pelo sistema de IBS e CBS. O debate foca em como o split payment e as novas exigências de conformidade fiscal podem alterar drasticamente a rentabilidade do seu negócio, especialmente para empresas de serviços que não geram créditos tributários sobre a folha de pagamento.\n\nAlém das mudanças estruturais na economia, discutimos a importância de uma classificação fiscal rigorosa para evitar multas pesadas. O objetivo é oferecer clareza sobre como o planejamento tributário evita que empresas operem no prejuízo durante essa transição, garantindo que você não seja pego de surpresa pelas novas regras de apuração.\n\nInscreva-se para receber análises semanais sobre gestão empresarial e comente: qual é a sua maior dúvida sobre a transição para o novo modelo de impostos?\n\nCAPÍTULOS\n\n0:00 O impacto da reforma tributária nos negócios\n2:47 PIS, COFINS e a chegada da CBS\n7:03 O desafio da folha de pagamento\n9:31 Erros no NCM e riscos de multas\n17:32 Gestão de pessoas e saúde mental\n24:54 A importância da saúde fiscal dos fornecedores\n35:02 Trajetória e consultoria estratégica\n\nNO INSTAGRAM\n\nTiago Tondin · @tiagotondin_\nTondin Assessoria Contábil · @tondinassessoriacontabil\nJúnior Ribeiro · @srjuniorribeiro\nProdutivaMente · @podcastprodutivamente\nProdutora Desígnio · @produtoradesignio\n\n#TiagoTondin #ReformaTributaria #ProdutivaMente",
+  "publicado_em": "20261207",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "9aOGa3BKqik": {
+  "id": "9aOGa3BKqik",
+  "trilhas": [
+   "trib-reforma"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "trib-reforma",
+   "tema": "Reforma tributária",
+   "velocidade": 1,
+   "nota": "6,7 min — Reforma para médicos"
+  },
+  "assunto": "Tributario",
+  "arquivo": "9aOGa3BKqik - Garrastazu Advogados - REFORMA TRIBUTÁRIA PARA MÉDICOS Simples Nacional, créditos e.mp3",
+  "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+  "titulo": "REFORMA TRIBUTÁRIA PARA MÉDICOS: Simples Nacional, créditos e prazos para 2027",
+  "artista": "Garrastazu Advogados",
+  "duracao_ms": 402000,
+  "capa": "https://i.ytimg.com/vi/9aOGa3BKqik/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Reforma tributaria (CBSIBS)/9aOGa3BKqik - Garrastazu Advogados - REFORMA TRIBUTÁRIA PARA MÉDICOS Simples Nacional, créditos e.mp3",
+   "existe": true,
+   "bytes": 9640557,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/9aOGa3BKqik.mp3",
+   "existe": true,
+   "bytes": 2410221,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/9aOGa3BKqik.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/9aOGa3BKqik.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=9aOGa3BKqik",
+  "canal": "Garrastazu Advogados",
+  "canal_url": "https://www.youtube.com/channel/UCRmfwp147A226Ds97A_59mA",
+  "descricao": "# REFORMA TRIBUTÁRIA PARA MÉDICOS: Simples Nacional, créditos e prazos para 2027\n\nA Reforma Tributária já exige decisões estratégicas de médicos, clínicas e empresas da área da saúde. Para quem está no Simples Nacional, entender as novas possibilidades de recolhimento do IBS e da CBS pode fazer diferença na competitividade e no planejamento tributário.\n\nNeste episódio do podcast da Garrastazu Advogados, aprofundamos a discussão sobre o Simples Nacional puro e híbrido, a transferência de créditos tributários, os prazos de opção e os impactos para empresas médicas que atendem pessoas físicas ou jurídicas.\n\n## SIMPLES NACIONAL: O QUE MUDA COM A REFORMA TRIBUTÁRIA?\n\nO Simples Nacional permanece, mas a Reforma Tributária traz uma decisão estratégica para as empresas: avaliar se vale a pena recolher o IBS e a CBS dentro ou fora do regime.\n\nNo episódio, são apresentadas duas possibilidades:\n\n- Simples Nacional puro: recolhimento do IBS e da CBS dentro da alíquota do Simples Nacional;\n- Simples Nacional híbrido: recolhimento do IBS e da CBS por fora, conforme a sistemática aplicável.\n\nA escolha não deve considerar apenas o faturamento ou a alíquota. É necessário analisar o perfil dos clientes, a composição das receitas e a possibilidade de transferência de créditos tributários.\n\n## SIMPLES NACIONAL PURO OU HÍBRIDO: QUAL A DIFERENÇA?\n\nNo Simples Nacional puro, o IBS e a CBS são recolhidos dentro do regime simplificado, mantendo-se a lógica da alíquota única, conforme as regras aplicáveis.\n\nJá no modelo híbrido, o IBS e a CBS são recolhidos separadamente, permitindo a transferência dos créditos correspondentes para os clientes que possam aproveitá-los.\n\nEssa diferença pode influenciar diretamente o custo efetivo do serviço para empresas tomadoras.\n\n## CRÉDITOS DE IBS E CBS: POR QUE O PERFIL DO CLIENTE IMPORTA?\n\nA Reforma Tributária amplia a importância do sistema de créditos ao longo da cadeia econômica.\n\nPara clínicas e empresas médicas, uma questão central será identificar quem contrata seus serviços:\n\n- Pessoa física: em regra, o consumidor final não aproveita créditos da mesma forma que uma empresa contribuinte;\n- Pessoa jurídica: a possibilidade de aproveitamento de créditos pode influenciar a escolha do prestador de serviços.\n\n\n## PRAZOS DO SIMPLES NACIONAL PARA 2027\n\nO episódio também destaca os prazos relacionados à opção pelo modelo híbrido e à possibilidade de desistência.\n\nSegundo a discussão apresentada, para o primeiro semestre de 2027, o prazo de adesão ao Simples Nacional híbrido já havia se encerrado. Ainda assim, foi mencionada a possibilidade de desistência e retorno ao Simples Nacional puro até dezembro de 2026.\n\nOs participantes ressaltam que essa decisão exige atenção, pois a opção e a desistência possuem consequências e precisam ser avaliadas com o contador.\n\nÉ fundamental acompanhar os prazos oficiais e as regras aplicáveis à situação de cada empresa.\n\n## PLANEJAMENTO TRIBUTÁRIO PARA CLÍNICAS MÉDICAS\n\nA Reforma Tributária reforça a necessidade de uma análise integrada entre médicos, gestores e contadores.\n\nAntes de tomar uma decisão, é importante avaliar:\n\n- A proporção de clientes pessoas físicas e jurídicas;\n- O faturamento proveniente de cada perfil de cliente;\n- A possibilidade de transferência de créditos;\n- O custo tributário em cada modalidade;\n- A competitividade da empresa no mercado;\n- Os prazos e as condições de opção pelo regime.\n\nA escolha entre Simples Nacional puro e híbrido deve considerar a realidade de cada negócio, e não apenas uma comparação isolada de alíquotas.\n\n\n## SOBRE A GARRASTAZU ADVOGADOS\n\nA Garrastazu Advogados atua em diferentes áreas do Direito, com atendimento presencial e online.\n\nConheça nossos canais:\n\nInstagram: https://www.instagram.com/garrastazuadvogados\nLinkedIn: https://www.linkedin.com/company/garrastazu-advogados\nFacebook: https://www.facebook.com/garrastazuadvogados\nYouTube: https://www.youtube.com/@GarrastazuAdvogados\nSite: https://www.garrastazu.adv.br\n\nPara informações sobre questões jurídicas relacionadas ao tema:\n\nWhatsApp: https://wa.me/5511991702108?text=Ol%C3%A1%2Cv%C3%AAm%20do%20YouTube%20e%20preciso%20de%20um%20advogado\n\n#ReformaTributária #SimplesNacional #MédicoPJ #ClínicasMédicas #IBS #CBS #PlanejamentoTributário #GarrastazuAdvogados\n\nTags: reforma tributária médicos, simples nacional médicos, simples nacional híbrido, simples nacional puro, simples nacional IBS CBS, IBS CBS médicos, reforma tributária clínicas médicas, reforma tributária 2027, prazo simples nacional híbrido, créditos IBS CBS, crédito tributário médicos, médico PJ, tributação clínicas médicas, planejamento tributário médicos, simples nacional por dentro por fora, clínica médica pessoa jurídica, reforma tributária saúde, regime tributário médicos, podcast reforma tributária, Garrastazu Advogados",
+  "publicado_em": "20261212",
+  "categorias": [
+   "News & Politics"
+  ]
+ },
+ "hwGC8HiID5k": {
+  "id": "hwGC8HiID5k",
+  "trilhas": [
+   "trib-reforma"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "trib-reforma",
+   "tema": "Reforma tributária",
+   "velocidade": 1.25,
+   "nota": "1,01:00 — Kinéa #57"
+  },
+  "assunto": "Tributario",
+  "arquivo": "hwGC8HiID5k - Kinea Investimentos - Reforma Tributária Como a sua vida vai mudar em 2027 Kafé co.mp3",
+  "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+  "titulo": "Reforma Tributária: Como a sua vida vai mudar em 2027? | Kafé com Kinea #57 com Bernard Appy",
+  "artista": "Kinea Investimentos",
+  "duracao_ms": 3663000,
+  "capa": "https://i.ytimg.com/vi/hwGC8HiID5k/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Reforma tributaria (CBSIBS)/hwGC8HiID5k - Kinea Investimentos - Reforma Tributária Como a sua vida vai mudar em 2027 Kafé co.mp3",
+   "existe": true,
+   "bytes": 87916077,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/hwGC8HiID5k.mp3",
+   "existe": true,
+   "bytes": 21979101,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/hwGC8HiID5k.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/hwGC8HiID5k.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=hwGC8HiID5k",
+  "canal": "Kinea Investimentos",
+  "canal_url": "https://www.youtube.com/channel/UCuP3yzTmY6AWjIljW0GPuPg",
+  "descricao": "Neste episódio do Kafé com Kinea, Bernard Appy, ex-Secretário Extraordinário da Reforma Tributária e um dos principais responsáveis pela proposta aprovada, explica por que o sistema atual, montado sobre ICMS, IPI, PIS, Cofins e ISS, virou um dos mais complexos e litigiosos do mundo. Ele conta como o Brasil chegou a esse ponto, com uma base de cobrança fragmentada, impostos que se acumulam ao longo da cadeia produtiva e uma tributação concentrada na origem que ajuda a alimentar a guerra fiscal entre estados. A partir daí, Appy detalha o novo modelo de imposto sobre valor adicionado, dividido entre a CBS, de competência federal, e o IBS, compartilhado entre estados e municípios, e mostra como o desenho recupera a não cumulatividade plena, amplia a base de incidência e passa a tributar no destino, com devolução de créditos em prazos definidos, cashback para famílias de baixa renda e um Comitê Gestor responsável pela arrecadação do IBS. Ele também explica o Split Payment e o recolhimento pelo adquirente, dois mecanismos que geraram bastante confusão nas redes sociais, e argumenta por que o medo de um impacto brutal na liquidez das empresas não se sustenta, já que o modelo será opcional e limitado, no início, às operações entre empresas. Fala ainda sobre notas fiscais frias, sonegação e por que vincular o crédito ao recolhimento prévio do imposto tende a beneficiar quem paga em dia. Por fim, aponta os principais riscos da transição: o regulamento dos novos tributos ainda em elaboração, o ajuste dos sistemas de emissão de documentos fiscais eletrônicos e o trabalho que cada empresa vai precisar fazer para entender como a reforma muda seus preços, seus contratos com fornecedores e o próprio modelo de negócio, num processo que começa em 2027 e só se completa em janeiro de 2033.\n\nPor Ruy Alves, Sócio e Gestor de Investimentos.\n\n00:00 - Por que o sistema tributário brasileiro atual é considerado ruim?\n01:46 - Introdução ao episódio e apresentação de Bernard Appy.\n03:21 - Por que Bernard Appy escolheu a bandeira da reforma tributária?\n05:55 - Por que as condições para a reforma ficaram favoráveis agora?\n08:24 - Características de um bom IVA (Imposto sobre Valor Agregado).\n10:57 - Estimativa da alíquota do novo tributo e comparação com a carga atual.\n12:24 - Detalhes sobre a fragmentação e cumulatividade do sistema antigo.\n14:12 - Guerra fiscal e distorções na organização da produção.\n17:52 - Complexidade, litígio tributário e o impacto no PIB potencial.\n24:54 - O desenho da reforma: CBS, IBS e o Comitê Gestor.\n26:06 - Cronograma da transição tributária para empresas e sociedade.\n28:10 - Como funcionará o Comitê Gestor e a arrecadação centralizada.\n29:40 - Recuperação de créditos e segurança para exportadores.\n31:41 - O que muda na prática para o empresário e para o consumidor em 2027.\n33:33 - Transparência: saber exatamente quanto se paga de imposto.\n34:21 - Redução da burocracia e do contencioso tributário.\n39:46 - O que é e como funcionará o Cashback e o Split Payment.\n45:02 - Esclarecimentos sobre o impacto do Split Payment na liquidez das empresas.\n49:19 - Vantagens do novo modelo para o bom pagador e combate à sonegação.\n52:41 - Desafios operacionais, regulamentação e adaptação dos modelos de negócio.\n57:17 - Considerações finais sobre produtividade e crescimento do país.\n\nAcesse a comunidade da Kinea no WhatsApp e fique por dentro de tudo: https://kinea.me/3KrOUkb \n\nInscreva-se para receber as informações sobre os próximos episódios do Kafé com Kinea:\nhttps://www.kinea.com.br/lp-kafe-com-kinea/\n\nCadastre-se em nossa newsletter e receba as informações da Kinea em primeira mão: https://www.kinea.com.br/newsletter/\n\nAcesse as redes da Kinea e fique por dentro das novidades, clicando aqui: https://linktr.ee/kineainvestimentos\n\nMais informações sobre os fundos Kinea em: https://www.kinea.com.br/",
+  "publicado_em": "20260813",
+  "categorias": [
+   "Entertainment"
+  ]
+ },
+ "B-H1226gWhg": {
+  "id": "B-H1226gWhg",
+  "trilhas": [
+   "trib-reforma"
+  ],
+  "lote": null,
+  "assunto": "Tributario",
+  "arquivo": "B-H1226gWhg - Ubaldo Explica! - Reforma tributária o que muda no seu bolso Entenda o IBS, a .mp3",
+  "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+  "titulo": "Reforma tributária: o que muda no seu bolso? Entenda o IBS, a CBS e o Imposto Seletivo",
+  "artista": "Ubaldo Explica!",
+  "duracao_ms": 219000,
+  "capa": "https://i.ytimg.com/vi/B-H1226gWhg/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Reforma tributaria (CBSIBS)/B-H1226gWhg - Ubaldo Explica! - Reforma tributária o que muda no seu bolso Entenda o IBS, a .mp3",
+   "existe": true,
+   "bytes": 5265837,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/B-H1226gWhg.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/B-H1226gWhg.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/B-H1226gWhg.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=B-H1226gWhg",
+  "canal": "Ubaldo Explica!",
+  "canal_url": "https://www.youtube.com/channel/UCB6tQo9dsAdAR9v73ZLlBIQ",
+  "descricao": "O que a reforma tributária tem a ver com o preço dos alimentos? Em entrevista à Band, o professor Ubaldo, da Mais Consult, usa exemplos da cesta básica para explicar como as mudanças na tributação do consumo podem afetar as compras do dia a dia.\n\nEle também explica a diferença entre IBS e CBS, quais tributos serão substituídos e como funciona o Imposto Seletivo.\n\n💬 Sobre qual produto ou serviço você gostaria de ouvir o professor Ubaldo falar? Deixe sua pergunta nos comentários.\n\n#ReformaTributária #MaisConsult #ImpostoSeletivo",
+  "publicado_em": "20261109",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "4Ty4SkvDRp8": {
+  "id": "4Ty4SkvDRp8",
+  "trilhas": [
+   "trib-reforma"
+  ],
+  "lote": null,
+  "assunto": "Tributario",
+  "arquivo": "4Ty4SkvDRp8 - Passos e Sticca Advogados Associados - Reforma Tributária no Agro O que muda para o Produtor Rural .mp3",
+  "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+  "titulo": "Reforma Tributária no Agro: O que muda para o Produtor Rural com CBS e IBS | André Passos na CNN",
+  "artista": "Passos e Sticca Advogados Associados",
+  "duracao_ms": 538000,
+  "capa": "https://i.ytimg.com/vi/4Ty4SkvDRp8/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Reforma tributaria (CBSIBS)/4Ty4SkvDRp8 - Passos e Sticca Advogados Associados - Reforma Tributária no Agro O que muda para o Produtor Rural .mp3",
+   "existe": true,
+   "bytes": 12924333,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/4Ty4SkvDRp8.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/4Ty4SkvDRp8.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/4Ty4SkvDRp8.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=4Ty4SkvDRp8",
+  "canal": "Passos e Sticca Advogados Associados",
+  "canal_url": "https://www.youtube.com/channel/UCmO7QN3fftxHB7u8KjcVDKA",
+  "descricao": "O que muda, de fato, para o produtor rural com a Reforma Tributária e a implementação da CBS e do IBS? Nesta entrevista ao programa CNN Agro News, da CNN Brasil, o sócio-fundador do PSAA, André Ricardo Passos de Souza, analisa os impactos práticos e os pontos de atenção para quem produz no campo.\n\nNa análise, André detalha as regras aplicáveis ao produtor rural pessoa física, a obrigatoriedade de adesão ao novo regime a partir do teto de faturamento anual de R$ 3,6 milhões, os reflexos dos novos tributos sobre os custos de insumos e os desafios operacionais e regulatórios que o setor enfrentará nos próximos anos.\n\nPrincipais tópicos abordados:\n\n• Reforma Tributária no agronegócio: funcionamento da CBS e do IBS;\n\n• Regras para o produtor rural pessoa física e o limite de faturamento de R$ 3,6 milhões;\n\n• Impactos tributários nos custos de insumos e na operação no campo;\n\n• Desafios regulatórios e cenário fiscal para o setor produtivo.\n\nAcesse nosso site e nos siga nas redes sociais:\n►Site: https://psaa.com.br/\n►LinkedIn: https://www.linkedin.com/company/passos-e-sticca-advogados-associados/\n►Instagram: https://www.instagram.com/passosesticca\n►Facebook: https://www.facebook.com/passosesticca\n\n\n\n#PSAAeoAgro #PSAAnaMídia #PSAA #Agronegócio #ReformaTributária #ProdutorRural #CBS #IBS #DireitoTributário #DireitoDoAgronegócio #Agronegócio #PSAA #CNNBrasil #CNNAgroNews",
+  "publicado_em": "20261113",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "ZbHBR1oDByc": {
+  "id": "ZbHBR1oDByc",
+  "trilhas": [
+   "trib-reforma"
+  ],
+  "lote": null,
+  "assunto": "Tributario",
+  "arquivo": "ZbHBR1oDByc - PME NEWS - PME NEWS Podcast #98 - A Reforma Tributária e os Desafios Co.mp3",
+  "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+  "titulo": "PME NEWS Podcast #98 - A Reforma Tributária e os Desafios Contábeis para as Empresas",
+  "artista": "PME NEWS",
+  "duracao_ms": 613000,
+  "capa": "https://i.ytimg.com/vi/ZbHBR1oDByc/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Reforma tributaria (CBSIBS)/ZbHBR1oDByc - PME NEWS - PME NEWS Podcast #98 - A Reforma Tributária e os Desafios Co.mp3",
+   "existe": true,
+   "bytes": 14715117,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/ZbHBR1oDByc.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/ZbHBR1oDByc.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/ZbHBR1oDByc.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=ZbHBR1oDByc",
+  "canal": "PME NEWS",
+  "canal_url": "https://www.youtube.com/channel/UCviiWM5rtXh5A9LsH8UKeFg",
+  "descricao": "Quando me perguntam sobre os impactos da reforma tributária no dia a dia das empresas, sempre digo que ninguém melhor do que um bom contador para trazer clareza ao assunto. E foi exatamente o que fiz no Podcast desse mês. Eu conversei com a Luciane de Almeida Diniz, Contadora experiente, CEO da Ethics Solução Contábil e atenta a cada mudança desse novo cenário. Ela explica, de forma muito objetiva, os desafios contábeis que vêm pela frente e por que ajustar processos e estratégias será fundamental para atravessar essa transição com segurança. Confira!\n\nSidney Cohen\nCEO PME NEWS / Bit Partner\nTop Voice em Gestão de Vendas do Linkedin\nTop 1% de SSI do Linkedin\n#pmenews #lucianedealmeidadiniz #ethicsdolucaocontabil #reformatributaria #podcastpmenews #podcast #sidneycohen\n----------------------\nSiga o PME NEWS também nas redes sociais:\nLinkedin: https://www.linkedin.com/company/pme-news/\nFacebook: https://www.facebook.com/pmenews\nInstagram: https://www.instagram.com/pmenews/",
+  "publicado_em": "20251118",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "rYjnoIqHYwM": {
+  "id": "rYjnoIqHYwM",
+  "trilhas": [
+   "trib-reforma"
+  ],
+  "lote": null,
+  "assunto": "Tributario",
+  "arquivo": "rYjnoIqHYwM - Tributário ao pé do ouvido - #106. O papel do contador na Reforma Tributária - Ativa Day.mp3",
+  "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+  "titulo": "#106. O papel do contador na Reforma Tributária - Ativa Day",
+  "artista": "Tributário ao pé do ouvido",
+  "duracao_ms": 1075000,
+  "capa": "https://i.ytimg.com/vi/rYjnoIqHYwM/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Reforma tributaria (CBSIBS)/rYjnoIqHYwM - Tributário ao pé do ouvido - #106. O papel do contador na Reforma Tributária - Ativa Day.mp3",
+   "existe": true,
+   "bytes": 25789293,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/rYjnoIqHYwM.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/rYjnoIqHYwM.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/rYjnoIqHYwM.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=rYjnoIqHYwM",
+  "canal": "Tributário ao pé do ouvido",
+  "canal_url": "https://www.youtube.com/channel/UCW7zwFqttiWYmLnq6qdnvUA",
+  "descricao": "Neste episódio especial gravado no Ativa Day, Mateus Pontalti recebe Nelson Zafra, presidente do SESCAP Paraná, para conversar sobre o papel do contador diante das transformações trazidas pela Reforma Tributária.\n\nA conversa aborda os desafios do período de transição até 2033, o aumento temporário das obrigações acessórias, os impactos do split payment no fluxo de caixa das empresas e as decisões que envolvem o Simples Nacional. Nelson também destaca como tecnologia e inteligência artificial podem ajudar os escritórios contábeis a deixarem uma atuação predominantemente operacional e assumirem um papel cada vez mais consultivo e estratégico junto aos empresários.\n\nDeixe seu comentário e compartilhe este episódio.\n\nSiga o Tributário ao Pé do Ouvido nas redes sociais para acompanhar novos episódios e conteúdos sobre o universo tributário.",
+  "publicado_em": "20260902",
+  "categorias": [
+   "Education"
+  ]
+ },
+ "_NEmKUBQIVc": {
+  "id": "_NEmKUBQIVc",
+  "trilhas": [
+   "trib-reforma"
+  ],
+  "lote": null,
+  "assunto": "Tributario",
+  "arquivo": "_NEmKUBQIVc - SCI Sistemas - SCI TALKS - EP.177 FISCAL - Perguntas e Respostas Reforma Tr.mp3",
+  "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+  "titulo": "SCI TALKS - EP.177: FISCAL - Perguntas e Respostas Reforma Tributária",
+  "artista": "SCI Sistemas",
+  "duracao_ms": 2156000,
+  "capa": "https://i.ytimg.com/vi/_NEmKUBQIVc/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Reforma tributaria (CBSIBS)/_NEmKUBQIVc - SCI Sistemas - SCI TALKS - EP.177 FISCAL - Perguntas e Respostas Reforma Tr.mp3",
+   "existe": true,
+   "bytes": 51745005,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/_NEmKUBQIVc.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/_NEmKUBQIVc.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/_NEmKUBQIVc.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=_NEmKUBQIVc",
+  "canal": "SCI Sistemas",
+  "canal_url": "https://www.youtube.com/channel/UCw-tVwunTti09DMvUgY7r4w",
+  "descricao": "Um novo jeito de começar o dia com informação que faz a diferença! 💡\nAgora, todos os dias às 8h15, você tem um encontro marcado com o SCI Talks – um podcast dinâmico, leve e interativo, onde vamos falar sobre contabilidade, tecnologia e gestão, sempre com muita troca de ideias e insights para transformar sua rotina na prática.\n\n\n🗓️ Confira a programação fixa:\n2ª feira: FISCAL\n3ª feira: CONTÁBIL\n4ª feira: FOLHA\n5ª feira: GESTÃO\n6ª feira: GERAL\n\n\nAlém de assuntos contábeis, também vamos explorar temas como gestão de condomínios e adequação à LGPD, sempre trazendo novidades, legislações, funcionalidades, dicas práticas e muito mais!\n\n\n📢 Participe ao vivo ou ouça quando quiser!\nOs episódios ficam disponíveis no Spotify e YouTube da SCI e na Área do Cliente. \n\n\nAh, e queremos muito te ouvir! Envie sugestões, comente e interaja com a gente!",
+  "publicado_em": "20251027",
+  "categorias": [
+   "Entertainment"
+  ]
+ },
+ "u2xbayOTmKs": {
+  "id": "u2xbayOTmKs",
+  "trilhas": [
+   "trib-reforma"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "trib-reforma",
+   "tema": "Reforma tributária",
+   "velocidade": 1.1,
+   "nota": "41,0 min — ESPECIALISTA REVELOU TUDO SOBRE A ASSSUTADORA REFORMA TRIBUTÁRIA DE LULA PARA 2027 | Pânico Retrô"
+  },
+  "assunto": "Tributario",
+  "arquivo": "u2xbayOTmKs - Pânico Retrô - ESPECIALISTA REVELOU TUDO SOBRE A ASSSUTADORA REFORMA TRIBUT.mp3",
+  "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+  "titulo": "ESPECIALISTA REVELOU TUDO SOBRE A ASSSUTADORA REFORMA TRIBUTÁRIA DE LULA PARA 2027",
+  "artista": "Pânico Retrô",
+  "duracao_ms": 2462000,
+  "capa": "https://i.ytimg.com/vi/u2xbayOTmKs/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Reforma tributaria (CBSIBS)/u2xbayOTmKs - Pânico Retrô - ESPECIALISTA REVELOU TUDO SOBRE A ASSSUTADORA REFORMA TRIBUT.mp3",
+   "existe": true,
+   "bytes": 59090157,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/u2xbayOTmKs.mp3",
+   "existe": true,
+   "bytes": 3407872,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/u2xbayOTmKs.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/u2xbayOTmKs.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=u2xbayOTmKs",
+  "canal": "Pânico Retrô",
+  "canal_url": "https://www.youtube.com/channel/UC2IEgRZcIuemAPJqXa2nHvQ",
+  "descricao": "Nos ajude usando o link: https://livepix.gg/panicoretro\n–––––––––––––––––––––––––––––––––––––––––––––––––––––––\nO Pânico Retrô mostra o que há de melhor e mais engraçado no Programa Pânico no Rádio. Aqui você não perde nenhum detalhe desse programa sensacional. Inscreva-se e venha fazer parte dessa bagunça! \n–––––––––––––––––––––––––––––––––––––––––––––––––––––––\nVídeos Curtos do Pânico: https://www.youtube.com/channel/UC3AYvvTlMK4VzhXHoyyAxdQ\n–––––––––––––––––––––––––––––––––––––––––––––––––––––––\nEntrevistas completas do Pânico Jovem Pan: https://www.youtube.com/c/panicojovempan\n–––––––––––––––––––––––––––––––––––––––––––––––––––––––\nCanal Oficial do Programa Pânico na Band: https://www.youtube.com/c/ProgramaP%C3%A2nicoLab\n–––––––––––––––––––––––––––––––––––––––––––––––––––––––",
+  "publicado_em": "20261217",
+  "categorias": [
+   "Entertainment"
+  ]
+ },
+ "E9El-p6qR98": {
+  "id": "E9El-p6qR98",
+  "trilhas": [
+   "trib-reforma"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "trib-reforma",
+   "tema": "Reforma tributária",
+   "velocidade": 1.1,
+   "nota": "32,9 min — Reforma Tributária: vai ou não vai em 2027? | Rio Bravo Podcast 937 | Rio Bravo"
+  },
+  "assunto": "Tributario",
+  "arquivo": "E9El-p6qR98 - Rio Bravo - Reforma Tributária vai ou não vai em 2027 Rio Bravo Podcast .mp3",
+  "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+  "titulo": "Reforma Tributária: vai ou não vai em 2027? | Rio Bravo Podcast 937",
+  "artista": "Rio Bravo",
+  "duracao_ms": 1973000,
+  "capa": "https://i.ytimg.com/vi/E9El-p6qR98/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Reforma tributaria (CBSIBS)/E9El-p6qR98 - Rio Bravo - Reforma Tributária vai ou não vai em 2027 Rio Bravo Podcast .mp3",
+   "existe": true,
+   "bytes": 47360493,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/E9El-p6qR98.mp3",
+   "existe": true,
+   "bytes": 5505024,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/E9El-p6qR98.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/E9El-p6qR98.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=E9El-p6qR98",
+  "canal": "Rio Bravo",
+  "canal_url": "https://www.youtube.com/channel/UCbfFGnJ0uKU2GriSmghehkA",
+  "descricao": "A reforma tributária do consumo sai mesmo em 2027? Até os especialistas ainda têm dúvidas, não só sobre o que vai valer, mas como será o cenário a partir de 1º de janeiro.\n\nNeste episódio do Rio Bravo Podcast, Eveline Carabeli, sócia e Diretora de Administração Fiduciária da Rio Bravo, e Diego Miguita, sócio de Tauil e Chequer Advogados, conversam com Fábio Cardoso sobre o que está em jogo nessa transição: por que tantas empresas ainda não se sentem preparadas, o que falta ser regulamentado até a largada e por que a indústria de fundos precisa se reorganizar. Ao final, discutem também o que o investidor deve acompanhar daqui para a frente.\n\nATUALIZAÇÃO: conforme noticiado no dia 19/12/2026, o governo federal e entidades empresariais fecharam um acordo para adiar o início da nova etapa da reforma tributária de 1º de janeiro para 1º de março de 2027.\n\nEste conteúdo é educativo e informativo e não constitui recomendação de investimento.\n\n🏛️ SOBRE A RIO BRAVO\nSomos uma gestora de investimentos independente focada em ativos reais com atuação em imóveis, crédito, ações e multiestratégia. Fundada por Paulo Bilyk e Gustavo Franco, há mais de 25 anos somos investidores fundamentalistas de longo prazo. Gerimos recursos no Brasil para investidores de todos os tamanhos, individuais e institucionais, domésticos e internacionais.\n\n🔔 Inscreva-se no canal e ative as notificações para acompanhar os próximos vídeos da Rio Bravo e ficar por dentro das novidades.\n\n🌐 Saiba mais em riobravo.com.br",
+  "publicado_em": "20261218",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "TmiCD2ucvv4": {
+  "id": "TmiCD2ucvv4",
+  "trilhas": [
+   "trib-reforma"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "trib-reforma",
+   "tema": "Reforma tributária",
+   "velocidade": 1.1,
+   "nota": "69,0 min — Reforma Tributária 2027: Advogado Explica O Que Muda - Lorenzo Perini | Gestão Sem Romance #46 | Gestão Sem Romance Podcast"
+  },
+  "assunto": "Tributario",
+  "arquivo": "TmiCD2ucvv4 - Gestão Sem Romance Podcast - Reforma Tributária 2027 Advogado Explica O Que Muda - Lorenz.mp3",
+  "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+  "titulo": "Reforma Tributária 2027: Advogado Explica O Que Muda - Lorenzo Perini | Gestão Sem Romance #46",
+  "artista": "Gestão Sem Romance Podcast",
+  "duracao_ms": 4138000,
+  "capa": "https://i.ytimg.com/vi/TmiCD2ucvv4/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Reforma tributaria (CBSIBS)/TmiCD2ucvv4 - Gestão Sem Romance Podcast - Reforma Tributária 2027 Advogado Explica O Que Muda - Lorenz.mp3",
+   "existe": true,
+   "bytes": 99312237,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/TmiCD2ucvv4.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/TmiCD2ucvv4.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/TmiCD2ucvv4.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=TmiCD2ucvv4",
+  "canal": "Gestão Sem Romance Podcast",
+  "canal_url": "https://www.youtube.com/channel/UC8mT9FsW19wqGFeM_NzBW_g",
+  "descricao": "Entenda a Reforma Tributária 2027, CBS, Split Payment e como proteger sua empresa dos novos impostos. Saiba quando vale sair do Simples Nacional, usar holding e fazer planejamento tributário na prática.\n\nNeste episódio do Gestão Sem Romance Podcast, Márcio e Gabriela Ribeiro conversam com Lorenzo Perini, advogado tributarista e empresarial à frente da PSP Group. Ele explica em detalhes como funcionará a transição para o novo sistema tributário em 2027 e 2028, o impacto real da apuração assistida no fluxo de caixa e por que empresas do Simples Nacional podem perder competitividade se não gerarem créditos.\n\nDa tributação de 10% sobre lucros e dividendos acima de R$ 50 mil até o uso estratégico de holding de participações, holding patrimonial e transação tributária na dívida ativa, descubra o que fazer hoje para manter seu negócio saudável e dentro da regra do jogo.\n\nMinutagem:\n00:00 - A Reforma Tributária vai acontecer\n02:30 - Apresentação de Lorenzo Perini (PSP Group)\n05:30 - O que muda em 2027: CBS no lugar de PIS e COFINS\n10:33 - Simples Nacional vs. Simples Híbrido e geração de créditos\n16:45 - Split Payment e Apuração Assistida: o fim da alavancagem tributária\n26:55 - Tributação de lucros e dividendos acima de R$ 50 mil\n31:09 - Simples Nacional, Lucro Presumido e Lucro Real na prática\n40:25 - Alavancagem tributária e transação tributária (Lei 13.988)\n56:25 - Holding patrimonial, holding de participações e ITBI\n01:01:58 - Por onde começar a preparar sua empresa para 2027\n\n💡 Se você acredita em um empreendedorismo mais real, se inscreva no canal, ative o sininho e compartilhe com quem precisa ouvir essa mensagem.\n\n📲 Siga a gente nas redes sociais:\nInstagram: \nMarcio K Ribeiro: @marciokribeiro | https://www.instagram.com/marciokribeiro/\nGabriela Ribeiro: @gabrielazribeiro | https://www.instagram.com/gabrielarzribeiro/\nConvidado: @loperini_ | https://www.instagram.com/loperini_/\n\n💼 Conheça mais sobre a MKR Soluções Financeiras em https://mkrsolucoesfinanceiras.com.br/\n\n🚀 E descubra a melhor solução para o seu negócio em https://www.marciokribeiro.com.br/contato\n\n#gestãosemromance #reformatributária #impostos #simplesnacional #gestãoempresarial",
+  "publicado_em": "20261221",
+  "categorias": [
+   "Education"
+  ]
+ },
+ "9VSBzPNLFmk": {
+  "id": "9VSBzPNLFmk",
+  "trilhas": [
+   "trib-reforma"
+  ],
+  "lote": {
+   "semana": "2026-W51",
+   "trilha": "trib-reforma",
+   "tema": "Reforma tributária",
+   "velocidade": 1.1,
+   "nota": "105,8 min — VOCÊ VAI PAGAR MAIS IMPOSTOS EM 2027? | DR. PIRACI OLIVEIRA | IRONTALKS | IronTalks TV"
+  },
+  "assunto": "Tributario",
+  "arquivo": "9VSBzPNLFmk - IronTalks TV - VOCÊ VAI PAGAR MAIS IMPOSTOS EM 2027 DR. PIRACI OLIVEIRA IRO.mp3",
+  "pasta": "Tributario — Reforma tributaria (CBSIBS)",
+  "titulo": "VOCÊ VAI PAGAR MAIS IMPOSTOS EM 2027? | DR. PIRACI OLIVEIRA | IRONTALKS",
+  "artista": "IronTalks TV",
+  "duracao_ms": 6345000,
+  "capa": "https://i.ytimg.com/vi/9VSBzPNLFmk/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Reforma tributaria (CBSIBS)/9VSBzPNLFmk - IronTalks TV - VOCÊ VAI PAGAR MAIS IMPOSTOS EM 2027 DR. PIRACI OLIVEIRA IRO.mp3",
+   "existe": true,
+   "bytes": 152284653,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/9VSBzPNLFmk.mp3",
+   "existe": true,
+   "bytes": 38071245,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/9VSBzPNLFmk.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/9VSBzPNLFmk.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=9VSBzPNLFmk",
+  "canal": "IronTalks TV",
+  "canal_url": "https://www.youtube.com/channel/UCskT0JUTjD76o2F73epbLYw",
+  "descricao": "O brasileiro vai pagar mais impostos em 2027? Como a reforma tributária pode afetar o custo de vida, os trabalhadores, os profissionais autônomos e os empresários?\n\nNesta edição do IronTalks, Felipe Sestaro recebe o Dr. Piraci Oliveira, advogado tributarista, professor e especialista em planejamento tributário, para uma conversa sobre o futuro dos impostos no Brasil e os impactos das mudanças tributárias na vida dos brasileiros.\n\nVamos discutir o que muda em 2027, os desafios da reforma tributária e como a população pode se preparar para essa nova realidade.\n\n🔔 Inscreva-se no canal, deixe seu like e participe da conversa pelo chat ao vivo!\n\n\n\n🎤 CONVIDADO — Dr. Piraci Oliveira Instagram: https://www.instagram.com/piracioliveira/ \n\n\n🎙️ APRESENTAÇÃO\nDr. Felipe Sestaro\nInstagram: https://www.instagram.com/dr.felipesestaro\nTikTok: https://www.tiktok.com/@dr.felipesestaro\n\n\n\n\n\n⸻\n\n📢 PUBLICIDADE | PARCEIROS DO IRONTALKS\n\nTERABYTE\nhttps://www.terabyteshop.com.br/promocoes?utm_source=youtube&utm_campaign=irontalks\n\nLives da TERABYTE toda terça e sexta no canal da Terabyte no YouTube.\n\nO ARISTOCRATA\nhttps://www.oaristocrata.com/qr/kit-misto\n\nUtilize o cupom IRON e receba descontos exclusivos.\n\nLS CONCURSOS\nhttps://lp.lsensino.com.br/institucional-v1/?utm_source=LP_irontalks\n\nNOTORIUS\nhttps://www.notoriusinvestimentos.com.br/irontalks\n\nBRAINJUICE\nhttps://www.brainjuice.com.br\n\nUtilize o cupom IRON10 e receba descontos exclusivos.\n\n⸻\n\n\n⚠️ As opiniões expressas pelos convidados são de sua exclusiva responsabilidade e não representam necessariamente o posicionamento do IronTalks.\n\n#reformatributaria #impostos #irontalks",
+  "publicado_em": "20261219",
+  "categorias": [
+   "Education"
+  ]
+ },
+ "wWhxxKlZ3qU": {
+  "id": "wWhxxKlZ3qU",
+  "trilhas": [
+   "trib-negocios"
+  ],
+  "lote": null,
+  "assunto": "Tributario",
+  "arquivo": "wWhxxKlZ3qU - Portal PaNoRaMa - ENTREVISTA MEI, impostos e escala 6x1 contadora explica os d.mp3",
+  "pasta": "Tributario — Negocios, MEI e pro-labore",
+  "titulo": "ENTREVISTA | MEI, impostos e escala 6x1: contadora explica os desafios dos empresários",
+  "artista": "Portal PaNoRaMa",
+  "duracao_ms": 1860000,
+  "capa": "https://i.ytimg.com/vi/wWhxxKlZ3qU/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Negocios, MEI e pro-labore/wWhxxKlZ3qU - Portal PaNoRaMa - ENTREVISTA MEI, impostos e escala 6x1 contadora explica os d.mp3",
+   "existe": true,
+   "bytes": 44645805,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/wWhxxKlZ3qU.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/wWhxxKlZ3qU.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/wWhxxKlZ3qU.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=wWhxxKlZ3qU",
+  "canal": "Portal PaNoRaMa",
+  "canal_url": "https://www.youtube.com/channel/UC9dqgk2V5_vnZ62AZVyAccA",
+  "descricao": "Quais são os principais desafios de quem empreende no Brasil? No PNCET em Pauta, a contadora Lidyanne Barros Silva explica pontos importantes sobre o microempreendedor individual (MEI), limite de faturamento, obrigações fiscais, custos trabalhistas e organização financeira.\n\nA entrevista também aborda o debate sobre mudanças na jornada de trabalho e a importância do planejamento para os pequenos negócios.\n\nAcompanhe a entrevista completa e confira as orientações apresentadas para empresários, comerciantes e trabalhadores.\n\nPortal Panorama — informação que aproxima você da notícia.\n\n#MEI #Contabilidade #Empreendedorismo #PequenosNegócios #Impostos #JornadaDeTrabalho #PortalPanorama",
+  "publicado_em": "20261022",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "e28L4gzBBcw": {
+  "id": "e28L4gzBBcw",
+  "trilhas": [
+   "trib-negocios"
+  ],
+  "lote": null,
+  "assunto": "Tributario",
+  "arquivo": "e28L4gzBBcw - Investidor Sardinha l Raul Sena - 🚨A sonegação no Brasil acaba em 2027.mp3",
+  "pasta": "Tributario — Negocios, MEI e pro-labore",
+  "titulo": "🚨A sonegação no Brasil acaba em 2027",
+  "artista": "Investidor Sardinha l Raul Sena",
+  "duracao_ms": 1443000,
+  "capa": "https://i.ytimg.com/vi/e28L4gzBBcw/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Negocios, MEI e pro-labore/e28L4gzBBcw - Investidor Sardinha l Raul Sena - 🚨A sonegação no Brasil acaba em 2027.mp3",
+   "existe": true,
+   "bytes": 34621101,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/e28L4gzBBcw.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/e28L4gzBBcw.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/e28L4gzBBcw.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=e28L4gzBBcw",
+  "canal": "Investidor Sardinha l Raul Sena",
+  "canal_url": "https://www.youtube.com/channel/UCM3vJxmuJJkk1r0yzFI9eZg",
+  "descricao": "🧠 Aprenda a investir comigo no Brasil e no mundo: https://sard.ink/443-AUVP\n\nO fim da sonegação fiscal no Brasil está mais próximo do que muitos empresários imaginam. Com a implementação do split payment, o imposto poderá ser separado automaticamente no momento do pagamento, antes mesmo que o dinheiro chegue à conta da empresa. No vídeo de hoje, você vai entender como esse novo sistema da Receita Federal vai funcionar, quais são os impactos da reforma tributária no fluxo de caixa das empresas e por que essa mudança pode transformar completamente a relação entre empresários, bancos e governo.\n\nNa prática, quando um cliente realizar um pagamento por Pix, cartão ou boleto, a instituição financeira poderá separar imediatamente a parcela correspondente aos tributos. Em uma venda de R$ 1.000, por exemplo, parte do valor seria enviada diretamente ao governo, enquanto a empresa receberia apenas o valor líquido da operação. Isso reduz drasticamente as possibilidades de atraso, fraude, notas frias e sonegação fiscal, mas também retira das empresas um dinheiro que hoje é utilizado temporariamente como capital de giro.\nSplit payment: o imposto vai sair do pagamento antes de chegar à empresa\n\nA verdade é que essa mudança pode ter consequências muito maiores do que simplesmente aumentar a fiscalização. Muitos pequenos e médios negócios utilizam o intervalo entre o recebimento da venda e o pagamento dos impostos para comprar mercadorias, pagar fornecedores, antecipar despesas e manter a operação funcionando. Com o recolhimento automático, esse colchão financeiro desaparece, o que pode provocar problemas de caixa, aumento da necessidade de crédito e até uma quebradeira entre empresas menos preparadas.\n\nAlém disso, se existem negócios que atualmente conseguem sobreviver porque não recolhem todos os tributos, alguém terá que pagar essa diferença quando o sistema começar a funcionar de forma mais ampla. E, provavelmente, parte desse custo será repassada para o consumidor por meio do aumento dos preços. Por isso, apesar de o split payment representar uma simplificação do sistema tributário e uma forma mais eficiente de combater a sonegação, ele também pode favorecer grandes empresas, que possuem mais caixa e acesso ao crédito, enquanto pressiona ainda mais o pequeno empresário brasileiro.\n\nSe você tem uma empresa, este é o momento de refazer as contas do seu fluxo de caixa, revisar contratos, conferir os prazos de pagamento, atualizar os sistemas e simular como o negócio funcionaria recebendo apenas o valor líquido de cada venda. O imposto no Brasil está deixando de ser uma obrigação paga posteriormente para se transformar em uma espécie de débito automático. E quem não começar a se preparar agora poderá descobrir o problema quando o dinheiro simplesmente deixar de entrar na conta.\n\nE se este conteúdo te ajudou a entender como o split payment vai funcionar e quais serão os impactos da reforma tributária nas empresas brasileiras, compartilhe sua opinião aqui nos comentários. Aproveite e se inscreva no canal e deixe seu like pra gente continuar ajudando o brasileiro a investir melhor.\n\n=======================================\n*RECOMENDADOS PARA INICIANTES*\n👑 Como montar a sua carteira de investimentos https://youtu.be/bx-sTOSteRA\n💰 4 formas de ganhar dinheiro do seu banco https://youtu.be/kXzTa6t1fTg\n🤯 As 8 maiores burrices da CLASSE MÉDIA https://youtu.be/f-XOTklJZ5k\n💣 4 razões para NUNCA deveria fazer um consórcio https://youtu.be/j_wWPqJUA5U\n\n*VÍDEOS ÚTEIS*\n⚠️ Como aprender a investir sem fazer curso? https://youtu.be/AdxOee_aik4\n💸 Como os ricos realmente ficaram ricos? https://youtu.be/hzow4AFT1Dk\n======================================\n📷 Me segue lá no instagram: @oraulsena\n\nAULA citada no vídeo: \n\n🦁 Entenda tudo sobre o IR no Brasil: https://tema.auvp.com.br/118\n📊 Ainda vale a pena empreender no Brasil? https://tema.auvp.com.br/203\n\n00:00 Como funciona o Split Payment?\n00:31 Imposto sai antes de chegar à empresa\n01:47 O que muda na cobrança de impostos\n03:33 Impacto nos pequenos negócios\n06:16 Risco de preços maiores e informalidade\n07:26 Pix, nota fiscal e imposto em tempo real\n08:52 O fim do imposto como capital de giro\n09:20 Reforma tributária e novo IVA\n10:56 Quando o Split Payment começa a valer?\n11:58 Riscos para pequenas empresas\n13:14 Retenção, parcelamento e dinheiro físico\n17:41 Como preparar sua empresa\n19:31 Quem ganha e quem perde com a mudança?\n22:55 Perguntas e respostas",
+  "publicado_em": "20260713",
+  "categorias": [
+   "Education"
+  ]
+ },
+ "MoW8zCgjBws": {
+  "id": "MoW8zCgjBws",
+  "trilhas": [
+   "trib-negocios"
+  ],
+  "lote": null,
+  "assunto": "Tributario",
+  "arquivo": "MoW8zCgjBws - Contadora da Bolsa - Não contrate um contador ou software! Tributação na Bolsa de.mp3",
+  "pasta": "Tributario — Negocios, MEI e pro-labore",
+  "titulo": "Não contrate um contador ou software! | Tributação na Bolsa de Valores",
+  "artista": "Contadora da Bolsa",
+  "duracao_ms": 553000,
+  "capa": "https://i.ytimg.com/vi/MoW8zCgjBws/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Negocios, MEI e pro-labore/MoW8zCgjBws - Contadora da Bolsa - Não contrate um contador ou software! Tributação na Bolsa de.mp3",
+   "existe": true,
+   "bytes": 13263597,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/MoW8zCgjBws.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/MoW8zCgjBws.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/MoW8zCgjBws.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=MoW8zCgjBws",
+  "canal": "Contadora da Bolsa",
+  "canal_url": "https://www.youtube.com/channel/UCvjjjmDvBP-B_pKBgMdqphA",
+  "descricao": "Tá sem tempo pra estudar todos os detalhes ou tem medo de fazer algo errado? Então pode ficar tranquilo que eu faço toda sua tributação de Bolsa! Assim você foca no que mais importa: seus investimentos e sua família 👉 https://conteudo.contadoradabolsa.com.br/?utm_source=YT_V%C3%ADdeo&utm_medium=Or&utm_campaign=3.15&utm_content=N%C3%A3o%20contrate%20um%20contador%20ou%20software%21_2022-12-01&RM=1700304000284857110\n\nPreencha o menu Bens e Direitos da Declaração Anual de forma automática e facilite sua vida tributária gratuitamente — de graça mesmo! — com a Contadora da Bolsa FACILIDADES. Clique aqui e comece a usar 👉 https://bit.ly/3AN6F98\n\n📚 Agora, se você prefere resolver seu IR de bolsa sozinho e precisa de um material mais detalhado, vem comigo: tenho 5 e-books GRATUITOS que vão te ajudar. Clica aqui, adquira o seu, e vire amigo da Receita Federal 👉   https://bit.ly/3EYGGxU\n\n 🤳Imposto de renda na bolsa não precisa ser complicado. Vem comigo que te explico gratuitamente sobre tributação na Renda Variável nos canais oficiais:  \n\nInstagram Contadora Bolsa: https://bit.ly/3FFD44v\nTwitter: https://bit.ly/3sXromf\nInstagram da minha assessoria contábil: https://bit.ly/3fyePe0\n\nConheça um pouco sobre a Contadora da Bolsa:\n\nAlice Porto é empreendedora com mais de 25 anos de experiência multidisciplinar em Gestão de Negócios, nos setores de indústria, comércio e assessoria tributária de investimentos de Bolsa, e também realiza um trabalho de formação educacional tributária, através de uma linguagem acessível e inusitada nas redes sociais.\n\nÉ a primeira profissional do Brasil especializada em tributação para investidores de Bolsa brasileira e americana, e é autora do livro \"101 Perguntas e Respostas Sobre Tributação em Renda Variável. \n\n #ContadoradaBolsa #bolsadevalores",
+  "publicado_em": "20221201",
+  "categorias": [
+   "Education"
+  ]
+ },
+ "fVWVYzJhvBk": {
+  "id": "fVWVYzJhvBk",
+  "trilhas": [
+   "trib-negocios"
+  ],
+  "lote": null,
+  "assunto": "Tributario",
+  "arquivo": "fVWVYzJhvBk - Contajá - Me Conta Já! #06 — Pró-labore o que é, quanto pagar e como a.mp3",
+  "pasta": "Tributario — Negocios, MEI e pro-labore",
+  "titulo": "Me Conta Já! #06 — Pró-labore: o que é, quanto pagar e como afeta seus impostos | Podcast",
+  "artista": "Contajá",
+  "duracao_ms": 690000,
+  "capa": "https://i.ytimg.com/vi/fVWVYzJhvBk/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Negocios, MEI e pro-labore/fVWVYzJhvBk - Contajá - Me Conta Já! #06 — Pró-labore o que é, quanto pagar e como a.mp3",
+   "existe": true,
+   "bytes": 16562925,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/fVWVYzJhvBk.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/fVWVYzJhvBk.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/fVWVYzJhvBk.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=fVWVYzJhvBk",
+  "canal": "Contajá",
+  "canal_url": "https://www.youtube.com/channel/UCD1iPE5j-IYcE08wIv1f1vw",
+  "descricao": "Pró-labore é a remuneração paga ao sócio pelo trabalho que exerce na empresa — e é obrigatório sempre que o sócio atua na operação. O valor mínimo recomendado pela Contajá é equivalente ao salário mínimo nacional. Não definir o pró-labore ou zerá-lo expõe a empresa a questionamentos da Receita Federal e interrompe o tempo de contribuição do INSS do sócio. Por outro lado, um pró-labore alto demais aumenta desnecessariamente a base de cálculo do Imposto de Renda e do INSS. A estratégia correta é equilibrar o pró-labore com a distribuição de lucros — que é isenta de IR quando bem apurada — para reduzir a carga tributária do sócio de forma legal. Esse equilíbrio também influencia o Fator R: empresas de serviços no Simples Nacional que mantêm a folha em pelo menos 28% do faturamento podem migrar do Anexo V para o Anexo III, com alíquotas significativamente menores.\n\nNeste episódio do Me Conta Já!, Ana conversa com Daniel, Gestor de Departamento Pessoal da Contajá, sobre tudo o que o empreendedor precisa saber para definir o pró-labore de forma estratégica. Os temas abordados:\n\n- O que é pró-labore e por que ele é obrigatório para sócios que atuam na empresa\n- Qual é o valor mínimo exigido por lei\n- O que acontece se o pró-labore for zerado ou não definido\n- Por que um pró-labore alto demais também é um problema\n- Como o pró-labore impacta o IR e o INSS do sócio\n- Diferença entre pró-labore e distribuição de lucros — e como equilibrar os dois\n- Como esse equilíbrio pode reduzir a carga tributária do sócio\n- A relação entre pró-labore e Fator R no Simples Nacional\n- Quando o sócio não é obrigado a retirar pró-labore\n\n—-\nA Contajá é uma contabilidade online com 10 anos de mercado, mais de 20 mil clientes e RA1000 no Reclame Aqui. A Contajá oferece atendimento consultivo desde o onboarding — incluindo a definição estratégica do pró-labore, análise do Fator R e orientação sobre distribuição de lucros, sem cobranças extras.\n\n🎁 Ganhe 1 mensalidade grátis:\nhttps://contaja.com.br/lp/youtube/?ref=youtube_organic_descricao_podcast-pro-labore&utm_source=youtube&utm_medium=organic&utm_campaign=descricao&utm_content=podcast-pro-labore \n\n—-\nCapítulos:\n0:00 — Introdução\n0:37 — O que é pró-labore\n1:20 — Qual o valor ideal do pró-labore?\n3:44 — Como a isenção de IR para até R$5 mil impacta o pró-labore?\n5:06 — Pró-labore x distribuição de lucros: o equilíbrio que pesa no imposto\n7:40 — Pró-labore e Fator R: a estratégia legal para pagar menos imposto\n9:33 — Perguntas e respostas\n10:54 — Encerramento + MENSALIDADE GRÁTIS\n\n—-\nMe Conta Já! é o podcast da Contajá — feito para empresários que querem entender mais sobre contabilidade, gestão e tudo que impacta o dia a dia do negócio. Novos episódios toda semana.\n\nSobre a Contajá:\nA Contajá é uma empresa de contabilidade online com 10 anos de mercado, mais de 20 mil clientes ativos e RA1000 no Reclame Aqui. Atuamos com tecnologia, mais de 200 especialistas e 70+ robôs de automação para oferecer contabilidade eficiente, segura e acessível para empresas de todo o Brasil.\n\n🌐 Saiba mais sobre a Contajá:\nhttps://contaja.com.br/?utm_source=youtube&utm_medium=organic&utm_campaign=descricao&utm_content=pro-labore \n\n#PróLabore #DistribuiçãoDeLucros #FatorR #SimplesNacional #ImpostosParaEmpreendedores #PlanejamentoTributário #ContabilidadeOnline #Contajá #MeContaJá #PodcastContabilidade #EmpreendedorBrasileiro #CNPJ #INSS #ImpostoDeRenda #DicasParaEmpreendedores",
+  "publicado_em": "20260716",
+  "categorias": [
+   "Education"
+  ]
+ },
+ "ioTpp96wU8E": {
+  "id": "ioTpp96wU8E",
+  "trilhas": [
+   "trib-negocios"
+  ],
+  "lote": null,
+  "assunto": "Tributario",
+  "arquivo": "ioTpp96wU8E - Fórmula do MEI - Público Alvo - Podcast do Mei #3.mp3",
+  "pasta": "Tributario — Negocios, MEI e pro-labore",
+  "titulo": "Público Alvo - Podcast do Mei #3",
+  "artista": "Fórmula do MEI",
+  "duracao_ms": 860000,
+  "capa": "https://i.ytimg.com/vi/ioTpp96wU8E/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Tributario — Negocios, MEI e pro-labore/ioTpp96wU8E - Fórmula do MEI - Público Alvo - Podcast do Mei #3.mp3",
+   "existe": true,
+   "bytes": 20633517,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/ioTpp96wU8E.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/ioTpp96wU8E.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/ioTpp96wU8E.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=ioTpp96wU8E",
+  "canal": "Fórmula do MEI",
+  "canal_url": "https://www.youtube.com/channel/UC16gxHfCfU7Xio8Rrl6oqoA",
+  "descricao": "Se você tentar agradar a todos, você não vai conseguir agradar ninguém. Se você tentar vender pra todos, pode ser que não venda pra ninguém!\n\nEntenda quão importante é definir um público-alvo na sua jornada como MEI para alcançar sucesso em vendas de forma mais assertiva.\n\n• Acompanhe-nos nas redes sociais!\n\n» Facebook:\nhttps://www.facebook.com/formuladomei/\n\n» Instagram:\nhttps://www.instagram.com/formuladomei/\n\n» Blog - Fórmula do MEI:\nhttp://formuladomei.paginas.site/BLOG-formula-do-mei",
+  "publicado_em": "20200708",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "7lJwhX4tdlA": {
+  "id": "7lJwhX4tdlA",
+  "trilhas": [
+   "emp-vendas-shopee"
+  ],
+  "lote": null,
+  "assunto": "Empreendedorismo",
+  "arquivo": "7lJwhX4tdlA - Thiago Sarraf - Especialista em E-commerce - #PodCast - Venda+Cast - Ep06 - O que Esperar da Shopee no Br.mp3",
+  "pasta": "Empreendedorismo — Vendas e Shopee",
+  "titulo": "#PodCast - Venda+Cast - Ep06 - O que Esperar da Shopee no Brasil? Vale a pena entrar no Shopee?",
+  "artista": "Thiago Sarraf - Especialista em E-commerce",
+  "duracao_ms": 979000,
+  "capa": "https://i.ytimg.com/vi/7lJwhX4tdlA/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Empreendedorismo — Vendas e Shopee/7lJwhX4tdlA - Thiago Sarraf - Especialista em E-commerce - #PodCast - Venda+Cast - Ep06 - O que Esperar da Shopee no Br.mp3",
+   "existe": true,
+   "bytes": 23502573,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/7lJwhX4tdlA.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/7lJwhX4tdlA.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/7lJwhX4tdlA.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=7lJwhX4tdlA",
+  "canal": "Thiago Sarraf - Especialista em E-commerce",
+  "canal_url": "https://www.youtube.com/channel/UC8MJPNIe4Zp90IJ_seXT4fw",
+  "descricao": "O que esperar da Shopee no Brasil? Vale a pena entrar no Shopee?\n\nPois é! Sempre me fazem essa Pergunta! E sempre respondo com ponderação, tem que avaliar como qualquer outro canal de venda. Como sempre oriento meus clientes e Alunos, faça as contas, estude o posicionamento neste canal e teste!\n\nAqui trouxe alguns fatos e opiniões que valem a pena ouvir.\n\nBora dar aquela moral?\n\nhttps://www.ecommercebrasil.com.br/noticias/shopee-cresce-sellers-locais/\n\nLink dos Materiais - https://materiais.doutorecommerce.com.br/todos-os-materiais\n\n#shopee #marketplace #shopeebrasil\n\n=================================\n✅ POR QUE ESCOLHER A CONSULTORIA DR. E-COMMERCE?\n\nCom vivência em operações de e-commerce em todo o Brasil, nós da Dr e-commerce, apontamos os caminhos e oferecemos todo o suporte necessário para que seu negócio possa crescer e se destacar no mercado.\n=================================\n\n✅  Acesse MentoriaFit  🛒 Quer Deixar o seu E-COMMERCE em forma?👇🏼\n💰 👉🏼 https://bit.ly/drecommerce-mentoriafit\n\n💻 O QUE É O MENTORIAFIT?\nMentoriaFit é um curso totalmente diferente dos demais e de tudo que já viu nesse setor, pois nele você vai aprender na prática, com o maior especialista de e-commerce do País! \nTodas aulas gravadas são as principais mentorias/consultorias, e você vai poder acompanhar a evolução do e-commerce e entender como agir desde o planejamento, gestão, otimização e escala!\n\n=================================\n\n✅  Veja os materiais utilizados por +25mil 🛒 E-commerce de sucesso do País👇🏼\n💰 👉🏼 https://bit.ly/drecommerce-materiais\n\n\n🛒 PRECIFICAÇÃO E-COMMERCE\nSaiba como precificar do jeito certo o seu produto na loja ou no marketplace. Entenda como funciona a precificação que já ajudou +de 700 lojistas de sucesso\n\n🛒 COMPARATIVO PLATAFORMAS\nConfira o melhor e mais completo Comparativo de Plataformas do Mercado de E-commerce. \n\n🛒 COMPARATIVO PLATAFORMAS E-COMMERCE  TOPS\nComparativo das Plataformas Tops do Mercado de E-commerce. \n\n🛒 CALENDÁRIO E-COMMERCE\nO mais completo com dicas reais e que funcionam nos clientes da Consultoria de E-commerce.\n\n🛒 GUIA SEO E-COMMERCE\nEntenda a estratégia por trás do posicionamento de todos os e-commerces de sucesso que já passaram pela minha consultoria\n\n🛒 LISTA MARKETPLACES PARA ANUNCIAR NO E-COMMERCE\nConfira a lista dos Principais MarketPlaces do E-commerce. Links para cadastro, valor de comissão e mais.\n\n=================================\n\n📲 INSTAGRAM: 👉🏼 https://www.instagram.com/thiagosarraf\n💻 Site: https://bit.ly/site-doutorecommerce\n📧 Email: 👉🏼 contato@thiagosarraf.com.br\n\n=================================\n\n💻 Inscrever-se no canal: 👉🏼 https://bit.ly/youtube-Thiago-Sarraf\n\n#ecommerce #marketplace #lojavirtual",
+  "publicado_em": "20220304",
+  "categorias": [
+   "Education"
+  ]
+ },
+ "B-yK-6oCriQ": {
+  "id": "B-yK-6oCriQ",
+  "trilhas": [
+   "emp-vendas-shopee"
+  ],
+  "lote": null,
+  "assunto": "Empreendedorismo",
+  "arquivo": "B-yK-6oCriQ - Gêmeos Investem Podcast - VENDER NA SHOPEE E MERCADO LIVRE VALE A PENA!.mp3",
+  "pasta": "Empreendedorismo — Vendas e Shopee",
+  "titulo": "VENDER NA SHOPEE E MERCADO LIVRE VALE A PENA?!",
+  "artista": "Gêmeos Investem Podcast",
+  "duracao_ms": 1091000,
+  "capa": "https://i.ytimg.com/vi/B-yK-6oCriQ/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Empreendedorismo — Vendas e Shopee/B-yK-6oCriQ - Gêmeos Investem Podcast - VENDER NA SHOPEE E MERCADO LIVRE VALE A PENA!.mp3",
+   "existe": true,
+   "bytes": 26180397,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/B-yK-6oCriQ.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/B-yK-6oCriQ.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/B-yK-6oCriQ.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=B-yK-6oCriQ",
+  "canal": "Gêmeos Investem Podcast",
+  "canal_url": "https://www.youtube.com/channel/UC6NgVjfmatbvRuTqWZoegqw",
+  "descricao": "Comece a investir na Quantfury, e ganhe até US$250 em Bitcoin - https://quantfury.com/gemeos/\n\nBaixe o DinAi de GRAÇA - https://onelink.to/dngsab\n\nEsse corte foi retirado do último podcast do ano. Normalmente ele sai todas as terças feiras as 19:00.\n\nLink do Podcast Completo:\nhttps://youtube.com/live/opd6gVw-cts",
+  "publicado_em": "20260105",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "1M5UgO7-ets": {
+  "id": "1M5UgO7-ets",
+  "trilhas": [
+   "emp-vendas-shopee"
+  ],
+  "lote": null,
+  "assunto": "Empreendedorismo",
+  "arquivo": "1M5UgO7-ets - 3 Cliques - PODSHIPPING A VERDADE POR TRÁS DO SUCESSO NA SHOPEE GUILHERM.mp3",
+  "pasta": "Empreendedorismo — Vendas e Shopee",
+  "titulo": "PODSHIPPING | A VERDADE POR TRÁS DO SUCESSO NA SHOPEE | GUILHERME CIRILO #EP001",
+  "artista": "3 Cliques",
+  "duracao_ms": 707000,
+  "capa": "https://i.ytimg.com/vi/1M5UgO7-ets/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Empreendedorismo — Vendas e Shopee/1M5UgO7-ets - 3 Cliques - PODSHIPPING A VERDADE POR TRÁS DO SUCESSO NA SHOPEE GUILHERM.mp3",
+   "existe": true,
+   "bytes": 16963821,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/1M5UgO7-ets.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/1M5UgO7-ets.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/1M5UgO7-ets.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=1M5UgO7-ets",
+  "canal": "3 Cliques",
+  "canal_url": "https://www.youtube.com/channel/UC3tVJ1d-slhYPnYO3RQRvBQ",
+  "descricao": "A verdade por trás do sucesso na Shopee pode surpreender muita gente.\nNo episódio de hoje do PodShipping, Carlos Trigo recebe Guilherme Cirilo, um dos maiores vendedores da Shopee no Brasil, abre o jogo sobre sua trajetória, seus desafios e o caminho real para construir um negócio de milhões no e-commerce.\n\nDo call center ao empreendedorismo digital.\nDe uma tarde detido ao comando de operações que movimentam mais de R$ 24 milhões por ano.\nDa vida instável a um dos nomes mais respeitados em marketplace, social commerce e construção de marca.\n\nNeste episódio, você vai entender:\n✔️ Como o Cirilo saiu do zero absoluto para se tornar referência na Shopee\n✔️ Por que o início difícil moldou sua mentalidade e disciplina\n✔️ O papel da família, da consistência e da ambição na jornada\n✔️ Como ele estrutura suas operações, suas equipes e seus produtos\n✔️ A visão real sobre marketplace, cursos, mentoria e educação empreendedora\n✔️ E o que realmente separa quem cresce no e-commerce de quem fica pelo caminho\n\nÉ um episódio profundo, honesto e cheio de aprendizados práticos para quem quer viver de vendas online, seja Shopee, Mercado Livre ou loja própria.\n\nASSISTA AGORA e descubra a verdade por trás do sucesso que muita gente vê, mas poucos entendem.\n\nCONHEÇA A 3 CLIQUES — O ecossistema completo para quem quer dominar o dropshipping: https://3cliques.net/\n\nNossas Operações:\n\nDropshipping Nacional: https://3cliques.net/seu-armazem-drop/\n\nDropshipping Internacional: https://3cliques.net/dropshipping-internacional-2/\n\nDropshipping Híbrido: https://3cliques.net/dropshipping-hibrido-2/\n\nDropshipping Global: https://3cliques.net/dropshipping-global-lp/\n\nFaça parte da UNI3Cliques — nossa comunidade exclusiva de dropshippers: https://uni3cliques.com.br/\n\nInstagram: https://www.instagram.com/3cliquesdrop/\n @3cliquesdrop\nWhatsApp: https://api.whatsapp.com/send?phone=5511912521933\n\n📌 Inscreva-se no canal, ative o sininho e não perca nenhum episódio da nova temporada do PodShipping!\n\n#3Cliques #PodShipping #Dropshipping #Ecommerce #Empreendedorismo #MentalidadeEmpreendedora #NegóciosDigitais #marketingdigital #shopee",
+  "publicado_em": "20251120",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "9s_AjDNs7ME": {
+  "id": "9s_AjDNs7ME",
+  "trilhas": [
+   "emp-vendas-shopee"
+  ],
+  "lote": null,
+  "assunto": "Empreendedorismo",
+  "arquivo": "9s_AjDNs7ME - Tainara Rita - 5 Dicas de Como FATUREI Meus PRIMEIROS 10 MIL NA SHOPEE Come.mp3",
+  "pasta": "Empreendedorismo — Vendas e Shopee",
+  "titulo": "5 Dicas de Como FATUREI Meus PRIMEIROS 10 MIL NA SHOPEE /Começando do ZERO",
+  "artista": "Tainara Rita",
+  "duracao_ms": 969000,
+  "capa": "https://i.ytimg.com/vi/9s_AjDNs7ME/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Empreendedorismo — Vendas e Shopee/9s_AjDNs7ME - Tainara Rita - 5 Dicas de Como FATUREI Meus PRIMEIROS 10 MIL NA SHOPEE Come.mp3",
+   "existe": true,
+   "bytes": 23256621,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/9s_AjDNs7ME.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/9s_AjDNs7ME.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/9s_AjDNs7ME.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=9s_AjDNs7ME",
+  "canal": "Tainara Rita",
+  "canal_url": "https://www.youtube.com/channel/UCp9K_JuhXH-KGtxmS20KL5Q",
+  "descricao": "🛑 Curso que eu fiz pra bater os meus primeiros 10 Mil reais 👇🏾https://pay.kiwify.com.br/0260gem?afid=TjU25JBW\n\n🛑Aqui estão os links de cada equipamento que eu uso (comprei no Mercado Livre):\n\n📦 Impressora térmica👉  https://mercadolivre.com/sec/18j2LkM\n \n🧻 Etiqueta térmica 👉https://mercadolivre.com/sec/2bUMHHV\n\n📮 Sacos de envio rosa👉  https://mercadolivre.com/sec/1JkNLPS\n\n5 dicas Maravilhosa que eu usei no meu ecommerce pra fazer os meus primeiros 10 mil reais em vendas na shopee \n\n💬 Deixa nos comentários qual desses você já tem ou quer comprar!  \n\n🔔 Se inscreve no canal pra acompanhar minha rotina de vendas e aprender a vender todos os dias na Shopee!  \n👍 Curte o vídeo e compartilha com quem tá começando agora.\n\n#Shopee #VendasOnline #Empreendedorismo #MercadoLivreAfiliado #EquipamentosShopee #ComoVenderNaShopee #DicasDeVendas #LojaOnline #ShopeeBrasil",
+  "publicado_em": "20251009",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "fSmGvYy3sS0": {
+  "id": "fSmGvYy3sS0",
+  "trilhas": [
+   "emp-loja-online"
+  ],
+  "lote": null,
+  "assunto": "Empreendedorismo",
+  "arquivo": "fSmGvYy3sS0 - LVTALKS Letícia Vaz - como eu começaria a minha loja online em 2026.mp3",
+  "pasta": "Empreendedorismo — Loja online e operacao",
+  "titulo": "como eu começaria a minha loja online em 2026",
+  "artista": "LVTALKS | Letícia Vaz",
+  "duracao_ms": 1618000,
+  "capa": "https://i.ytimg.com/vi/fSmGvYy3sS0/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Empreendedorismo — Loja online e operacao/fSmGvYy3sS0 - LVTALKS Letícia Vaz - como eu começaria a minha loja online em 2026.mp3",
+   "existe": true,
+   "bytes": 38832813,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/fSmGvYy3sS0.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/fSmGvYy3sS0.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/fSmGvYy3sS0.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=fSmGvYy3sS0",
+  "canal": "LVTALKS | Letícia Vaz",
+  "canal_url": "https://www.youtube.com/channel/UC9Qw4Kan0Gfux_fSGgHxTmQ",
+  "descricao": "oie! eu sou a Letícia Vaz, dona da LV Store, criadora do Método LV e empreendo desde os 18 anos. nesse canal eu compartilho com vocês tudo sobre o mundo do empreendedorismo, me baseando principalmente na minha experência ao longo de todos os anos atuando no ramo: redes sociais, atendimento, gestão, como melhorar a experiência do seu cliente, como conquistá-lo e fidelizá-lo, e por aí vai. seja bem vindo e bem vinda!\n\nacesse meus cursos https://www.linkcommerce.app/\n\n- me siga no Instagram: @leticiavaz \n\n- as roupas mais lindas do mundo: www.lvstore.com.br",
+  "publicado_em": "20251015",
+  "categorias": [
+   "Education"
+  ]
+ },
+ "m2yKUKSsmac": {
+  "id": "m2yKUKSsmac",
+  "trilhas": [
+   "emp-loja-online"
+  ],
+  "lote": null,
+  "assunto": "Empreendedorismo",
+  "arquivo": "m2yKUKSsmac - O Final de Uma Grande Ideia - TERCEIRO EPISÓDIO entrevista com o empreendedor VIRGILIO - T.mp3",
+  "pasta": "Empreendedorismo — Loja online e operacao",
+  "titulo": "TERCEIRO EPISÓDIO entrevista com o empreendedor VIRGILIO - TIO MELANCIA",
+  "artista": "O Final de Uma Grande Ideia",
+  "duracao_ms": 1866000,
+  "capa": "https://i.ytimg.com/vi/m2yKUKSsmac/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Empreendedorismo — Loja online e operacao/m2yKUKSsmac - O Final de Uma Grande Ideia - TERCEIRO EPISÓDIO entrevista com o empreendedor VIRGILIO - T.mp3",
+   "existe": true,
+   "bytes": 44774253,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/m2yKUKSsmac.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/m2yKUKSsmac.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/m2yKUKSsmac.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=m2yKUKSsmac",
+  "canal": "O Final de Uma Grande Ideia",
+  "canal_url": "https://www.youtube.com/channel/UC2wYPDbyI60SD1OGfDx-K0g",
+  "descricao": "Segundo episódio do programa O Final de Uma Grande Ideia, apresentado pelo André Cruz, entrevistando o empreendedor VIRGILIO - TIO MELANCIA que compartilhou a sua história e impactou à todos com suas dicas para empreender.\n\nUm bate papo sobre os desafios de montar um negócio e desenvolver novas habilidades.\n\nAgradecemos ao TIO MELANCIA por compartilhar a sua história para ajudar à todos que queiram se jogar no empreendedorismo.\n\nFique a vontade para CURTIR, COMENTAR e COMPARTILHAR.",
+  "publicado_em": "20230719",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "gwc-m_q1R5g": {
+  "id": "gwc-m_q1R5g",
+  "trilhas": [
+   "emp-loja-online"
+  ],
+  "lote": null,
+  "assunto": "Empreendedorismo",
+  "arquivo": "gwc-m_q1R5g - Paulo Vieira - Melhor Vendedor do Brasil ensina o segredo para VENDER MUITO.mp3",
+  "pasta": "Empreendedorismo — Loja online e operacao",
+  "titulo": "Melhor Vendedor do Brasil ensina o segredo para VENDER MUITO (ALFREDO SOARES) | PVCAST",
+  "artista": "Paulo Vieira",
+  "duracao_ms": 1128000,
+  "capa": "https://i.ytimg.com/vi/gwc-m_q1R5g/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Empreendedorismo — Loja online e operacao/gwc-m_q1R5g - Paulo Vieira - Melhor Vendedor do Brasil ensina o segredo para VENDER MUITO.mp3",
+   "existe": true,
+   "bytes": 27075501,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/gwc-m_q1R5g.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/gwc-m_q1R5g.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/gwc-m_q1R5g.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=gwc-m_q1R5g",
+  "canal": "Paulo Vieira",
+  "canal_url": "https://www.youtube.com/channel/UCrXwk3lBrIw36KOsxUcon0g",
+  "descricao": "★ Seja um aluno do Método CIS: https://febra.site/consultor-yt\n\nUm dos melhores vendedores do Brasil (Alfredo Soares) ensina diversas dicas e práticas para vender muito e conquistar clientes.\n\n★ Viva sua Real Identidade: https://febra.site/consultor-vivayt\n\n▼ ME ACOMPANHE NAS REDES ▼\n★ YouTube:  https://www.youtube.com/pauloipv/\n★ Spotify: https://febra.site/spotify-pv\n★ Instagram: https://www.instagram.com/paulovcoach/\n★ Facebook: https://www.facebook.com/paulovieiracoach/ \n★ Telegram: https://febra.site/telegram-paulo-vieira\n\n\n#PauloVieira #empreendedorismo #vendas",
+  "publicado_em": "20240310",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "KTpKUstuX2w": {
+  "id": "KTpKUstuX2w",
+  "trilhas": [
+   "emp-loja-online"
+  ],
+  "lote": null,
+  "assunto": "Empreendedorismo",
+  "arquivo": "KTpKUstuX2w - Joel Jota - COMECE Seu Negócio na Internet Desse Jeito (JOEL JOTA) JOTA .mp3",
+  "pasta": "Empreendedorismo — Loja online e operacao",
+  "titulo": "COMECE Seu Negócio na Internet Desse Jeito (JOEL JOTA) | JOTA JOTA PODCAST #279",
+  "artista": "Joel Jota",
+  "duracao_ms": 967000,
+  "capa": "https://i.ytimg.com/vi/KTpKUstuX2w/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Empreendedorismo — Loja online e operacao/KTpKUstuX2w - Joel Jota - COMECE Seu Negócio na Internet Desse Jeito (JOEL JOTA) JOTA .mp3",
+   "existe": true,
+   "bytes": 23216877,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/KTpKUstuX2w.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/KTpKUstuX2w.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/KTpKUstuX2w.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=KTpKUstuX2w",
+  "canal": "Joel Jota",
+  "canal_url": "https://www.youtube.com/channel/UCSICdgxW9BIvsHqmSLNU8hQ",
+  "descricao": "Crie o seu site com o Horizons da Hostinger: 🔗 https://bit.ly/hostinger-jotajota\n\nUse o cupom JOELJOTA e garanta o desconto.\n\n\n\nEssa é a pergunta que mais aparece: como criar um negócio do zero, sem fama, sem contato, sem estrutura?\n\nNeste vídeo eu respondo com um mapa completo. Quatro perguntas que você precisa responder antes de qualquer coisa, e quatro passos práticos para colocar o negócio no ar, gerar caixa e crescer com consistência.\n\nVocê vai ver como estruturar sua oferta, como usar as redes sociais para vender desde o primeiro dia, como criar páginas que trabalham por você enquanto o algoritmo muda, e como atrair clientes com tráfego orgânico e pago na ordem certa.\n\nTem quem espera o produto perfeito, a estrutura perfeita, o momento certo. Esse vídeo é a resposta para por que essa espera é uma armadilha.\n\n🔔 Inscreva-se no canal e ative as notificações para não perder os próximos episódios.\n\n🎙️ Host: Joel Jota\n🗣️ Episódio solo: Joel Jota\n📢 Anuncie sua marca no Jota Jota Podcast: comercial@joeljota.com\n\n\n📲 Siga-nos:\nInstagram: @joeljota\nInstagram: @jotajotapodcast\nSpotify: Jota Jota Podcast\n\n\n🕒 Capítulos do Episódio\n\n00:00 - Intro\n01:30 - As 4 perguntas que você deve responder antes de começar\n03:09 - Passo 1: Como transformar sua rede social em um canal de vendas\n05:25 - Passo 2: O fim do perfeccionismo (Lança e melhora no percurso)\n06:22 - Produto Próprio vs. Produto de Terceiros (Afiliados)\n07:28 - Passo 3: Por que construir em terreno próprio (Site e Páginas)\n09:50 - Como criar um site profissional sem saber programar \n10:16 - Tutorial prático: Usando o Horizons da Hostinger com IA \n11:18 - Cupom JOELJ: Desconto exclusivo para a audiência \n13:20 - Passo 4: O segredo da tração (Tráfego Orgânico vs. Pago) \n13:55 - A regra de ouro do tráfego pago: Nunca impulsione o que não converte \n14:28 - Resumo do Mapa: O que separa quem tem sucesso de quem falha \n15:13 - Mensagem Final: Decisões definem destinos\n\n\n\n\n\n\n\n#joeljota #jotajotapodcast  #empreendedorismo    #marketingdigital  #redessociais #hostinger   #empreender #altaperformance",
+  "publicado_em": "20260526",
+  "categorias": [
+   "Education"
+  ]
+ },
+ "L9hyfmOG4RE": {
+  "id": "L9hyfmOG4RE",
+  "trilhas": [
+   "dia-rotina-organizacao"
+  ],
+  "lote": null,
+  "assunto": "Dia a dia",
+  "arquivo": "L9hyfmOG4RE - Motivadores de Sucesso - Como ter uma ROTINA PRODUTIVA e PARAR de PROCRASTINAR Eslen .mp3",
+  "pasta": "Dia a dia — Rotina e organizacao",
+  "titulo": "Como ter uma ROTINA PRODUTIVA e PARAR de PROCRASTINAR | Eslen Delanogare + Mateus Paderes",
+  "artista": "Motivadores de Sucesso",
+  "duracao_ms": 1440000,
+  "capa": "https://i.ytimg.com/vi/L9hyfmOG4RE/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Dia a dia — Rotina e organizacao/L9hyfmOG4RE - Motivadores de Sucesso - Como ter uma ROTINA PRODUTIVA e PARAR de PROCRASTINAR Eslen .mp3",
+   "existe": true,
+   "bytes": 34556589,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/L9hyfmOG4RE.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/L9hyfmOG4RE.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/L9hyfmOG4RE.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=L9hyfmOG4RE",
+  "canal": "Motivadores de Sucesso",
+  "canal_url": "https://www.youtube.com/channel/UCoD2g6eo2c4IAAB015AcnMg",
+  "descricao": "*CAPÍTULOS*\n\n00:00 Teaser\n00:23 - Montando uma rotina\n03:01 - Mapeamento e análise do tempo\n06:00 -  Estresse, descanso e produtividade\n09:05 - Tempo de foco e autoconhecimento\n11:09 - Rotina, saúde e ritmo corporal\n12:29 -  Propósito e rotina\n19:21 - Procrastinação e metas complexas\n\n------------------------------------------------------------------------------------\n➡️ ASSISTA PODCAST COMPLETO: https://www.youtube.com/watch?v=c-CEpOsvFjU\n\n------------------------------------------------------------------------------------\n #motivadoresdesucesso #psicologia #neurociencia #eslendelanogare #rotina #procrastinacao #produtividade",
+  "publicado_em": "20250422",
+  "categorias": [
+   "Education"
+  ]
+ },
+ "sNgdhGoBinY": {
+  "id": "sNgdhGoBinY",
+  "trilhas": [
+   "dia-rotina-organizacao"
+  ],
+  "lote": null,
+  "assunto": "Dia a dia",
+  "arquivo": "sNgdhGoBinY - Motivadores de Sucesso - Como Construir as BASES de uma ROTINA PRODUTIVA (Neurocienti.mp3",
+  "pasta": "Dia a dia — Rotina e organizacao",
+  "titulo": "Como Construir as BASES de uma ROTINA PRODUTIVA (Neurocientista ensina)",
+  "artista": "Motivadores de Sucesso",
+  "duracao_ms": 680000,
+  "capa": "https://i.ytimg.com/vi/sNgdhGoBinY/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Dia a dia — Rotina e organizacao/sNgdhGoBinY - Motivadores de Sucesso - Como Construir as BASES de uma ROTINA PRODUTIVA (Neurocienti.mp3",
+   "existe": true,
+   "bytes": 16326765,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/sNgdhGoBinY.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/sNgdhGoBinY.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/sNgdhGoBinY.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=sNgdhGoBinY",
+  "canal": "Motivadores de Sucesso",
+  "canal_url": "https://www.youtube.com/channel/UCoD2g6eo2c4IAAB015AcnMg",
+  "descricao": "*CAPÍTULOS*\n\n00:00 - Teaser\n00:20 - Como resolver a sua vida\n02:38 - Rotina e performance\n04:12 - A importância do diagnóstico\n07:17 - Jogue sabendo das regras\n\n----------------------------------------------------------------\nEp completo: https://www.youtube.com/watch?v=al1a4wDXKyc\n\nEsle Delanogare discute a importância de estabelecer uma rotina produtiva e saudável para melhorar a qualidade de vida e a saúde mental. \n\nEle enfatiza a necessidade de começar construindo uma base sólida, incluindo hábitos como dormir bem, fazer exercícios físicos e comer de forma saudável. \n\nAlém disso, o neurocientista discute a importância de entender e lidar com problemas emocionais e orgânicos, como a privação do sono e o sedentarismo, antes de buscar um diagnóstico psiquiátrico.\n\nCom uma abordagem franca e cientificamente fundamentada, Eslen dá dicas e insights valiosos para quem busca melhorar sua qualidade de vida e saúde mental.\n\n----------------------------------------------------------------\n#motivação #produtividade #eslendelanogare #motivadoresdesucesso",
+  "publicado_em": "20230327",
+  "categorias": [
+   "Science & Technology"
+  ]
+ },
+ "rfU9WW2d0Lc": {
+  "id": "rfU9WW2d0Lc",
+  "trilhas": [
+   "dia-rotina-organizacao"
+  ],
+  "lote": null,
+  "assunto": "Dia a dia",
+  "arquivo": "rfU9WW2d0Lc - Desfrutando a Vida - SE ORGANIZE EM SILÊNCIO 13 hábitos de ORGANIZAÇÃO que func.mp3",
+  "pasta": "Dia a dia — Rotina e organizacao",
+  "titulo": "SE ORGANIZE EM SILÊNCIO: 13 hábitos de ORGANIZAÇÃO que funcionam de verdade",
+  "artista": "Desfrutando a Vida",
+  "duracao_ms": 916000,
+  "capa": "https://i.ytimg.com/vi/rfU9WW2d0Lc/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Dia a dia — Rotina e organizacao/rfU9WW2d0Lc - Desfrutando a Vida - SE ORGANIZE EM SILÊNCIO 13 hábitos de ORGANIZAÇÃO que func.mp3",
+   "existe": true,
+   "bytes": 21979629,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/rfU9WW2d0Lc.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/rfU9WW2d0Lc.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/rfU9WW2d0Lc.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=rfU9WW2d0Lc",
+  "canal": "Desfrutando a Vida",
+  "canal_url": "https://www.youtube.com/channel/UC-bvuG8yEG1SEPYLzABkvlA",
+  "descricao": "Oie! Se você gosta do meu conteúdo por aqui, você pode gostar também do conteúdo que eu posto lá no Instagram: https://www.instagram.com/clara.fidencio\n\n👉 Transforme sua rotina com os meus eBooks:\n 📲 Detox Digital: Redescobrindo o equilíbrio entre o online e o offline: https://go.hotmart.com/O100050591F?dp=1\n📘 Vida Leve: Um guia completo para descobrir o essencial: https://go.hotmart.com/F97020188X\n🍴 Cardápio da Semana: Receitas práticas para uma alimentação saudável, econômica e saborosa: https://go.hotmart.com/V97406560A?dp=1\n\n👉 Livros que eu indico: \nHábitos Atômicos: https://amzn.to/3CiAdfq\nEssencialismo - A disciplinada busca por menos: https://amzn.to/3WFWDzo\nMindset - a nova psicologia do sucesso: https://amzn.to/3WYpIWo",
+  "publicado_em": "20251030",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "v36ugYYYzh0": {
+  "id": "v36ugYYYzh0",
+  "trilhas": [
+   "dia-rotina-organizacao"
+  ],
+  "lote": null,
+  "assunto": "Dia a dia",
+  "arquivo": "v36ugYYYzh0 - nicolecarolinn - PARE DE SER PREGUIÇOSA!! Hábitos que me fizeram parar de me .mp3",
+  "pasta": "Dia a dia — Rotina e organizacao",
+  "titulo": "PARE DE SER PREGUIÇOSA!! Hábitos que me fizeram parar de me sentir *cansada e cumprir minhas *metas",
+  "artista": "nicolecarolinn",
+  "duracao_ms": 826000,
+  "capa": "https://i.ytimg.com/vi/v36ugYYYzh0/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Dia a dia — Rotina e organizacao/v36ugYYYzh0 - nicolecarolinn - PARE DE SER PREGUIÇOSA!! Hábitos que me fizeram parar de me .mp3",
+   "existe": true,
+   "bytes": 19829421,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/v36ugYYYzh0.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/v36ugYYYzh0.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/v36ugYYYzh0.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=v36ugYYYzh0",
+  "canal": "nicolecarolinn",
+  "canal_url": "https://www.youtube.com/channel/UCiYSlW_ZoKwqdcpuT-EfShA",
+  "descricao": "HÁBITOS QUE ME FIZERAM PARAR DE ME SENTIR SEMPRE CANSADA E TER MAIS ENERGIA! ⚡\n\n✨ Me acompanhe também:\n📸 Instagram: www.instagram.com/nicolecarolinn\n🎥 TikTok: www.tiktok.com/@nicolecarolinn\n\nSe eu soubesse dessas dicas antes, teria parado de me sentir exausta o tempo todo! 😵‍💫 Hoje vou compartilhar hábitos que realmente me ajudaram a sair da preguiça, ter mais disposição e finalmente parar de me sabotar. Desde ajustes simples na rotina até mudanças que fizeram TODA a diferença! Se você também quer mais energia no dia a dia, já deixa o like, se inscreve no canal e ativa o sininho para não perder nada! ⚡✨\n\nAgora me conta nos comentários: qual hábito te ajudou a ter mais disposição? Quero saber! 💬💕",
+  "publicado_em": "20250325",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "PzUZsoyMXuY": {
+  "id": "PzUZsoyMXuY",
+  "trilhas": [
+   "dia-rotina-organizacao"
+  ],
+  "lote": null,
+  "assunto": "Dia a dia",
+  "arquivo": "PzUZsoyMXuY - Gabriela Affonso - Gestão de tempo e planejamento.mp3",
+  "pasta": "Dia a dia — Rotina e organizacao",
+  "titulo": "Gestão de tempo e planejamento",
+  "artista": "Gabriela Affonso",
+  "duracao_ms": 810000,
+  "capa": "https://i.ytimg.com/vi/PzUZsoyMXuY/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Dia a dia — Rotina e organizacao/PzUZsoyMXuY - Gabriela Affonso - Gestão de tempo e planejamento.mp3",
+   "existe": true,
+   "bytes": 19437165,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/PzUZsoyMXuY.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/PzUZsoyMXuY.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/PzUZsoyMXuY.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=PzUZsoyMXuY",
+  "canal": "Gabriela Affonso",
+  "canal_url": "https://www.youtube.com/channel/UCH_3DXGZhDqhk4-oUVKXfWw",
+  "descricao": "Para ser mais eficiente primeiramente você precisa saber gerenciar melhor seu tempo.\nVeja nesse vídeo 4 passos importantes para fazer isso e alguns dicas práticas!\n\nLinks Importantes 👇🏻 \n\nSe você é psicólogo, inscreva-se para meu curso de TCC teórico-prático: \n📚 https://hotm.io/gabi-inscreva-se \n\n🤍 Me siga nas redes sociais ↴ \nInstagram ☛ https://www.instagram.com/psigabrielaaffonso\nFacebook ☛ https://www.facebook.com/psigabrielaaffonso \nTiktok ☛ https://www.tiktok.com/@psigabrielaaffonso \nSpotify ☛ https://open.spotify.com/show/0pujhpcPMMCfwyPRfcvoI6\nYoutube ☛ https://www.youtube.com/@psigabrielaaffonso \n\nSe quiser marcar uma consulta comigo ou com minha equipe basta entrar em contato:\n👩🏻‍💻 https://hotm.io/quero-marcar-uma-consulta\n\nBeijo no coração, \n\nGabriela Affonso \nPsicóloga e Mestre pela USP\nTerapeuta Cognitivo-Comportamental certificada pela FBTC\n\n#psicologia #terapiacognitivacomportamental #PBE #gabrielaaffonso #gestaodetempo #planejamento #gerenciartempo",
+  "publicado_em": "20201105",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "2mLUahgS3Ds": {
+  "id": "2mLUahgS3Ds",
+  "trilhas": [
+   "dia-tempo-mentalidade"
+  ],
+  "lote": null,
+  "assunto": "Dia a dia",
+  "arquivo": "2mLUahgS3Ds - Cortes do Lutz [OFICIAL] - PSICÓLOGO PARE DE DESPERDIÇAR TEMPO Lutz Podcast.mp3",
+  "pasta": "Dia a dia — Tempo, foco e dinheiro",
+  "titulo": "PSICÓLOGO: PARE DE DESPERDIÇAR TEMPO | Lutz Podcast",
+  "artista": "Cortes do Lutz [OFICIAL]",
+  "duracao_ms": 561000,
+  "capa": "https://i.ytimg.com/vi/2mLUahgS3Ds/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Dia a dia — Tempo, foco e dinheiro/2mLUahgS3Ds - Cortes do Lutz [OFICIAL] - PSICÓLOGO PARE DE DESPERDIÇAR TEMPO Lutz Podcast.mp3",
+   "existe": true,
+   "bytes": 13464045,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/2mLUahgS3Ds.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/2mLUahgS3Ds.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/2mLUahgS3Ds.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=2mLUahgS3Ds",
+  "canal": "Cortes do Lutz [OFICIAL]",
+  "canal_url": "https://www.youtube.com/channel/UCsT0wC58qKr2cFhHTaPD0hQ",
+  "descricao": "Assista ao episódio completo:\nhttps://www.youtube.com/live/xDS-bAlE2Ho?si=zZheP2Elc5q913V6\nJulio Lobo: Psicologia e Sobrevivencialismo | Lutz Podcast #205\n\nINSIDER: \nhttps://www.insiderstore.com.br/LutzPodcast e use o cupom LUTZ12 para 12% de desconto em todo site\n\nREDES SOCIAIS:\nInsta do Julio: https://www.instagram.com/juliolobosv\nInsta do Lutz: https://instagram.com/lutzlobo\nInsta do Podcast: https://instagram.com/lutzpodcast\n\nPUBLICIDADE:\nEntre em contato: comercial@lutzpodcast.com",
+  "publicado_em": "20231214",
+  "categorias": [
+   "Entertainment"
+  ]
+ },
+ "bJ2gMq-HzZY": {
+  "id": "bJ2gMq-HzZY",
+  "trilhas": [
+   "dia-tempo-mentalidade"
+  ],
+  "lote": null,
+  "assunto": "Dia a dia",
+  "arquivo": "bJ2gMq-HzZY - Cortes do MHM - a DICA INFÁLIVEL para GERENCIAR O SEU TEMPO (com Paulo Muzy).mp3",
+  "pasta": "Dia a dia — Tempo, foco e dinheiro",
+  "titulo": "a DICA INFÁLIVEL para GERENCIAR O  SEU TEMPO (com Paulo Muzy) | PODCAST do MHM",
+  "artista": "Cortes do MHM",
+  "duracao_ms": 423000,
+  "capa": "https://i.ytimg.com/vi/bJ2gMq-HzZY/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Dia a dia — Tempo, foco e dinheiro/bJ2gMq-HzZY - Cortes do MHM - a DICA INFÁLIVEL para GERENCIAR O SEU TEMPO (com Paulo Muzy).mp3",
+   "existe": true,
+   "bytes": 10159533,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/bJ2gMq-HzZY.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/bJ2gMq-HzZY.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/bJ2gMq-HzZY.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=bJ2gMq-HzZY",
+  "canal": "Cortes do MHM",
+  "canal_url": "https://www.youtube.com/channel/UCk8qmHg9H2P6V5EpsiTmlzw",
+  "descricao": "Gerenciar o próprio tempo pode parecer um desafio, mas com metas e prioridades bem planejadas isso pode se tornar muito mais fácil. \n\nNo corte do PODCAST DO MHM de hoje, o médico Paulo Muzy explica como você pode melhorar o gerenciamento do seu tempo sem calcular todas as atividades do dia, e sim aproveitar cada momento com qualidade.\n\n🎥 Assista o EPISÓDIO COMPLETO com o Paulo Muzy aqui: https://youtu.be/c8hMYtcZoQk\n\n⭐ Encontre os perfis do MHM em https://manualdohomemmoderno.ee\n⭐ Se inscreva nos canais do MHM: @ManualdoHomemModerno  e @PodcastdoMHM \n\n🚀 ANTES DE IR EMBORA, não esqueça de: 🚀\n\n● Clicar em GOSTEI! \n● Mandar aquele salve nos COMENTÁRIOS\n● COMPARTILHAR este vídeo com alguém que precisa!",
+  "publicado_em": "20220315",
+  "categorias": [
+   "People & Blogs"
+  ]
+ },
+ "f9lGKKj-My8": {
+  "id": "f9lGKKj-My8",
+  "trilhas": [
+   "dia-tempo-mentalidade"
+  ],
+  "lote": null,
+  "assunto": "Dia a dia",
+  "arquivo": "f9lGKKj-My8 - Holiste Psiquiatria - ORGANIZAÇÃO X PRODUTIVIDADE DO TRABALHO.mp3",
+  "pasta": "Dia a dia — Tempo, foco e dinheiro",
+  "titulo": "ORGANIZAÇÃO X PRODUTIVIDADE DO TRABALHO",
+  "artista": "Holiste Psiquiatria",
+  "duracao_ms": 1583000,
+  "capa": "https://i.ytimg.com/vi/f9lGKKj-My8/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Dia a dia — Tempo, foco e dinheiro/f9lGKKj-My8 - Holiste Psiquiatria - ORGANIZAÇÃO X PRODUTIVIDADE DO TRABALHO.mp3",
+   "existe": true,
+   "bytes": 37987821,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/f9lGKKj-My8.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/f9lGKKj-My8.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/f9lGKKj-My8.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=f9lGKKj-My8",
+  "canal": "Holiste Psiquiatria",
+  "canal_url": "https://www.youtube.com/channel/UC61kFIWxy3I8miT5VUTWZEg",
+  "descricao": "Em entrevista ao programa Band Mulher, Cláudio Melo, psicólogo da Holiste, falou sobre a importância da organização na rotina profissional para o aumento da produtividade.",
+  "publicado_em": "20190521",
+  "categorias": [
+   "News & Politics"
+  ]
+ },
+ "hGzUz6cv6CU": {
+  "id": "hGzUz6cv6CU",
+  "trilhas": [
+   "dia-tempo-mentalidade"
+  ],
+  "lote": null,
+  "assunto": "Dia a dia",
+  "arquivo": "hGzUz6cv6CU - Bruno Perini - Você MAIS Rico - 3 LIÇÕES SOBRE DINHEIRO A Psicologia Financeira de Morgan Ho.mp3",
+  "pasta": "Dia a dia — Tempo, foco e dinheiro",
+  "titulo": "3 LIÇÕES SOBRE DINHEIRO | A Psicologia Financeira de Morgan Housel",
+  "artista": "Bruno Perini - Você MAIS Rico",
+  "duracao_ms": 1384000,
+  "capa": "https://i.ytimg.com/vi/hGzUz6cv6CU/hqdefault.jpg",
+  "audio_original": {
+   "caminho": "trilhas/Dia a dia — Tempo, foco e dinheiro/hGzUz6cv6CU - Bruno Perini - Você MAIS Rico - 3 LIÇÕES SOBRE DINHEIRO A Psicologia Financeira de Morgan Ho.mp3",
+   "existe": true,
+   "bytes": 33223149,
+   "formato": "192 kbps stereo (o que o YouTube deu)"
+  },
+  "audio_app": {
+   "caminho": "audio/hGzUz6cv6CU.mp3",
+   "existe": false,
+   "bytes": 0,
+   "formato": "48 kbps mono (o que o app toca)",
+   "url_pages": "https://faccod.github.io/minispotify/audio/hGzUz6cv6CU.mp3",
+   "url_release": "https://github.com/faccod/minispotify/releases/download/v1/hGzUz6cv6CU.mp3"
+  },
+  "url": "https://www.youtube.com/watch?v=hGzUz6cv6CU",
+  "canal": "Bruno Perini - Você MAIS Rico",
+  "canal_url": "https://www.youtube.com/channel/UCCE-jo1GvBJqyj1b287h7jA",
+  "descricao": "IMERSÃO GRATUITA: APRENDA A COMPRAR IMÓVEIS DE LEILÃO: https://r.vocemaisrico.com/ee6b9a88fa\n\nFALE COM UM ESPECIALISTA DO GRUPO PRIMO: https://r.vocemaisrico.com/13073d6db8\n\n\nBaixe seu e-book AGORA MESMO: https://finc.ly/242ab6f7bd\n\n@bruno_perini\n\nBINANCE VAI QUEBRAR? https://youtu.be/k6HTDxm-oQA\nCRISE DE CRÉDITO PRIVADO, ECONOMIA BRASILEIRA E MAIS: https://youtu.be/nZxrcDamg_s\nCOMO GANHAR R$ 1.000 POR MÊS SEM TRABALHAR! https://youtu.be/G1CKkLBn4Jk\n\n3 LIÇÕES SOBRE DINHEIRO | A Psicologia Financeira de Morgan Housel\n\nE se eu te dissesse que o sucesso financeiro tem muito menos a ver com sua inteligência e está muito mais ligada ao seu comportamento?\n\nVocê pode até ganhar muito dinheiro, se seus comportamentos com relação ao dinheiro não forem adequados, você provavelmente perderá tudo.\n\nUm gênio que não consegue controlar suas emoções pode se tornar um desastre financeiro. O oposto também é verdade. Pessoas comuns podem se tornar muito ricas, desde que tenham o comportamento adequado.\n\nEssas é a principal premissa do livro: “A psicologia financeira” de Morgan Housel.\n\nE no vídeo de hoje eu separei 3 lições do livro que eu quero compartilhar com vocês!\n\n0:00 Livro: A psicologia financeira de Morgan Housel\n1:48 O sucesso financeiro é uma habilidade pessoal\n3:00 A história de Ronald Read – o faxineiro milionário\n5:10 O sucesso profissional que acabou quebrando\n6:47 O impacto dos juros compostos\n8:50 Poupar é igual a sua renda, menos o seu ego\n11:39 Por que começar a investir agora?\n13:49 Saiba quanto é suficiente\n14:40 Quem é Bernie Madoff?\n19:00 Consequência das escolhas de Bernie Madoff em sua família\n21:30 O risco de ser ganancioso",
+  "publicado_em": "20230306",
+  "categorias": [
+   "Education"
+  ]
+ }
+}

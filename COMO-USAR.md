@@ -82,16 +82,21 @@ O hero mostra o placar: *"12 podcasts · 10h 18min · 212 MB · 2 assuntos · 3 
 
 O card **LISTA DA SEMANA** é o que **você mandou pra essa semana**: separado por
 **tema**, com o **✔ de "já escutei"** em cada episódio e o progresso no cabeçalho
-(*"3 de 12 já escutei"*). Clicar no episódio toca; clicar no ✔ marca ou desmarca.
+(*"3 de 21 já escutei"*). Clicar no episódio toca; clicar no ✔ marca ou desmarca.
 
 **O que você já ouviu muda de lugar**: quando o episódio termina (ou você clica no
 ✔), ele **sai da lista** e vai para a seção **"✔ Já escutei nesta semana"**, no
 fim do card — verde, com o ✔ ligado. Clicar no ✔ de lá traz ele de volta. Assim
 a lista mostra **só o que falta**.
 
-Os itens **longos tocam a 1,25×** (o app aplica sozinho, e mostra o tempo real
-*e* o tempo acelerado: *"1:43:57 · ⚡1,25× (1:23:10)"*). Se quiser mudar na hora,
-o botão **"1×"** no player gira a velocidade.
+Cada episódio toca na **velocidade que você pediu**: os 9 que você mandou em
+22/12 a **1,10×**, os mais antigos a 1,25× ou 1×. O app aplica sozinho e mostra
+o tempo real *e* o tempo acelerado: *"1:43:57 · ⚡1,25× (1:23:10)"*. Se quiser
+mudar na hora, o botão **"1×"** no player gira a velocidade.
+
+**Quer tirar algum da lista?** Me fala o nome do episódio que eu tiro — o áudio
+continua baixado aqui (e o registro com o link e a descrição fica em
+`dados/ORIGENS.md`), nada se perde.
 
 ---
 

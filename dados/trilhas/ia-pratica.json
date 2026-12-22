@@ -5,9 +5,9 @@
  "canal": "varios canais",
  "url": "https://www.youtube.com/results?search_query=podcast+ia",
  "capa": "https://i.ytimg.com/vi/cWY7iBafw7I/hqdefault.jpg",
- "total": 4,
- "duracao_total_ms": 9717000,
- "atualizado_em": "2026-12-12 13:32",
+ "total": 6,
+ "duracao_total_ms": 25883000,
+ "atualizado_em": "2026-12-22 17:35",
  "faixas": [
   {
    "id": "cWY7iBafw7I",
@@ -23,7 +23,7 @@
   {
    "id": "wxD8MaD0xXk",
    "titulo": "Agentes de IA (O que são e como trabalhar com eles) // Dicionário do Programador",
-   "artista": "Código Fonte TV",
+   "artista": "Codigo Fonte TV",
    "duracao_ms": 1119000,
    "assunto": "IA",
    "trilha": "IA — Prática: agentes, prompt e código",
@@ -52,6 +52,28 @@
    "pasta": "IA — Prática agentes, prompt e código",
    "arquivo": "Sho2hvTQxKE - Curso em Vídeo - Como uma IA funciona - @CursoemVideo Inteligência Artificial.mp3",
    "capa": "https://i.ytimg.com/vi/Sho2hvTQxKE/hqdefault.jpg"
+  },
+  {
+   "id": "wUyEY3vmIhU",
+   "titulo": "Pod Tecnologia IA — 17 de dezembro de 2026 | Imagemweb",
+   "artista": "Vlog Imagemweb",
+   "duracao_ms": 719000,
+   "assunto": "IA",
+   "trilha": "IA — Prática: agentes, prompt e código",
+   "pasta": "IA — Prática agentes, prompt e código",
+   "arquivo": "wUyEY3vmIhU - Vlog Imagemweb - Pod Tecnologia IA — 17 de dezembro de 2026 Imagemweb.mp3",
+   "capa": "https://i.ytimg.com/vi/wUyEY3vmIhU/hqdefault.jpg"
+  },
+  {
+   "id": "N3eU-2VIByQ",
+   "titulo": "FABIO AKITA - Flow #663",
+   "artista": "Flow Podcast",
+   "duracao_ms": 15447000,
+   "assunto": "IA",
+   "trilha": "IA — Prática: agentes, prompt e código",
+   "pasta": "IA — Prática agentes, prompt e código",
+   "arquivo": "N3eU-2VIByQ - Flow Podcast - FABIO AKITA - Flow #663.mp3",
+   "capa": "https://i.ytimg.com/vi/N3eU-2VIByQ/hqdefault.jpg"
   }
  ]
 }
