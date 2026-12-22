@@ -65,15 +65,15 @@ async function main() {
         itens: document.querySelectorAll('#loteTemas .lote-item').length,
       };`);
     console.log('  -> ' + JSON.stringify(depois));
-    if (depois.vistos.length === 0) ok('zerou os marcadores antigos (0 de 12)');
+    if (depois.vistos.length === 0) ok('zerou os marcadores antigos (0 de 21)');
     else fail('ainda tem marca: ' + JSON.stringify(depois.vistos));
     if (depois.versao) ok('carimbo de versao gravado: ' + depois.versao);
     else fail('sem carimbo de versao');
-    if (/0 de 12/.test(depois.progresso)) ok('progresso zerado: ' + depois.progresso);
+    if (/0 de 21/.test(depois.progresso)) ok('progresso zerado: ' + depois.progresso);
     else fail('progresso: ' + depois.progresso);
     if (!depois.temSecao) ok('secao "Ja escutei" nao aparece (nada ouvido)');
     else fail('secao "Ja escutei" aparecendo');
-    if (depois.itens === 12) ok('12 itens na lista');
+    if (depois.itens === 21) ok('21 itens na lista');
     else fail('itens: ' + depois.itens);
 
     // 2) marca 1 do lote e recarrega: tem que CONTINUAR marcado (nao zera sempre)
@@ -99,7 +99,7 @@ async function main() {
     if (depois2.vistos.length === 1 && depois2.vistos[0] === 'vgLk0WmKeIE')
       ok('marca do lote CONTINUA depois de recarregar (nao zera toda vez)');
     else fail('marcas depois: ' + JSON.stringify(depois2.vistos));
-    if (/1 de 12/.test(depois2.progresso)) ok('progresso: ' + depois2.progresso);
+    if (/1 de 21/.test(depois2.progresso)) ok('progresso: ' + depois2.progresso);
     else fail('progresso: ' + depois2.progresso);
     if (depois2.naSecao === 1) ok('o ouvido esta na secao "Ja escutei"');
     else fail('itens na secao: ' + depois2.naSecao);

@@ -1,4 +1,4 @@
-/* Teste da LISTA DA SEMANA (lote de estudos) + da VELOCIDADE do audio.
+﻿/* Teste da LISTA DA SEMANA (lote de estudos) + da VELOCIDADE do audio.
  *
  *   node scripts/teste_lote.mjs [https://faccod.github.io/minispotify/]
  */
@@ -43,7 +43,7 @@ async function main() {
     if (abriu.erro) fail(abriu.erro);
     if (abriu.visivel) ok('card "lista da semana" aparece'); else fail('card nao apareceu');
     if (/LISTA DA SEMANA/i.test(abriu.tag)) ok('rotulo: ' + abriu.tag);
-    if (abriu.itens === 12) ok('12 itens do lote (5 da reforma + 7 sobre IA)');
+    if (abriu.itens === 21) ok('21 itens do lote (9 da reforma + 12 sobre IA)');
     else fail('itens: ' + abriu.itens);
     // dois temas no mesmo lote: o da reforma e o de IA
     if (abriu.temas.length === 2) ok('separado por tema: ' + abriu.temas.join(' / '));
@@ -54,39 +54,48 @@ async function main() {
     else fail('tema de IA ausente: ' + JSON.stringify(abriu.temas));
     // a dimensao de cada tema bate com a quantidade de itens do tema
     // (a ORDEM dos temas nao importa: o app lista na ordem do manifesto)
-    if (abriu.dims.length === 2 && abriu.dims.some(d => /5 episódios/.test(d)) && abriu.dims.some(d => /7 episódios/.test(d)))
+    if (abriu.dims.length === 2 && abriu.dims.some(d => /9 episódios/.test(d)) && abriu.dims.some(d => /12 episódios/.test(d)))
       ok('dimensao por tema: ' + abriu.dims.join(' | '));
     else fail('dims: ' + JSON.stringify(abriu.dims));
-    if (/0 de 12/.test(abriu.progresso)) ok('progresso: ' + abriu.progresso); else fail('progresso: ' + abriu.progresso);
+    if (/0 de 21/.test(abriu.progresso)) ok('progresso: ' + abriu.progresso); else fail('progresso: ' + abriu.progresso);
 
-    // a velocidade de 1,25x tem que aparecer SÓ nos 3 longos
+    // a VELOCIDADE de cada item: o app escreve "⚡1,25×" ou "⚡1,1×" na meta
     const vel = await cdp.avaliar(`
       const itens = Array.from(document.querySelectorAll('#loteTemas .lote-item'));
       const out = {};
       itens.forEach(e => {
         const m = (e.querySelector('.lote-meta') || {}).textContent || '';
-        out[e.getAttribute('data-lote-id')] = /1,25×/.test(m) ? '1.25' : '1';
+        const achou = m.match(/⚡([\\d,]+)×/);
+        out[e.getAttribute('data-lote-id')] = achou ? parseFloat(achou[1].replace(',', '.')) : 1;
       });
       return out;`);
     console.log('  -> ' + JSON.stringify(vel));
-    if (vel.vgLk0WmKeIE === '1.25') ok('1,25x no podcast de 1h59 (Os Socios)');
+    // os 9 que o dono mandou em 22/12: 1,10×
+    const NOVOS_110 = ['u2xbayOTmKs', 'E9El-p6qR98', 'TmiCD2ucvv4', '9VSBzPNLFmk',
+                       'wUyEY3vmIhU', 'i7BTnS66aoE', 'yYfyz4ngwPs', 'N3eU-2VIByQ', 'WZCgzp2wBXo'];
+    NOVOS_110.forEach((id) => {
+      if (Math.abs((vel[id] || 0) - 1.1) < 0.001) ok('1,10x no novo ' + id);
+      else fail('velocidade de ' + id + ': ' + vel[id]);
+    });
+    // os antigos: 1,25x nos longos e normal nos curtos
+    if (vel.vgLk0WmKeIE === 1.25) ok('1,25x no podcast de 1h59 (Os Socios)');
     else fail('velocidade do Os Socios: ' + vel.vgLk0WmKeIE);
-    if (vel['KoVE4c--tnU'] === '1.25') ok('1,25x no podcast de 50 min (ProdutivaMente)');
+    if (vel['KoVE4c--tnU'] === 1.25) ok('1,25x no podcast de 50 min (ProdutivaMente)');
     else fail('velocidade do ProdutivaMente: ' + vel['KoVE4c--tnU']);
-    if (vel.hwGC8HiID5k === '1.25') ok('1,25x no podcast de 61 min (Kinea)');
+    if (vel.hwGC8HiID5k === 1.25) ok('1,25x no podcast de 61 min (Kinea)');
     else fail('velocidade do Kinea: ' + vel.hwGC8HiID5k);
-    if (vel['q6KQefu-d04'] === '1') ok('normal no de 12,7 min (Simples Nacional)');
+    if (vel['q6KQefu-d04'] === 1) ok('normal no de 12,7 min (Simples Nacional)');
     else fail('velocidade do Simples Nacional: ' + vel['q6KQefu-d04']);
-    if (vel['9aOGa3BKqik'] === '1') ok('normal no de 6,7 min (medicos)');
+    if (vel['9aOGa3BKqik'] === 1) ok('normal no de 6,7 min (medicos)');
     else fail('velocidade do medicos: ' + vel['9aOGa3BKqik']);
     // o lote de IA: 6 a 1,25x e o de 11 min (sem velocidade) normal
     const IA_125 = ['yD7ObudOHwg', 'jmwLQ17hcbw', 'ec6Z2r0i8oo', 'cWY7iBafw7I',
                      'wxD8MaD0xXk', '1VDcke66TRE'];
     IA_125.forEach((id) => {
-      if (vel[id] === '1.25') ok('1,25x no de IA ' + id);
+      if (vel[id] === 1.25) ok('1,25x no de IA ' + id);
       else fail('velocidade de ' + id + ': ' + vel[id]);
     });
-    if (vel.Sho2hvTQxKE === '1') ok('normal no de 11,2 min (Como uma IA funciona? - sem velocidade)');
+    if (vel.Sho2hvTQxKE === 1) ok('normal no de 11,2 min (Como uma IA funciona? - sem velocidade)');
     else fail('velocidade do Sho2hvTQxKE: ' + vel.Sho2hvTQxKE);
 
     // marcar como ouvido -> o item MUDA DE LUGAR (sai da lista e vai para
@@ -113,7 +122,7 @@ async function main() {
     if (marcou.nosOuvidos) ok('item mudou de lugar: foi para "Ja escutei"'); else fail('nao mudou de lugar');
     if (/J[aá] escutei/i.test(marcou.secao)) ok('secao "Ja escutei nesta semana" apareceu'); else fail('secao ausente: ' + marcou.secao);
     if (marcou.itensNaSecao === 1) ok('1 item na secao de ja escutei'); else fail('itens na secao: ' + marcou.itensNaSecao);
-    if (/1 de 12/.test(marcou.progresso)) ok('progresso atualizou: ' + marcou.progresso);
+    if (/1 de 21/.test(marcou.progresso)) ok('progresso atualizou: ' + marcou.progresso);
     else fail('progresso: ' + marcou.progresso);
 
     // tocar um item de 1,25x -> o player tem que tocar nessa velocidade
@@ -158,7 +167,7 @@ async function main() {
                progresso: document.getElementById('loteProgresso').textContent };`);
     console.log('  -> ' + JSON.stringify(desmarca));
     if (!desmarca.salvo) ok('desmarcou'); else fail('nao desmarcou');
-    if (desmarca.voltou) ok('voltou pra lista (0 de 12)'); else fail('nao voltou pra lista');
+    if (desmarca.voltou) ok('voltou pra lista (0 de 21)'); else fail('nao voltou pra lista');
     if (!desmarca.secaoVazia) ok('secao "Ja escutei" some quando nao tem nada'); else fail('secao ficou para tras');
   } finally {
     chrome.kill();
