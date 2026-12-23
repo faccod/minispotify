@@ -15,8 +15,9 @@ const PORTA = 9233;
 const ok = (m) => console.log('  [OK] ' + m);
 const fail = (m) => { console.log('  [FALHOU] ' + m); process.exitCode = 1; };
 
-// o episodio mais curto do lote (12,7 min) — o teste nao demora
-const EP = 'q6KQefu-d04';
+// o episodio mais curto do lote (12 min) — o teste nao demora
+// (22/12: o lote ficou so com os 9 de hoje — este e um deles)
+const EP = 'wUyEY3vmIhU';
 
 async function main() {
   const { cdp, chrome } = await abrirChrome(URL_APP, PORTA);

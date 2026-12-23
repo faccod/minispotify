@@ -65,21 +65,21 @@ async function main() {
         itens: document.querySelectorAll('#loteTemas .lote-item').length,
       };`);
     console.log('  -> ' + JSON.stringify(depois));
-    if (depois.vistos.length === 0) ok('zerou os marcadores antigos (0 de 21)');
+    if (depois.vistos.length === 0) ok('zerou os marcadores antigos (0 de 9)');
     else fail('ainda tem marca: ' + JSON.stringify(depois.vistos));
     if (depois.versao) ok('carimbo de versao gravado: ' + depois.versao);
     else fail('sem carimbo de versao');
-    if (/0 de 21/.test(depois.progresso)) ok('progresso zerado: ' + depois.progresso);
+    if (/0 de 9/.test(depois.progresso)) ok('progresso zerado: ' + depois.progresso);
     else fail('progresso: ' + depois.progresso);
     if (!depois.temSecao) ok('secao "Ja escutei" nao aparece (nada ouvido)');
     else fail('secao "Ja escutei" aparecendo');
-    if (depois.itens === 21) ok('21 itens na lista');
+    if (depois.itens === 9) ok('9 itens na lista');
     else fail('itens: ' + depois.itens);
 
     // 2) marca 1 do lote e recarrega: tem que CONTINUAR marcado (nao zera sempre)
     await cdp.avaliar(`
       const d = JSON.parse(localStorage.getItem('ms.estudo') || '{}');
-      d.vistos = { vgLk0WmKeIE: '2026-12-12' };
+      d.vistos = { 'u2xbayOTmKs': '2026-12-12' };
       localStorage.setItem('ms.estudo', JSON.stringify(d));
       return 1;`);
     await recarregar(cdp);
@@ -96,10 +96,10 @@ async function main() {
         naSecao: document.querySelectorAll('#loteTemas .lote-ouvidos .lote-item').length,
       };`);
     console.log('  -> ' + JSON.stringify(depois2));
-    if (depois2.vistos.length === 1 && depois2.vistos[0] === 'vgLk0WmKeIE')
+    if (depois2.vistos.length === 1 && depois2.vistos[0] === 'u2xbayOTmKs')
       ok('marca do lote CONTINUA depois de recarregar (nao zera toda vez)');
     else fail('marcas depois: ' + JSON.stringify(depois2.vistos));
-    if (/1 de 21/.test(depois2.progresso)) ok('progresso: ' + depois2.progresso);
+    if (/1 de 9/.test(depois2.progresso)) ok('progresso: ' + depois2.progresso);
     else fail('progresso: ' + depois2.progresso);
     if (depois2.naSecao === 1) ok('o ouvido esta na secao "Ja escutei"');
     else fail('itens na secao: ' + depois2.naSecao);
@@ -108,7 +108,7 @@ async function main() {
     //    tem que ser podada, e a marca do lote continua
     await cdp.avaliar(`
       const d = JSON.parse(localStorage.getItem('ms.estudo') || '{}');
-      d.vistos = { 'vgLk0WmKeIE': '2026-12-12', 'GnO0d6vlE_U': '2026-12-01', 'L9hyfmOG4RE': '2026-11-30' };
+      d.vistos = { 'u2xbayOTmKs': '2026-12-12', 'GnO0d6vlE_U': '2026-12-01', 'L9hyfmOG4RE': '2026-11-30' };
       localStorage.setItem('ms.estudo', JSON.stringify(d));
       return 1;`);
     await recarregar(cdp);
@@ -116,7 +116,7 @@ async function main() {
       const d = JSON.parse(localStorage.getItem('ms.estudo') || '{}');
       return { vistos: Object.keys(d.vistos || {}) };`);
     console.log('  -> ' + JSON.stringify(depois3));
-    if (depois3.vistos.length === 1 && depois3.vistos[0] === 'vgLk0WmKeIE')
+    if (depois3.vistos.length === 1 && depois3.vistos[0] === 'u2xbayOTmKs')
       ok('podou os velhos (so ficou a marca do lote)');
     else fail('marcas depois da poda: ' + JSON.stringify(depois3.vistos));
 
@@ -125,7 +125,7 @@ async function main() {
     await cdp.avaliar(`
       localStorage.setItem('ms.pos', JSON.stringify({
         'vH5bKn0aVFs': { s: 120, d: Date.now() },
-        'q6KQefu-d04': { s: 90, d: Date.now() + 1000 }
+        'wUyEY3vmIhU': { s: 90, d: Date.now() + 1000 }
       }));
       return 1;`);
     await recarregar(cdp);
@@ -144,10 +144,10 @@ async function main() {
         meta: (document.querySelector('#continuar .cont-meta') || {}).textContent || '',
       };`);
     console.log('  -> ' + JSON.stringify(depois4));
-    if (depois4.ids.length === 1 && depois4.ids[0] === 'q6KQefu-d04')
+    if (depois4.ids.length === 1 && depois4.ids[0] === 'wUyEY3vmIhU')
       ok('podou a posicao do episodio velho (so ficou a do lote)');
     else fail('posicoes depois da poda: ' + JSON.stringify(depois4.ids));
-    if (depois4.cardVisivel && depois4.cardId === 'q6KQefu-d04')
+    if (depois4.cardVisivel && depois4.cardId === 'wUyEY3vmIhU')
       ok('o card "Continuar" oferece o episodio que EXISTE no app (' + depois4.meta + ')');
     else fail('card Continuar: ' + JSON.stringify(depois4));
 

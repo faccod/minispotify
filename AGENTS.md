@@ -22,17 +22,22 @@ errado**: ele quer a musica DELE, nao a da loja. A biblioteca agora vem do
 - **PUBLICADO**: repo `faccod/minispotify` (publico) + Pages em
   `https://faccod.github.io/minispotify/` · Release `v1` com **140 arquivos /
   1,22 GB** de MP3 (reserva).
-- **Acervo do app**: **25 faixas / 5 playlists** = **21 episódios do LOTE DA
-  SEMANA** (2026-W51: Reforma tributária 9 + Sobre IA 12 · 4 trilhas) + **4 audios
-  do terço**. Todas com capa.
-- **Audio no Pages**: `audio/` com **25 arquivos / 554 MB** — o **lote da semana
-  a 48 kbps mono** + o **terço a 96 kbps stereo**. Os **11 compactos** de estudos
-  que NAO estao no lote foram para `MinimaX\_reserva_audio\` (fora do repo) — o
-  app mostra **só o lote da semana** (ver "O APP SÓ MOSTRA O LOTE ATUAL").
-- **LISTA DA SEMANA**: `dados/lote-semana.json` = **2026-W51** com **21 itens** em
-  **2 temas** (Reforma tributária 9 · Sobre IA 12) — os **9 novos a 1,10×**, os
-  12 antigos com a velocidade que já tinham (1,25×/1×). O lote W50 ficou
-  **arquivado** em `dados/lotes-anteriores/2026-W50.json` (nada foi apagado).
+- **Acervo do app**: **13 faixas / 5 playlists** = **9 episódios do LOTE DA
+  SEMANA** (2026-W51: Reforma tributária 4 + Sobre IA 5 · 4 trilhas) + **4 audios
+  do terço**. Todas com capa. ⚠️ **22/12 (22:4x) — o dono: *"so deixar os que pedi
+  hoje o restante do estudo pode tirar"* → os 12 antigos SAIRAM da lista** (o lote
+  de 21 ficou **arquivado** em `dados/lotes-anteriores/2026-W51-completo.json`; o
+  W50 continua em `2026-W50.json`).
+- **Audio no Pages**: `audio/` com **13 arquivos / 342 MB** — o **lote da semana
+  a 48 kbps mono** (9 estudos) + o **terço a 96 kbps stereo**. Os **23 compactos**
+  de estudos que NAO estao no lote foram **MOVIDOS** (nunca apagados) para
+  `MinimaX\_reserva_audio\` — o app mostra **só o lote da semana** (ver
+  "O APP SÓ MOSTRA O LOTE ATUAL"). O site caiu de 556 MB → **342 MB**.
+- **LISTA DA SEMANA**: `dados/lote-semana.json` = **2026-W51** com **9 itens** em
+  **2 temas** (Reforma tributária 4 · Sobre IA 5) — **todos a 1,10×** (a velocidade
+  que ele pediu). **Os 12 antigos saíram da lista** (22/12 22:4x). Lotes
+  anteriores **arquivados** em `dados/lotes-anteriores/` (2026-W50.json e
+  2026-W51-completo.json) — nada foi apagado.
 - **ARQUIVO DE ORIGEM**: `dados/origens.json` + **`dados/ORIGENS.md`** (165 KB)
   — **66 episódios** com link, descrição, trilha, tema, semana, velocidade e de
   onde saiu o áudio (original 192 kbps em `trilhas/`, compacto 48 kbps em
