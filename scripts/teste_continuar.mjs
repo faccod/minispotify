@@ -22,8 +22,12 @@ async function main() {
   const { cdp, chrome } = await abrirChrome(URL_APP, PORTA);
   try {
     await cdp.avaliar(`
-      for (let i = 0; i < 60; i++) {
-        if (document.getElementById('lote')) return 1;
+      // ⚠️ O app so fica clicavel DEPOIS do DOMContentLoaded (que liga os
+      // listeners do menu) e DEPOIS que o manifesto carregou (que preenche a
+      // lista). Clicar antes disso = o teste mede uma tela que nao existe
+      // (22/12: 3 falhas por essa corrida — a tela ficou na biblioteca).
+      for (let i = 0; i < 80; i++) {
+        if (document.querySelectorAll('#lista .linha').length > 0) return 1;
         await new Promise(r => setTimeout(r, 250));
       }
       return -1;`);

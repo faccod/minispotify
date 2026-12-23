@@ -14,8 +14,10 @@ async function main() {
   const { cdp, chrome } = await abrirChrome(URL_APP, PORTA);
   try {
     await cdp.avaliar(`
-      for (let i = 0; i < 40; i++) {
-        if (document.getElementById('terco')) return 1;
+      // ⚠️ espera o app ficar PRONTO (manifesto carregado) antes de clicar no
+      // menu: antes disso o clique nao tem listener e o teste mede outra tela.
+      for (let i = 0; i < 80; i++) {
+        if (document.querySelectorAll('#lista .linha').length > 0) return 1;
         await new Promise(r => setTimeout(r, 250));
       }
       return -1;`);

@@ -895,3 +895,15 @@ python scripts\subir_audio.py --limite 5   # testa com 5 faixas
   `node --check` e suja o JS. Reescrever sem BOM via Python.
 - **`function.Callback()` com ponto** (`function.Callback`) = SyntaxError
   silencioso no navegador (o `node --check` pega). Sempre `node --check` antes.
+
+- 🧪 **`\d` dentro de um TEMPLATE LITERAL vira `d`** (22/12): o `cdp.avaliar()` manda
+  o codigo pro navegador como template string — `[\d,]` passa a casar so letra e
+  virgula. **Escapa:** `\\d`. Foi assim que o teste do lote jurou que **nenhum**
+  item tinha velocidade (todos davam 1) — mas o app estava certo (o `playbackRate`
+  do player era 1,25 e o botao mostrava "1,25×"). **Regra: um teste que falha em
+  TUDO de uma vez e quase sempre o teste, nao o app.**
+- 🧪 **TESTE CLICOU NO MENU ANTES DO APP FICAR PRONTO** (22/12): `ligarEventos()` roda
+  no `DOMContentLoaded` e o manifesto chega depois — clicar antes disso nao tem
+  listener nenhum e o teste mede a tela da biblioteca (nao a de Estudo). **Regra:
+  esperar `#lista .linha` ter linhas** (a biblioteca carregou) antes de clicar em
+  qualquer item do menu. Foram 3 falhas falsas do `teste_continuar`.
